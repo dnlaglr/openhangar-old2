@@ -7,10 +7,12 @@
     "node": ">=24"
   },
   "scripts": {
+    "dev": "pnpm --filter @openhangar/desktop dev",
     "generate": "buf generate",
     "lint": "buf lint && biome check .",
     "format": "biome check --write .",
-    "typecheck": "pnpm -r --if-present typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r --if-present test"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.0",
