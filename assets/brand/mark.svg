@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img">
+  <title>OpenHangar</title>
+  <g stroke-width="1" stroke-linejoin="round">
+    <path d="M24 5.7L34 22.7L24 16.7L14 22.7Z" fill="#1E4BD2" stroke="#1E4BD2"/>
+    <path d="M12.5 25.25L22.5 42.25L12.5 36.25L2.5 42.25Z" fill="#0F1522" stroke="#0F1522"/>
+    <path d="M35.5 25.25L45.5 42.25L35.5 36.25L25.5 42.25Z" fill="#0F1522" stroke="#0F1522"/>
+  </g>
+</svg>
