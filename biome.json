@@ -6,10 +6,15 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!packages/protocol/gen"]
+    "includes": ["**", "!packages/protocol/gen", "!assets"]
   },
   "formatter": {
     "indentStyle": "space",
     "lineWidth": 120
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
   }
 }

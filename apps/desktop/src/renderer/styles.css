@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #ffffff;
+  --color-ink: #0f1522;
+  --color-muted: #5b6474;
+  --color-accent: #1e4bd2;
+  --color-danger: #c4322b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-surface: #11141a;
+    --color-ink: #f3f5f9;
+    --color-muted: #9aa3b2;
+    --color-accent: #6a8dff;
+    --color-danger: #ff7b72;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  body {
+    @apply bg-surface text-ink antialiased;
+  }
+}
