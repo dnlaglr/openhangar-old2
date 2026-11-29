@@ -3,6 +3,7 @@ package chat
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -298,5 +299,30 @@ func TestRecoverEndsOpenTurnsAndRunsQueuedMessages(t *testing.T) {
 	}
 	if len(e.fake.calls) != 1 || !reflect.DeepEqual(e.fake.calls[0].Prompts, []string{"after restart"}) {
 		t.Fatalf("turns after recovery = %+v, want only the queued message", e.fake.calls)
+	}
+}
+
+func TestHoldDefersTurnsUntilRelease(t *testing.T) {
+	e := newEnv(t, func(context.Context, provider.Request, func(domain.Payload) error) (provider.Result, error) {
+		return provider.Result{}, nil
+	})
+
+	release, err := e.svc.Hold(t.Context(), e.ws)
+	if err != nil {
+		t.Fatal(err)
+	}
+	e.post(t, e.chat.ID, "while held")
+	e.svc.wg.Wait()
+	if len(e.fake.calls) != 0 {
+		t.Fatal("turn ran while the workspace was held")
+	}
+	if _, err := e.svc.Hold(t.Context(), e.ws); !errors.Is(err, ErrBusy) {
+		t.Fatalf("second hold: err = %v, want ErrBusy", err)
+	}
+
+	release()
+	e.svc.wg.Wait()
+	if len(e.fake.calls) != 1 || e.fake.calls[0].Prompts[0] != "while held" {
+		t.Fatalf("turns after release = %+v, want the held message", e.fake.calls)
 	}
 }
