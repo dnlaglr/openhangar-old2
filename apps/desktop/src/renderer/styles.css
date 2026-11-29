@@ -2,20 +2,38 @@
 
 @theme {
   --color-surface: #ffffff;
+  --color-chrome: #f4f5f7;
   --color-ink: #0f1522;
   --color-muted: #5b6474;
+  --color-line: #e2e5ea;
+  --color-hover: #e9ebef;
   --color-accent: #1e4bd2;
   --color-danger: #c4322b;
+  --color-success: #1f8a4c;
+  --color-warning: #9a5b00;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --color-surface: #11141a;
+    --color-chrome: #0c0e12;
     --color-ink: #f3f5f9;
     --color-muted: #9aa3b2;
+    --color-line: #232833;
+    --color-hover: #1b1f28;
     --color-accent: #6a8dff;
     --color-danger: #ff7b72;
+    --color-success: #3fb950;
+    --color-warning: #d29922;
   }
+}
+
+@utility drag {
+  -webkit-app-region: drag;
+}
+
+@utility no-drag {
+  -webkit-app-region: no-drag;
 }
 
 @layer base {
@@ -23,7 +41,80 @@
     color-scheme: light dark;
   }
 
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
   body {
-    @apply bg-surface text-ink antialiased;
+    @apply overflow-hidden bg-surface text-sm text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-3 py-1.5 disabled:cursor-default disabled:opacity-50;
+}
+
+@utility btn-primary {
+  @apply bg-ink text-surface hover:not-disabled:opacity-90;
+}
+
+@utility btn-ghost {
+  @apply text-muted hover:not-disabled:bg-hover hover:not-disabled:text-ink;
+}
+
+@utility btn-icon {
+  @apply btn btn-ghost size-7 px-0 py-0;
+}
+
+@utility field {
+  @apply w-full rounded-md border border-line bg-surface px-2.5 py-1.5 outline-none placeholder:text-muted focus:border-accent;
+}
+
+@layer components {
+  .markdown {
+    @apply leading-relaxed wrap-anywhere;
+
+    & > * + * {
+      @apply mt-3;
+    }
+    & :is(h1, h2, h3, h4) {
+      @apply font-semibold;
+    }
+    & :is(ul, ol) {
+      @apply ps-5;
+    }
+    & ul {
+      @apply list-disc;
+    }
+    & ol {
+      @apply list-decimal;
+    }
+    & a {
+      @apply text-accent underline-offset-2 hover:underline;
+    }
+    & code {
+      @apply rounded bg-hover px-1 py-0.5 font-mono text-[0.85em];
+    }
+    & pre {
+      @apply overflow-x-auto rounded-md border border-line bg-chrome p-3 text-xs;
+    }
+    & pre code {
+      @apply bg-transparent p-0;
+    }
+    & blockquote {
+      @apply border-s-2 border-line ps-3 text-muted;
+    }
+    & table {
+      @apply border-collapse text-xs;
+    }
+    & :is(th, td) {
+      @apply border border-line px-2 py-1;
+    }
   }
 }
