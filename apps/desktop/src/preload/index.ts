@@ -5,6 +5,10 @@ const api: HangarApi = {
   rpc(call, sink) {
     const { port1, port2 } = new MessageChannel();
     port1.onmessage = ({ data }: MessageEvent<RpcFrame>) => {
+      if ("header" in data) {
+        sink.onHeader();
+        return;
+      }
       if ("message" in data) {
         sink.onMessage(data.message);
         return;

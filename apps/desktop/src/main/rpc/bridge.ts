@@ -29,8 +29,8 @@ export async function serveCall(port: RpcPort, call: RpcCall, transport: Transpo
   try {
     if (!transport) throw new ConnectError("engine is not ready", Code.Unavailable);
     const method = findMethod(call);
-    for await (const message of invoke(transport, method, call.input, abort.signal)) {
-      port.postMessage({ message });
+    for await (const frame of invoke(transport, method, call.input, abort.signal)) {
+      port.postMessage(frame);
     }
     port.postMessage({ end: true });
   } catch (err) {
@@ -55,12 +55,12 @@ async function* invoke(
   method: DescMethod,
   bytes: Uint8Array,
   signal: AbortSignal,
-): AsyncGenerator<Uint8Array> {
+): AsyncGenerator<RpcFrame> {
   const input = fromBinary(method.input, bytes);
   switch (method.methodKind) {
     case "unary": {
       const res = await transport.unary(method as DescMethodUnary, signal, undefined, undefined, input);
-      yield toBinary(method.output, res.message);
+      yield { message: toBinary(method.output, res.message) };
       return;
     }
     case "server_streaming": {
@@ -71,7 +71,8 @@ async function* invoke(
         undefined,
         once(input),
       );
-      for await (const message of res.message) yield toBinary(method.output, message);
+      yield { header: true };
+      for await (const message of res.message) yield { message: toBinary(method.output, message) };
       return;
     }
     default:

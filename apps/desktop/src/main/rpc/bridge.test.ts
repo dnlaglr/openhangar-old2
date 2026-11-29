@@ -5,7 +5,7 @@ import { ChatService, ProjectService } from "@openhangar/protocol/v1/client";
 import { EventSchema } from "@openhangar/protocol/v1/model";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { createIpcTransport } from "../../renderer/shared/lib/transport";
-import type { HangarApi, RpcCall } from "../../shared/ipc";
+import type { HangarApi, RpcCall, RpcFrame } from "../../shared/ipc";
 import { type RpcPort, serveCall } from "./bridge";
 
 const engine = vi.hoisted(() => ({ transport: undefined as Transport | undefined, calls: [] as Promise<void>[] }));
@@ -82,6 +82,21 @@ describe("rpc bridge", () => {
     for await (const res of chats.subscribeChat({ chatId: "c1" })) ids.push(res.event?.id ?? "");
 
     expect(ids).toEqual(["e1", "e2"]);
+  });
+
+  it("sends a header frame before the first event so the renderer knows it is subscribed", async () => {
+    fakeEngine(async function* () {
+      yield event("e1");
+    });
+    const call = { service: ChatService.typeName, method: "SubscribeChat", input: new Uint8Array() };
+    const { port1, port2 } = new NodeMessageChannel();
+    const frames: string[] = [];
+    port1.on("message", (frame: RpcFrame) => frames.push(Object.keys(frame)[0]));
+
+    await serveCall(port2 as unknown as RpcPort, call, engine.transport);
+
+    await vi.waitFor(() => expect(frames).toEqual(["header", "message", "end"]));
+    port1.close();
   });
 
   it("cancels the engine stream when the renderer unsubscribes", async () => {

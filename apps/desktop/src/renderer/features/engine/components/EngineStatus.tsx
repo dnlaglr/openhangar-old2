@@ -13,7 +13,8 @@ export function EngineStatus() {
   const status = useEngineStatus();
 
   return (
-    <main className="grid min-h-screen place-content-center justify-items-center gap-2 text-center">
+    <main className="relative grid min-h-screen place-content-center justify-items-center gap-2 text-center">
+      <div className="drag absolute inset-x-0 top-0 h-9" />
       <picture>
         <source srcSet={markDark} media="(prefers-color-scheme: dark)" />
         <img src={markLight} alt="" width={64} height={64} />
