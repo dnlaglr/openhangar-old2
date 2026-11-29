@@ -56,3 +56,4 @@ jobs:
       # TODO: add buf breaking against main once a released client depends on the protos.
       - run: pnpm lint
       - run: pnpm typecheck
+      - run: pnpm test
