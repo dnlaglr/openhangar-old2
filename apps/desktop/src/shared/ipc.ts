@@ -14,9 +14,10 @@ export type RpcCall = { service: string; method: string; input: Uint8Array };
 
 export type RpcError = { code: number; message: string };
 
-export type RpcFrame = { message: Uint8Array } | { end: true; error?: RpcError };
+export type RpcFrame = { header: true } | { message: Uint8Array } | { end: true; error?: RpcError };
 
 export type RpcSink = {
+  onHeader: () => void;
   onMessage: (message: Uint8Array) => void;
   onEnd: (error?: RpcError) => void;
 };
