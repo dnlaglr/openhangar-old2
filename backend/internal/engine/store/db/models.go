@@ -49,11 +49,13 @@ type Project struct {
 }
 
 type Workspace struct {
-	ID        string
-	ProjectID string
-	Name      string
-	Slug      string
-	Status    domain.WorkspaceStatus
-	CreatedAt int64
-	UpdatedAt int64
+	ID             string
+	ProjectID      string
+	Name           string
+	Slug           string
+	Status         domain.WorkspaceStatus
+	CreatedAt      int64
+	UpdatedAt      int64
+	PullRequestUrl string
+	MergeCommit    string
 }

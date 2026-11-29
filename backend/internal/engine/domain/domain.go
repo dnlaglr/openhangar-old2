@@ -12,6 +12,8 @@ var (
 	ErrNotFound          = errors.New("not found")
 	ErrInvalidTransition = errors.New("invalid status transition")
 	ErrInvalid           = errors.New("invalid argument")
+	ErrPrecondition      = errors.New("precondition failed")
+	ErrUnsupported       = errors.New("not supported yet")
 )
 
 func NewID() string {
@@ -69,13 +71,15 @@ func (s WorkspaceStatus) CanTransition(to WorkspaceStatus) bool {
 }
 
 type Workspace struct {
-	ID        string
-	ProjectID string
-	Name      string
-	Slug      string
-	Status    WorkspaceStatus
-	CreatedAt time.Time
-	UpdatedAt time.Time
+	ID             string
+	ProjectID      string
+	Name           string
+	Slug           string
+	Status         WorkspaceStatus
+	PullRequestURL string
+	MergeCommit    string
+	CreatedAt      time.Time
+	UpdatedAt      time.Time
 }
 
 func (w Workspace) Branch() string {
