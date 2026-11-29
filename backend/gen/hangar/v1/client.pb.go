@@ -21,6 +21,55 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type MergeStrategy int32
+
+const (
+	MergeStrategy_MERGE_STRATEGY_UNSPECIFIED MergeStrategy = 0
+	MergeStrategy_MERGE_STRATEGY_SQUASH      MergeStrategy = 1
+	MergeStrategy_MERGE_STRATEGY_MERGE       MergeStrategy = 2
+)
+
+// Enum value maps for MergeStrategy.
+var (
+	MergeStrategy_name = map[int32]string{
+		0: "MERGE_STRATEGY_UNSPECIFIED",
+		1: "MERGE_STRATEGY_SQUASH",
+		2: "MERGE_STRATEGY_MERGE",
+	}
+	MergeStrategy_value = map[string]int32{
+		"MERGE_STRATEGY_UNSPECIFIED": 0,
+		"MERGE_STRATEGY_SQUASH":      1,
+		"MERGE_STRATEGY_MERGE":       2,
+	}
+)
+
+func (x MergeStrategy) Enum() *MergeStrategy {
+	p := new(MergeStrategy)
+	*p = x
+	return p
+}
+
+func (x MergeStrategy) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MergeStrategy) Descriptor() protoreflect.EnumDescriptor {
+	return file_hangar_v1_client_proto_enumTypes[0].Descriptor()
+}
+
+func (MergeStrategy) Type() protoreflect.EnumType {
+	return &file_hangar_v1_client_proto_enumTypes[0]
+}
+
+func (x MergeStrategy) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MergeStrategy.Descriptor instead.
+func (MergeStrategy) EnumDescriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{0}
+}
+
 type LogLevel int32
 
 const (
@@ -60,11 +109,11 @@ func (x LogLevel) String() string {
 }
 
 func (LogLevel) Descriptor() protoreflect.EnumDescriptor {
-	return file_hangar_v1_client_proto_enumTypes[0].Descriptor()
+	return file_hangar_v1_client_proto_enumTypes[1].Descriptor()
 }
 
 func (LogLevel) Type() protoreflect.EnumType {
-	return &file_hangar_v1_client_proto_enumTypes[0]
+	return &file_hangar_v1_client_proto_enumTypes[1]
 }
 
 func (x LogLevel) Number() protoreflect.EnumNumber {
@@ -73,7 +122,7 @@ func (x LogLevel) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use LogLevel.Descriptor instead.
 func (LogLevel) EnumDescriptor() ([]byte, []int) {
-	return file_hangar_v1_client_proto_rawDescGZIP(), []int{0}
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{1}
 }
 
 type AddProjectRequest struct {
@@ -764,6 +813,314 @@ func (x *ArchiveWorkspaceResponse) GetWorkspace() *Workspace {
 	return nil
 }
 
+type GetWorkspaceDiffRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	WorkspaceId   string                 `protobuf:"bytes,1,opt,name=workspace_id,json=workspaceId,proto3" json:"workspace_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetWorkspaceDiffRequest) Reset() {
+	*x = GetWorkspaceDiffRequest{}
+	mi := &file_hangar_v1_client_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetWorkspaceDiffRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetWorkspaceDiffRequest) ProtoMessage() {}
+
+func (x *GetWorkspaceDiffRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetWorkspaceDiffRequest.ProtoReflect.Descriptor instead.
+func (*GetWorkspaceDiffRequest) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *GetWorkspaceDiffRequest) GetWorkspaceId() string {
+	if x != nil {
+		return x.WorkspaceId
+	}
+	return ""
+}
+
+type GetWorkspaceDiffResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Diff          *Diff                  `protobuf:"bytes,1,opt,name=diff,proto3" json:"diff,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetWorkspaceDiffResponse) Reset() {
+	*x = GetWorkspaceDiffResponse{}
+	mi := &file_hangar_v1_client_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetWorkspaceDiffResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetWorkspaceDiffResponse) ProtoMessage() {}
+
+func (x *GetWorkspaceDiffResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetWorkspaceDiffResponse.ProtoReflect.Descriptor instead.
+func (*GetWorkspaceDiffResponse) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *GetWorkspaceDiffResponse) GetDiff() *Diff {
+	if x != nil {
+		return x.Diff
+	}
+	return nil
+}
+
+type OpenPullRequestRequest struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	WorkspaceId string                 `protobuf:"bytes,1,opt,name=workspace_id,json=workspaceId,proto3" json:"workspace_id,omitempty"`
+	// Defaults to the workspace name.
+	Title         string `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Body          string `protobuf:"bytes,3,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OpenPullRequestRequest) Reset() {
+	*x = OpenPullRequestRequest{}
+	mi := &file_hangar_v1_client_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OpenPullRequestRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OpenPullRequestRequest) ProtoMessage() {}
+
+func (x *OpenPullRequestRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OpenPullRequestRequest.ProtoReflect.Descriptor instead.
+func (*OpenPullRequestRequest) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *OpenPullRequestRequest) GetWorkspaceId() string {
+	if x != nil {
+		return x.WorkspaceId
+	}
+	return ""
+}
+
+func (x *OpenPullRequestRequest) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *OpenPullRequestRequest) GetBody() string {
+	if x != nil {
+		return x.Body
+	}
+	return ""
+}
+
+type OpenPullRequestResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Workspace     *Workspace             `protobuf:"bytes,1,opt,name=workspace,proto3" json:"workspace,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OpenPullRequestResponse) Reset() {
+	*x = OpenPullRequestResponse{}
+	mi := &file_hangar_v1_client_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OpenPullRequestResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OpenPullRequestResponse) ProtoMessage() {}
+
+func (x *OpenPullRequestResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OpenPullRequestResponse.ProtoReflect.Descriptor instead.
+func (*OpenPullRequestResponse) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *OpenPullRequestResponse) GetWorkspace() *Workspace {
+	if x != nil {
+		return x.Workspace
+	}
+	return nil
+}
+
+type MergeWorkspaceRequest struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	WorkspaceId string                 `protobuf:"bytes,1,opt,name=workspace_id,json=workspaceId,proto3" json:"workspace_id,omitempty"`
+	// Defaults to squash.
+	Strategy MergeStrategy `protobuf:"varint,2,opt,name=strategy,proto3,enum=hangar.v1.MergeStrategy" json:"strategy,omitempty"`
+	// Defaults to the workspace name.
+	Message string `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
+	// Archives the workspace once the merge is pushed.
+	Archive       bool `protobuf:"varint,4,opt,name=archive,proto3" json:"archive,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MergeWorkspaceRequest) Reset() {
+	*x = MergeWorkspaceRequest{}
+	mi := &file_hangar_v1_client_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MergeWorkspaceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MergeWorkspaceRequest) ProtoMessage() {}
+
+func (x *MergeWorkspaceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MergeWorkspaceRequest.ProtoReflect.Descriptor instead.
+func (*MergeWorkspaceRequest) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *MergeWorkspaceRequest) GetWorkspaceId() string {
+	if x != nil {
+		return x.WorkspaceId
+	}
+	return ""
+}
+
+func (x *MergeWorkspaceRequest) GetStrategy() MergeStrategy {
+	if x != nil {
+		return x.Strategy
+	}
+	return MergeStrategy_MERGE_STRATEGY_UNSPECIFIED
+}
+
+func (x *MergeWorkspaceRequest) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *MergeWorkspaceRequest) GetArchive() bool {
+	if x != nil {
+		return x.Archive
+	}
+	return false
+}
+
+type MergeWorkspaceResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Workspace     *Workspace             `protobuf:"bytes,1,opt,name=workspace,proto3" json:"workspace,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MergeWorkspaceResponse) Reset() {
+	*x = MergeWorkspaceResponse{}
+	mi := &file_hangar_v1_client_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MergeWorkspaceResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MergeWorkspaceResponse) ProtoMessage() {}
+
+func (x *MergeWorkspaceResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MergeWorkspaceResponse.ProtoReflect.Descriptor instead.
+func (*MergeWorkspaceResponse) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *MergeWorkspaceResponse) GetWorkspace() *Workspace {
+	if x != nil {
+		return x.Workspace
+	}
+	return nil
+}
+
 type CreateChatRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	WorkspaceId   string                 `protobuf:"bytes,1,opt,name=workspace_id,json=workspaceId,proto3" json:"workspace_id,omitempty"`
@@ -775,7 +1132,7 @@ type CreateChatRequest struct {
 
 func (x *CreateChatRequest) Reset() {
 	*x = CreateChatRequest{}
-	mi := &file_hangar_v1_client_proto_msgTypes[14]
+	mi := &file_hangar_v1_client_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -787,7 +1144,7 @@ func (x *CreateChatRequest) String() string {
 func (*CreateChatRequest) ProtoMessage() {}
 
 func (x *CreateChatRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_client_proto_msgTypes[14]
+	mi := &file_hangar_v1_client_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -800,7 +1157,7 @@ func (x *CreateChatRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateChatRequest.ProtoReflect.Descriptor instead.
 func (*CreateChatRequest) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_client_proto_rawDescGZIP(), []int{14}
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *CreateChatRequest) GetWorkspaceId() string {
@@ -833,7 +1190,7 @@ type CreateChatResponse struct {
 
 func (x *CreateChatResponse) Reset() {
 	*x = CreateChatResponse{}
-	mi := &file_hangar_v1_client_proto_msgTypes[15]
+	mi := &file_hangar_v1_client_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -845,7 +1202,7 @@ func (x *CreateChatResponse) String() string {
 func (*CreateChatResponse) ProtoMessage() {}
 
 func (x *CreateChatResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_client_proto_msgTypes[15]
+	mi := &file_hangar_v1_client_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -858,7 +1215,7 @@ func (x *CreateChatResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateChatResponse.ProtoReflect.Descriptor instead.
 func (*CreateChatResponse) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_client_proto_rawDescGZIP(), []int{15}
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *CreateChatResponse) GetChat() *Chat {
@@ -877,7 +1234,7 @@ type ListChatsRequest struct {
 
 func (x *ListChatsRequest) Reset() {
 	*x = ListChatsRequest{}
-	mi := &file_hangar_v1_client_proto_msgTypes[16]
+	mi := &file_hangar_v1_client_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -889,7 +1246,7 @@ func (x *ListChatsRequest) String() string {
 func (*ListChatsRequest) ProtoMessage() {}
 
 func (x *ListChatsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_client_proto_msgTypes[16]
+	mi := &file_hangar_v1_client_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -902,7 +1259,7 @@ func (x *ListChatsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListChatsRequest.ProtoReflect.Descriptor instead.
 func (*ListChatsRequest) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_client_proto_rawDescGZIP(), []int{16}
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ListChatsRequest) GetWorkspaceId() string {
@@ -921,7 +1278,7 @@ type ListChatsResponse struct {
 
 func (x *ListChatsResponse) Reset() {
 	*x = ListChatsResponse{}
-	mi := &file_hangar_v1_client_proto_msgTypes[17]
+	mi := &file_hangar_v1_client_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -933,7 +1290,7 @@ func (x *ListChatsResponse) String() string {
 func (*ListChatsResponse) ProtoMessage() {}
 
 func (x *ListChatsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_client_proto_msgTypes[17]
+	mi := &file_hangar_v1_client_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -946,7 +1303,7 @@ func (x *ListChatsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListChatsResponse.ProtoReflect.Descriptor instead.
 func (*ListChatsResponse) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_client_proto_rawDescGZIP(), []int{17}
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ListChatsResponse) GetChats() []*Chat {
@@ -966,7 +1323,7 @@ type PostMessageRequest struct {
 
 func (x *PostMessageRequest) Reset() {
 	*x = PostMessageRequest{}
-	mi := &file_hangar_v1_client_proto_msgTypes[18]
+	mi := &file_hangar_v1_client_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -978,7 +1335,7 @@ func (x *PostMessageRequest) String() string {
 func (*PostMessageRequest) ProtoMessage() {}
 
 func (x *PostMessageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_client_proto_msgTypes[18]
+	mi := &file_hangar_v1_client_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -991,7 +1348,7 @@ func (x *PostMessageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PostMessageRequest.ProtoReflect.Descriptor instead.
 func (*PostMessageRequest) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_client_proto_rawDescGZIP(), []int{18}
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *PostMessageRequest) GetChatId() string {
@@ -1017,7 +1374,7 @@ type PostMessageResponse struct {
 
 func (x *PostMessageResponse) Reset() {
 	*x = PostMessageResponse{}
-	mi := &file_hangar_v1_client_proto_msgTypes[19]
+	mi := &file_hangar_v1_client_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1029,7 +1386,7 @@ func (x *PostMessageResponse) String() string {
 func (*PostMessageResponse) ProtoMessage() {}
 
 func (x *PostMessageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_client_proto_msgTypes[19]
+	mi := &file_hangar_v1_client_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1042,7 +1399,7 @@ func (x *PostMessageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PostMessageResponse.ProtoReflect.Descriptor instead.
 func (*PostMessageResponse) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_client_proto_rawDescGZIP(), []int{19}
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *PostMessageResponse) GetEvent() *Event {
@@ -1061,7 +1418,7 @@ type InterruptTurnRequest struct {
 
 func (x *InterruptTurnRequest) Reset() {
 	*x = InterruptTurnRequest{}
-	mi := &file_hangar_v1_client_proto_msgTypes[20]
+	mi := &file_hangar_v1_client_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1073,7 +1430,7 @@ func (x *InterruptTurnRequest) String() string {
 func (*InterruptTurnRequest) ProtoMessage() {}
 
 func (x *InterruptTurnRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_client_proto_msgTypes[20]
+	mi := &file_hangar_v1_client_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1086,7 +1443,7 @@ func (x *InterruptTurnRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InterruptTurnRequest.ProtoReflect.Descriptor instead.
 func (*InterruptTurnRequest) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_client_proto_rawDescGZIP(), []int{20}
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *InterruptTurnRequest) GetChatId() string {
@@ -1105,7 +1462,7 @@ type InterruptTurnResponse struct {
 
 func (x *InterruptTurnResponse) Reset() {
 	*x = InterruptTurnResponse{}
-	mi := &file_hangar_v1_client_proto_msgTypes[21]
+	mi := &file_hangar_v1_client_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1117,7 +1474,7 @@ func (x *InterruptTurnResponse) String() string {
 func (*InterruptTurnResponse) ProtoMessage() {}
 
 func (x *InterruptTurnResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_client_proto_msgTypes[21]
+	mi := &file_hangar_v1_client_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1130,7 +1487,7 @@ func (x *InterruptTurnResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InterruptTurnResponse.ProtoReflect.Descriptor instead.
 func (*InterruptTurnResponse) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_client_proto_rawDescGZIP(), []int{21}
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *InterruptTurnResponse) GetInterrupted() bool {
@@ -1150,7 +1507,7 @@ type SubscribeChatRequest struct {
 
 func (x *SubscribeChatRequest) Reset() {
 	*x = SubscribeChatRequest{}
-	mi := &file_hangar_v1_client_proto_msgTypes[22]
+	mi := &file_hangar_v1_client_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1162,7 +1519,7 @@ func (x *SubscribeChatRequest) String() string {
 func (*SubscribeChatRequest) ProtoMessage() {}
 
 func (x *SubscribeChatRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_client_proto_msgTypes[22]
+	mi := &file_hangar_v1_client_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1175,7 +1532,7 @@ func (x *SubscribeChatRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscribeChatRequest.ProtoReflect.Descriptor instead.
 func (*SubscribeChatRequest) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_client_proto_rawDescGZIP(), []int{22}
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *SubscribeChatRequest) GetChatId() string {
@@ -1201,7 +1558,7 @@ type SubscribeChatResponse struct {
 
 func (x *SubscribeChatResponse) Reset() {
 	*x = SubscribeChatResponse{}
-	mi := &file_hangar_v1_client_proto_msgTypes[23]
+	mi := &file_hangar_v1_client_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1213,7 +1570,7 @@ func (x *SubscribeChatResponse) String() string {
 func (*SubscribeChatResponse) ProtoMessage() {}
 
 func (x *SubscribeChatResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_client_proto_msgTypes[23]
+	mi := &file_hangar_v1_client_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1226,7 +1583,7 @@ func (x *SubscribeChatResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscribeChatResponse.ProtoReflect.Descriptor instead.
 func (*SubscribeChatResponse) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_client_proto_rawDescGZIP(), []int{23}
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *SubscribeChatResponse) GetEvent() *Event {
@@ -1246,7 +1603,7 @@ type ExportDiagnosticsRequest struct {
 
 func (x *ExportDiagnosticsRequest) Reset() {
 	*x = ExportDiagnosticsRequest{}
-	mi := &file_hangar_v1_client_proto_msgTypes[24]
+	mi := &file_hangar_v1_client_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1258,7 +1615,7 @@ func (x *ExportDiagnosticsRequest) String() string {
 func (*ExportDiagnosticsRequest) ProtoMessage() {}
 
 func (x *ExportDiagnosticsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_client_proto_msgTypes[24]
+	mi := &file_hangar_v1_client_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1271,7 +1628,7 @@ func (x *ExportDiagnosticsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportDiagnosticsRequest.ProtoReflect.Descriptor instead.
 func (*ExportDiagnosticsRequest) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_client_proto_rawDescGZIP(), []int{24}
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ExportDiagnosticsRequest) GetAppVersion() string {
@@ -1297,7 +1654,7 @@ type ExportDiagnosticsResponse struct {
 
 func (x *ExportDiagnosticsResponse) Reset() {
 	*x = ExportDiagnosticsResponse{}
-	mi := &file_hangar_v1_client_proto_msgTypes[25]
+	mi := &file_hangar_v1_client_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1309,7 +1666,7 @@ func (x *ExportDiagnosticsResponse) String() string {
 func (*ExportDiagnosticsResponse) ProtoMessage() {}
 
 func (x *ExportDiagnosticsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_client_proto_msgTypes[25]
+	mi := &file_hangar_v1_client_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1322,7 +1679,7 @@ func (x *ExportDiagnosticsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportDiagnosticsResponse.ProtoReflect.Descriptor instead.
 func (*ExportDiagnosticsResponse) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_client_proto_rawDescGZIP(), []int{25}
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ExportDiagnosticsResponse) GetZip() []byte {
@@ -1341,7 +1698,7 @@ type SetLogLevelRequest struct {
 
 func (x *SetLogLevelRequest) Reset() {
 	*x = SetLogLevelRequest{}
-	mi := &file_hangar_v1_client_proto_msgTypes[26]
+	mi := &file_hangar_v1_client_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1353,7 +1710,7 @@ func (x *SetLogLevelRequest) String() string {
 func (*SetLogLevelRequest) ProtoMessage() {}
 
 func (x *SetLogLevelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_client_proto_msgTypes[26]
+	mi := &file_hangar_v1_client_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1366,7 +1723,7 @@ func (x *SetLogLevelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetLogLevelRequest.ProtoReflect.Descriptor instead.
 func (*SetLogLevelRequest) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_client_proto_rawDescGZIP(), []int{26}
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *SetLogLevelRequest) GetLevel() LogLevel {
@@ -1384,7 +1741,7 @@ type SetLogLevelResponse struct {
 
 func (x *SetLogLevelResponse) Reset() {
 	*x = SetLogLevelResponse{}
-	mi := &file_hangar_v1_client_proto_msgTypes[27]
+	mi := &file_hangar_v1_client_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1396,7 +1753,7 @@ func (x *SetLogLevelResponse) String() string {
 func (*SetLogLevelResponse) ProtoMessage() {}
 
 func (x *SetLogLevelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_client_proto_msgTypes[27]
+	mi := &file_hangar_v1_client_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1409,7 +1766,7 @@ func (x *SetLogLevelResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetLogLevelResponse.ProtoReflect.Descriptor instead.
 func (*SetLogLevelResponse) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_client_proto_rawDescGZIP(), []int{27}
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{33}
 }
 
 var File_hangar_v1_client_proto protoreflect.FileDescriptor
@@ -1461,6 +1818,23 @@ const file_hangar_v1_client_proto_rawDesc = "" +
 	"\x17ArchiveWorkspaceRequest\x12!\n" +
 	"\fworkspace_id\x18\x01 \x01(\tR\vworkspaceId\"N\n" +
 	"\x18ArchiveWorkspaceResponse\x122\n" +
+	"\tworkspace\x18\x01 \x01(\v2\x14.hangar.v1.WorkspaceR\tworkspace\"<\n" +
+	"\x17GetWorkspaceDiffRequest\x12!\n" +
+	"\fworkspace_id\x18\x01 \x01(\tR\vworkspaceId\"?\n" +
+	"\x18GetWorkspaceDiffResponse\x12#\n" +
+	"\x04diff\x18\x01 \x01(\v2\x0f.hangar.v1.DiffR\x04diff\"e\n" +
+	"\x16OpenPullRequestRequest\x12!\n" +
+	"\fworkspace_id\x18\x01 \x01(\tR\vworkspaceId\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12\x12\n" +
+	"\x04body\x18\x03 \x01(\tR\x04body\"M\n" +
+	"\x17OpenPullRequestResponse\x122\n" +
+	"\tworkspace\x18\x01 \x01(\v2\x14.hangar.v1.WorkspaceR\tworkspace\"\xa4\x01\n" +
+	"\x15MergeWorkspaceRequest\x12!\n" +
+	"\fworkspace_id\x18\x01 \x01(\tR\vworkspaceId\x124\n" +
+	"\bstrategy\x18\x02 \x01(\x0e2\x18.hangar.v1.MergeStrategyR\bstrategy\x12\x18\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage\x12\x18\n" +
+	"\aarchive\x18\x04 \x01(\bR\aarchive\"L\n" +
+	"\x16MergeWorkspaceResponse\x122\n" +
 	"\tworkspace\x18\x01 \x01(\v2\x14.hangar.v1.WorkspaceR\tworkspace\"t\n" +
 	"\x11CreateChatRequest\x12!\n" +
 	"\fworkspace_id\x18\x01 \x01(\tR\vworkspaceId\x12\x14\n" +
@@ -1495,7 +1869,11 @@ const file_hangar_v1_client_proto_rawDesc = "" +
 	"\x03zip\x18\x01 \x01(\fR\x03zip\"?\n" +
 	"\x12SetLogLevelRequest\x12)\n" +
 	"\x05level\x18\x01 \x01(\x0e2\x13.hangar.v1.LogLevelR\x05level\"\x15\n" +
-	"\x13SetLogLevelResponse*w\n" +
+	"\x13SetLogLevelResponse*d\n" +
+	"\rMergeStrategy\x12\x1e\n" +
+	"\x1aMERGE_STRATEGY_UNSPECIFIED\x10\x00\x12\x19\n" +
+	"\x15MERGE_STRATEGY_SQUASH\x10\x01\x12\x18\n" +
+	"\x14MERGE_STRATEGY_MERGE\x10\x02*w\n" +
 	"\bLogLevel\x12\x19\n" +
 	"\x15LOG_LEVEL_UNSPECIFIED\x10\x00\x12\x13\n" +
 	"\x0fLOG_LEVEL_DEBUG\x10\x01\x12\x12\n" +
@@ -1505,13 +1883,16 @@ const file_hangar_v1_client_proto_rawDesc = "" +
 	"\x0eProjectService\x12I\n" +
 	"\n" +
 	"AddProject\x12\x1c.hangar.v1.AddProjectRequest\x1a\x1d.hangar.v1.AddProjectResponse\x12O\n" +
-	"\fListProjects\x12\x1e.hangar.v1.ListProjectsRequest\x1a\x1f.hangar.v1.ListProjectsResponse2\xd4\x03\n" +
+	"\fListProjects\x12\x1e.hangar.v1.ListProjectsRequest\x1a\x1f.hangar.v1.ListProjectsResponse2\xe2\x05\n" +
 	"\x10WorkspaceService\x12X\n" +
 	"\x0fCreateWorkspace\x12!.hangar.v1.CreateWorkspaceRequest\x1a\".hangar.v1.CreateWorkspaceResponse\x12U\n" +
 	"\x0eListWorkspaces\x12 .hangar.v1.ListWorkspacesRequest\x1a!.hangar.v1.ListWorkspacesResponse\x12^\n" +
 	"\x11ActivateWorkspace\x12#.hangar.v1.ActivateWorkspaceRequest\x1a$.hangar.v1.ActivateWorkspaceResponse\x12R\n" +
 	"\rIdleWorkspace\x12\x1f.hangar.v1.IdleWorkspaceRequest\x1a .hangar.v1.IdleWorkspaceResponse\x12[\n" +
-	"\x10ArchiveWorkspace\x12\".hangar.v1.ArchiveWorkspaceRequest\x1a#.hangar.v1.ArchiveWorkspaceResponse2\x98\x03\n" +
+	"\x10ArchiveWorkspace\x12\".hangar.v1.ArchiveWorkspaceRequest\x1a#.hangar.v1.ArchiveWorkspaceResponse\x12[\n" +
+	"\x10GetWorkspaceDiff\x12\".hangar.v1.GetWorkspaceDiffRequest\x1a#.hangar.v1.GetWorkspaceDiffResponse\x12X\n" +
+	"\x0fOpenPullRequest\x12!.hangar.v1.OpenPullRequestRequest\x1a\".hangar.v1.OpenPullRequestResponse\x12U\n" +
+	"\x0eMergeWorkspace\x12 .hangar.v1.MergeWorkspaceRequest\x1a!.hangar.v1.MergeWorkspaceResponse2\x98\x03\n" +
 	"\vChatService\x12I\n" +
 	"\n" +
 	"CreateChat\x12\x1c.hangar.v1.CreateChatRequest\x1a\x1d.hangar.v1.CreateChatResponse\x12F\n" +
@@ -1537,97 +1918,115 @@ func file_hangar_v1_client_proto_rawDescGZIP() []byte {
 	return file_hangar_v1_client_proto_rawDescData
 }
 
-var file_hangar_v1_client_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_hangar_v1_client_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
+var file_hangar_v1_client_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_hangar_v1_client_proto_msgTypes = make([]protoimpl.MessageInfo, 34)
 var file_hangar_v1_client_proto_goTypes = []any{
-	(LogLevel)(0),                     // 0: hangar.v1.LogLevel
-	(*AddProjectRequest)(nil),         // 1: hangar.v1.AddProjectRequest
-	(*AddProjectResponse)(nil),        // 2: hangar.v1.AddProjectResponse
-	(*ListProjectsRequest)(nil),       // 3: hangar.v1.ListProjectsRequest
-	(*ListProjectsResponse)(nil),      // 4: hangar.v1.ListProjectsResponse
-	(*CreateWorkspaceRequest)(nil),    // 5: hangar.v1.CreateWorkspaceRequest
-	(*CreateWorkspaceResponse)(nil),   // 6: hangar.v1.CreateWorkspaceResponse
-	(*ListWorkspacesRequest)(nil),     // 7: hangar.v1.ListWorkspacesRequest
-	(*ListWorkspacesResponse)(nil),    // 8: hangar.v1.ListWorkspacesResponse
-	(*ActivateWorkspaceRequest)(nil),  // 9: hangar.v1.ActivateWorkspaceRequest
-	(*ActivateWorkspaceResponse)(nil), // 10: hangar.v1.ActivateWorkspaceResponse
-	(*IdleWorkspaceRequest)(nil),      // 11: hangar.v1.IdleWorkspaceRequest
-	(*IdleWorkspaceResponse)(nil),     // 12: hangar.v1.IdleWorkspaceResponse
-	(*ArchiveWorkspaceRequest)(nil),   // 13: hangar.v1.ArchiveWorkspaceRequest
-	(*ArchiveWorkspaceResponse)(nil),  // 14: hangar.v1.ArchiveWorkspaceResponse
-	(*CreateChatRequest)(nil),         // 15: hangar.v1.CreateChatRequest
-	(*CreateChatResponse)(nil),        // 16: hangar.v1.CreateChatResponse
-	(*ListChatsRequest)(nil),          // 17: hangar.v1.ListChatsRequest
-	(*ListChatsResponse)(nil),         // 18: hangar.v1.ListChatsResponse
-	(*PostMessageRequest)(nil),        // 19: hangar.v1.PostMessageRequest
-	(*PostMessageResponse)(nil),       // 20: hangar.v1.PostMessageResponse
-	(*InterruptTurnRequest)(nil),      // 21: hangar.v1.InterruptTurnRequest
-	(*InterruptTurnResponse)(nil),     // 22: hangar.v1.InterruptTurnResponse
-	(*SubscribeChatRequest)(nil),      // 23: hangar.v1.SubscribeChatRequest
-	(*SubscribeChatResponse)(nil),     // 24: hangar.v1.SubscribeChatResponse
-	(*ExportDiagnosticsRequest)(nil),  // 25: hangar.v1.ExportDiagnosticsRequest
-	(*ExportDiagnosticsResponse)(nil), // 26: hangar.v1.ExportDiagnosticsResponse
-	(*SetLogLevelRequest)(nil),        // 27: hangar.v1.SetLogLevelRequest
-	(*SetLogLevelResponse)(nil),       // 28: hangar.v1.SetLogLevelResponse
-	(MergeMode)(0),                    // 29: hangar.v1.MergeMode
-	(CodeRemote)(0),                   // 30: hangar.v1.CodeRemote
-	(*Project)(nil),                   // 31: hangar.v1.Project
-	(*Agent)(nil),                     // 32: hangar.v1.Agent
-	(*Workspace)(nil),                 // 33: hangar.v1.Workspace
-	(*Chat)(nil),                      // 34: hangar.v1.Chat
-	(*Event)(nil),                     // 35: hangar.v1.Event
+	(MergeStrategy)(0),                // 0: hangar.v1.MergeStrategy
+	(LogLevel)(0),                     // 1: hangar.v1.LogLevel
+	(*AddProjectRequest)(nil),         // 2: hangar.v1.AddProjectRequest
+	(*AddProjectResponse)(nil),        // 3: hangar.v1.AddProjectResponse
+	(*ListProjectsRequest)(nil),       // 4: hangar.v1.ListProjectsRequest
+	(*ListProjectsResponse)(nil),      // 5: hangar.v1.ListProjectsResponse
+	(*CreateWorkspaceRequest)(nil),    // 6: hangar.v1.CreateWorkspaceRequest
+	(*CreateWorkspaceResponse)(nil),   // 7: hangar.v1.CreateWorkspaceResponse
+	(*ListWorkspacesRequest)(nil),     // 8: hangar.v1.ListWorkspacesRequest
+	(*ListWorkspacesResponse)(nil),    // 9: hangar.v1.ListWorkspacesResponse
+	(*ActivateWorkspaceRequest)(nil),  // 10: hangar.v1.ActivateWorkspaceRequest
+	(*ActivateWorkspaceResponse)(nil), // 11: hangar.v1.ActivateWorkspaceResponse
+	(*IdleWorkspaceRequest)(nil),      // 12: hangar.v1.IdleWorkspaceRequest
+	(*IdleWorkspaceResponse)(nil),     // 13: hangar.v1.IdleWorkspaceResponse
+	(*ArchiveWorkspaceRequest)(nil),   // 14: hangar.v1.ArchiveWorkspaceRequest
+	(*ArchiveWorkspaceResponse)(nil),  // 15: hangar.v1.ArchiveWorkspaceResponse
+	(*GetWorkspaceDiffRequest)(nil),   // 16: hangar.v1.GetWorkspaceDiffRequest
+	(*GetWorkspaceDiffResponse)(nil),  // 17: hangar.v1.GetWorkspaceDiffResponse
+	(*OpenPullRequestRequest)(nil),    // 18: hangar.v1.OpenPullRequestRequest
+	(*OpenPullRequestResponse)(nil),   // 19: hangar.v1.OpenPullRequestResponse
+	(*MergeWorkspaceRequest)(nil),     // 20: hangar.v1.MergeWorkspaceRequest
+	(*MergeWorkspaceResponse)(nil),    // 21: hangar.v1.MergeWorkspaceResponse
+	(*CreateChatRequest)(nil),         // 22: hangar.v1.CreateChatRequest
+	(*CreateChatResponse)(nil),        // 23: hangar.v1.CreateChatResponse
+	(*ListChatsRequest)(nil),          // 24: hangar.v1.ListChatsRequest
+	(*ListChatsResponse)(nil),         // 25: hangar.v1.ListChatsResponse
+	(*PostMessageRequest)(nil),        // 26: hangar.v1.PostMessageRequest
+	(*PostMessageResponse)(nil),       // 27: hangar.v1.PostMessageResponse
+	(*InterruptTurnRequest)(nil),      // 28: hangar.v1.InterruptTurnRequest
+	(*InterruptTurnResponse)(nil),     // 29: hangar.v1.InterruptTurnResponse
+	(*SubscribeChatRequest)(nil),      // 30: hangar.v1.SubscribeChatRequest
+	(*SubscribeChatResponse)(nil),     // 31: hangar.v1.SubscribeChatResponse
+	(*ExportDiagnosticsRequest)(nil),  // 32: hangar.v1.ExportDiagnosticsRequest
+	(*ExportDiagnosticsResponse)(nil), // 33: hangar.v1.ExportDiagnosticsResponse
+	(*SetLogLevelRequest)(nil),        // 34: hangar.v1.SetLogLevelRequest
+	(*SetLogLevelResponse)(nil),       // 35: hangar.v1.SetLogLevelResponse
+	(MergeMode)(0),                    // 36: hangar.v1.MergeMode
+	(CodeRemote)(0),                   // 37: hangar.v1.CodeRemote
+	(*Project)(nil),                   // 38: hangar.v1.Project
+	(*Agent)(nil),                     // 39: hangar.v1.Agent
+	(*Workspace)(nil),                 // 40: hangar.v1.Workspace
+	(*Chat)(nil),                      // 41: hangar.v1.Chat
+	(*Diff)(nil),                      // 42: hangar.v1.Diff
+	(*Event)(nil),                     // 43: hangar.v1.Event
 }
 var file_hangar_v1_client_proto_depIdxs = []int32{
-	29, // 0: hangar.v1.AddProjectRequest.merge_mode:type_name -> hangar.v1.MergeMode
-	30, // 1: hangar.v1.AddProjectRequest.code_remote:type_name -> hangar.v1.CodeRemote
-	31, // 2: hangar.v1.AddProjectResponse.project:type_name -> hangar.v1.Project
-	31, // 3: hangar.v1.ListProjectsResponse.projects:type_name -> hangar.v1.Project
-	32, // 4: hangar.v1.CreateWorkspaceRequest.agent:type_name -> hangar.v1.Agent
-	33, // 5: hangar.v1.CreateWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
-	34, // 6: hangar.v1.CreateWorkspaceResponse.chat:type_name -> hangar.v1.Chat
-	33, // 7: hangar.v1.ListWorkspacesResponse.workspaces:type_name -> hangar.v1.Workspace
-	33, // 8: hangar.v1.ActivateWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
-	33, // 9: hangar.v1.IdleWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
-	33, // 10: hangar.v1.ArchiveWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
-	32, // 11: hangar.v1.CreateChatRequest.agent:type_name -> hangar.v1.Agent
-	34, // 12: hangar.v1.CreateChatResponse.chat:type_name -> hangar.v1.Chat
-	34, // 13: hangar.v1.ListChatsResponse.chats:type_name -> hangar.v1.Chat
-	35, // 14: hangar.v1.PostMessageResponse.event:type_name -> hangar.v1.Event
-	35, // 15: hangar.v1.SubscribeChatResponse.event:type_name -> hangar.v1.Event
-	0,  // 16: hangar.v1.SetLogLevelRequest.level:type_name -> hangar.v1.LogLevel
-	1,  // 17: hangar.v1.ProjectService.AddProject:input_type -> hangar.v1.AddProjectRequest
-	3,  // 18: hangar.v1.ProjectService.ListProjects:input_type -> hangar.v1.ListProjectsRequest
-	5,  // 19: hangar.v1.WorkspaceService.CreateWorkspace:input_type -> hangar.v1.CreateWorkspaceRequest
-	7,  // 20: hangar.v1.WorkspaceService.ListWorkspaces:input_type -> hangar.v1.ListWorkspacesRequest
-	9,  // 21: hangar.v1.WorkspaceService.ActivateWorkspace:input_type -> hangar.v1.ActivateWorkspaceRequest
-	11, // 22: hangar.v1.WorkspaceService.IdleWorkspace:input_type -> hangar.v1.IdleWorkspaceRequest
-	13, // 23: hangar.v1.WorkspaceService.ArchiveWorkspace:input_type -> hangar.v1.ArchiveWorkspaceRequest
-	15, // 24: hangar.v1.ChatService.CreateChat:input_type -> hangar.v1.CreateChatRequest
-	17, // 25: hangar.v1.ChatService.ListChats:input_type -> hangar.v1.ListChatsRequest
-	19, // 26: hangar.v1.ChatService.PostMessage:input_type -> hangar.v1.PostMessageRequest
-	21, // 27: hangar.v1.ChatService.InterruptTurn:input_type -> hangar.v1.InterruptTurnRequest
-	23, // 28: hangar.v1.ChatService.SubscribeChat:input_type -> hangar.v1.SubscribeChatRequest
-	25, // 29: hangar.v1.EngineService.ExportDiagnostics:input_type -> hangar.v1.ExportDiagnosticsRequest
-	27, // 30: hangar.v1.EngineService.SetLogLevel:input_type -> hangar.v1.SetLogLevelRequest
-	2,  // 31: hangar.v1.ProjectService.AddProject:output_type -> hangar.v1.AddProjectResponse
-	4,  // 32: hangar.v1.ProjectService.ListProjects:output_type -> hangar.v1.ListProjectsResponse
-	6,  // 33: hangar.v1.WorkspaceService.CreateWorkspace:output_type -> hangar.v1.CreateWorkspaceResponse
-	8,  // 34: hangar.v1.WorkspaceService.ListWorkspaces:output_type -> hangar.v1.ListWorkspacesResponse
-	10, // 35: hangar.v1.WorkspaceService.ActivateWorkspace:output_type -> hangar.v1.ActivateWorkspaceResponse
-	12, // 36: hangar.v1.WorkspaceService.IdleWorkspace:output_type -> hangar.v1.IdleWorkspaceResponse
-	14, // 37: hangar.v1.WorkspaceService.ArchiveWorkspace:output_type -> hangar.v1.ArchiveWorkspaceResponse
-	16, // 38: hangar.v1.ChatService.CreateChat:output_type -> hangar.v1.CreateChatResponse
-	18, // 39: hangar.v1.ChatService.ListChats:output_type -> hangar.v1.ListChatsResponse
-	20, // 40: hangar.v1.ChatService.PostMessage:output_type -> hangar.v1.PostMessageResponse
-	22, // 41: hangar.v1.ChatService.InterruptTurn:output_type -> hangar.v1.InterruptTurnResponse
-	24, // 42: hangar.v1.ChatService.SubscribeChat:output_type -> hangar.v1.SubscribeChatResponse
-	26, // 43: hangar.v1.EngineService.ExportDiagnostics:output_type -> hangar.v1.ExportDiagnosticsResponse
-	28, // 44: hangar.v1.EngineService.SetLogLevel:output_type -> hangar.v1.SetLogLevelResponse
-	31, // [31:45] is the sub-list for method output_type
-	17, // [17:31] is the sub-list for method input_type
-	17, // [17:17] is the sub-list for extension type_name
-	17, // [17:17] is the sub-list for extension extendee
-	0,  // [0:17] is the sub-list for field type_name
+	36, // 0: hangar.v1.AddProjectRequest.merge_mode:type_name -> hangar.v1.MergeMode
+	37, // 1: hangar.v1.AddProjectRequest.code_remote:type_name -> hangar.v1.CodeRemote
+	38, // 2: hangar.v1.AddProjectResponse.project:type_name -> hangar.v1.Project
+	38, // 3: hangar.v1.ListProjectsResponse.projects:type_name -> hangar.v1.Project
+	39, // 4: hangar.v1.CreateWorkspaceRequest.agent:type_name -> hangar.v1.Agent
+	40, // 5: hangar.v1.CreateWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
+	41, // 6: hangar.v1.CreateWorkspaceResponse.chat:type_name -> hangar.v1.Chat
+	40, // 7: hangar.v1.ListWorkspacesResponse.workspaces:type_name -> hangar.v1.Workspace
+	40, // 8: hangar.v1.ActivateWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
+	40, // 9: hangar.v1.IdleWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
+	40, // 10: hangar.v1.ArchiveWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
+	42, // 11: hangar.v1.GetWorkspaceDiffResponse.diff:type_name -> hangar.v1.Diff
+	40, // 12: hangar.v1.OpenPullRequestResponse.workspace:type_name -> hangar.v1.Workspace
+	0,  // 13: hangar.v1.MergeWorkspaceRequest.strategy:type_name -> hangar.v1.MergeStrategy
+	40, // 14: hangar.v1.MergeWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
+	39, // 15: hangar.v1.CreateChatRequest.agent:type_name -> hangar.v1.Agent
+	41, // 16: hangar.v1.CreateChatResponse.chat:type_name -> hangar.v1.Chat
+	41, // 17: hangar.v1.ListChatsResponse.chats:type_name -> hangar.v1.Chat
+	43, // 18: hangar.v1.PostMessageResponse.event:type_name -> hangar.v1.Event
+	43, // 19: hangar.v1.SubscribeChatResponse.event:type_name -> hangar.v1.Event
+	1,  // 20: hangar.v1.SetLogLevelRequest.level:type_name -> hangar.v1.LogLevel
+	2,  // 21: hangar.v1.ProjectService.AddProject:input_type -> hangar.v1.AddProjectRequest
+	4,  // 22: hangar.v1.ProjectService.ListProjects:input_type -> hangar.v1.ListProjectsRequest
+	6,  // 23: hangar.v1.WorkspaceService.CreateWorkspace:input_type -> hangar.v1.CreateWorkspaceRequest
+	8,  // 24: hangar.v1.WorkspaceService.ListWorkspaces:input_type -> hangar.v1.ListWorkspacesRequest
+	10, // 25: hangar.v1.WorkspaceService.ActivateWorkspace:input_type -> hangar.v1.ActivateWorkspaceRequest
+	12, // 26: hangar.v1.WorkspaceService.IdleWorkspace:input_type -> hangar.v1.IdleWorkspaceRequest
+	14, // 27: hangar.v1.WorkspaceService.ArchiveWorkspace:input_type -> hangar.v1.ArchiveWorkspaceRequest
+	16, // 28: hangar.v1.WorkspaceService.GetWorkspaceDiff:input_type -> hangar.v1.GetWorkspaceDiffRequest
+	18, // 29: hangar.v1.WorkspaceService.OpenPullRequest:input_type -> hangar.v1.OpenPullRequestRequest
+	20, // 30: hangar.v1.WorkspaceService.MergeWorkspace:input_type -> hangar.v1.MergeWorkspaceRequest
+	22, // 31: hangar.v1.ChatService.CreateChat:input_type -> hangar.v1.CreateChatRequest
+	24, // 32: hangar.v1.ChatService.ListChats:input_type -> hangar.v1.ListChatsRequest
+	26, // 33: hangar.v1.ChatService.PostMessage:input_type -> hangar.v1.PostMessageRequest
+	28, // 34: hangar.v1.ChatService.InterruptTurn:input_type -> hangar.v1.InterruptTurnRequest
+	30, // 35: hangar.v1.ChatService.SubscribeChat:input_type -> hangar.v1.SubscribeChatRequest
+	32, // 36: hangar.v1.EngineService.ExportDiagnostics:input_type -> hangar.v1.ExportDiagnosticsRequest
+	34, // 37: hangar.v1.EngineService.SetLogLevel:input_type -> hangar.v1.SetLogLevelRequest
+	3,  // 38: hangar.v1.ProjectService.AddProject:output_type -> hangar.v1.AddProjectResponse
+	5,  // 39: hangar.v1.ProjectService.ListProjects:output_type -> hangar.v1.ListProjectsResponse
+	7,  // 40: hangar.v1.WorkspaceService.CreateWorkspace:output_type -> hangar.v1.CreateWorkspaceResponse
+	9,  // 41: hangar.v1.WorkspaceService.ListWorkspaces:output_type -> hangar.v1.ListWorkspacesResponse
+	11, // 42: hangar.v1.WorkspaceService.ActivateWorkspace:output_type -> hangar.v1.ActivateWorkspaceResponse
+	13, // 43: hangar.v1.WorkspaceService.IdleWorkspace:output_type -> hangar.v1.IdleWorkspaceResponse
+	15, // 44: hangar.v1.WorkspaceService.ArchiveWorkspace:output_type -> hangar.v1.ArchiveWorkspaceResponse
+	17, // 45: hangar.v1.WorkspaceService.GetWorkspaceDiff:output_type -> hangar.v1.GetWorkspaceDiffResponse
+	19, // 46: hangar.v1.WorkspaceService.OpenPullRequest:output_type -> hangar.v1.OpenPullRequestResponse
+	21, // 47: hangar.v1.WorkspaceService.MergeWorkspace:output_type -> hangar.v1.MergeWorkspaceResponse
+	23, // 48: hangar.v1.ChatService.CreateChat:output_type -> hangar.v1.CreateChatResponse
+	25, // 49: hangar.v1.ChatService.ListChats:output_type -> hangar.v1.ListChatsResponse
+	27, // 50: hangar.v1.ChatService.PostMessage:output_type -> hangar.v1.PostMessageResponse
+	29, // 51: hangar.v1.ChatService.InterruptTurn:output_type -> hangar.v1.InterruptTurnResponse
+	31, // 52: hangar.v1.ChatService.SubscribeChat:output_type -> hangar.v1.SubscribeChatResponse
+	33, // 53: hangar.v1.EngineService.ExportDiagnostics:output_type -> hangar.v1.ExportDiagnosticsResponse
+	35, // 54: hangar.v1.EngineService.SetLogLevel:output_type -> hangar.v1.SetLogLevelResponse
+	38, // [38:55] is the sub-list for method output_type
+	21, // [21:38] is the sub-list for method input_type
+	21, // [21:21] is the sub-list for extension type_name
+	21, // [21:21] is the sub-list for extension extendee
+	0,  // [0:21] is the sub-list for field type_name
 }
 
 func init() { file_hangar_v1_client_proto_init() }
@@ -1641,8 +2040,8 @@ func file_hangar_v1_client_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_hangar_v1_client_proto_rawDesc), len(file_hangar_v1_client_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   28,
+			NumEnums:      2,
+			NumMessages:   34,
 			NumExtensions: 0,
 			NumServices:   4,
 		},

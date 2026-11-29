@@ -47,6 +47,56 @@ message Workspace {
   WorkspaceStatus status = 6;
   google.protobuf.Timestamp created_at = 7;
   google.protobuf.Timestamp updated_at = 8;
+  // The pull request OpenPullRequest last opened or found; its state on the code host is not tracked yet.
+  string pull_request_url = 9;
+  // The latest commit MergeWorkspace added to the base branch; empty until it succeeds.
+  string merge_commit = 10;
+}
+
+enum FileStatus {
+  FILE_STATUS_UNSPECIFIED = 0;
+  FILE_STATUS_ADDED = 1;
+  FILE_STATUS_MODIFIED = 2;
+  FILE_STATUS_DELETED = 3;
+  FILE_STATUS_RENAMED = 4;
+}
+
+message FileDiff {
+  string path = 1;
+  // Set for renames only.
+  string old_path = 2;
+  FileStatus status = 3;
+  bool binary = 4;
+  int32 additions = 5;
+  int32 deletions = 6;
+  // The file's unified patch, starting at its diff --git header.
+  string patch = 7;
+}
+
+// A workspace branch compared with its merge-base with the base branch, as a pull request shows it.
+message Diff {
+  string base_branch = 1;
+  string base_commit = 2;
+  string head_commit = 3;
+  repeated FileDiff files = 4;
+}
+
+enum ShipErrorReason {
+  SHIP_ERROR_REASON_UNSPECIFIED = 0;
+  SHIP_ERROR_REASON_BUSY = 1;
+  SHIP_ERROR_REASON_NO_CHANGES = 2;
+  SHIP_ERROR_REASON_CONFLICT = 3;
+  SHIP_ERROR_REASON_REMOTE_REJECTED = 4;
+  SHIP_ERROR_REASON_REMOTE_AUTH = 5;
+  SHIP_ERROR_REASON_GH_MISSING = 6;
+  SHIP_ERROR_REASON_GH_UNAUTHENTICATED = 7;
+}
+
+// Attached to FailedPrecondition errors of OpenPullRequest and MergeWorkspace.
+message ShipErrorDetail {
+  ShipErrorReason reason = 1;
+  // The conflicting paths when reason is CONFLICT.
+  repeated string paths = 2;
 }
 
 message Agent {

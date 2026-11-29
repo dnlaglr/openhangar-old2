@@ -21,7 +21,7 @@ func (q *Queries) DeleteWorkspace(ctx context.Context, id string) error {
 }
 
 const getWorkspace = `-- name: GetWorkspace :one
-SELECT id, project_id, name, slug, status, created_at, updated_at FROM workspaces WHERE id = ?
+SELECT id, project_id, name, slug, status, created_at, updated_at, pull_request_url, merge_commit FROM workspaces WHERE id = ?
 `
 
 func (q *Queries) GetWorkspace(ctx context.Context, id string) (Workspace, error) {
@@ -35,6 +35,8 @@ func (q *Queries) GetWorkspace(ctx context.Context, id string) (Workspace, error
 		&i.Status,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.PullRequestUrl,
+		&i.MergeCommit,
 	)
 	return i, err
 }
@@ -94,7 +96,7 @@ func (q *Queries) ListWorkspaceSlugs(ctx context.Context, projectID string) ([]s
 }
 
 const listWorkspaces = `-- name: ListWorkspaces :many
-SELECT id, project_id, name, slug, status, created_at, updated_at FROM workspaces WHERE project_id = ? ORDER BY created_at, id
+SELECT id, project_id, name, slug, status, created_at, updated_at, pull_request_url, merge_commit FROM workspaces WHERE project_id = ? ORDER BY created_at, id
 `
 
 func (q *Queries) ListWorkspaces(ctx context.Context, projectID string) ([]Workspace, error) {
@@ -114,6 +116,8 @@ func (q *Queries) ListWorkspaces(ctx context.Context, projectID string) ([]Works
 			&i.Status,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.PullRequestUrl,
+			&i.MergeCommit,
 		); err != nil {
 			return nil, err
 		}
@@ -129,7 +133,7 @@ func (q *Queries) ListWorkspaces(ctx context.Context, projectID string) ([]Works
 }
 
 const listWorkspacesByStatus = `-- name: ListWorkspacesByStatus :many
-SELECT id, project_id, name, slug, status, created_at, updated_at FROM workspaces WHERE status = ? ORDER BY created_at, id
+SELECT id, project_id, name, slug, status, created_at, updated_at, pull_request_url, merge_commit FROM workspaces WHERE status = ? ORDER BY created_at, id
 `
 
 func (q *Queries) ListWorkspacesByStatus(ctx context.Context, status domain.WorkspaceStatus) ([]Workspace, error) {
@@ -149,6 +153,8 @@ func (q *Queries) ListWorkspacesByStatus(ctx context.Context, status domain.Work
 			&i.Status,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.PullRequestUrl,
+			&i.MergeCommit,
 		); err != nil {
 			return nil, err
 		}
@@ -161,6 +167,36 @@ func (q *Queries) ListWorkspacesByStatus(ctx context.Context, status domain.Work
 		return nil, err
 	}
 	return items, nil
+}
+
+const updateWorkspaceMergeCommit = `-- name: UpdateWorkspaceMergeCommit :exec
+UPDATE workspaces SET merge_commit = ?1, updated_at = ?2 WHERE id = ?3
+`
+
+type UpdateWorkspaceMergeCommitParams struct {
+	MergeCommit string
+	UpdatedAt   int64
+	ID          string
+}
+
+func (q *Queries) UpdateWorkspaceMergeCommit(ctx context.Context, arg UpdateWorkspaceMergeCommitParams) error {
+	_, err := q.db.ExecContext(ctx, updateWorkspaceMergeCommit, arg.MergeCommit, arg.UpdatedAt, arg.ID)
+	return err
+}
+
+const updateWorkspacePullRequestURL = `-- name: UpdateWorkspacePullRequestURL :exec
+UPDATE workspaces SET pull_request_url = ?1, updated_at = ?2 WHERE id = ?3
+`
+
+type UpdateWorkspacePullRequestURLParams struct {
+	PullRequestUrl string
+	UpdatedAt      int64
+	ID             string
+}
+
+func (q *Queries) UpdateWorkspacePullRequestURL(ctx context.Context, arg UpdateWorkspacePullRequestURLParams) error {
+	_, err := q.db.ExecContext(ctx, updateWorkspacePullRequestURL, arg.PullRequestUrl, arg.UpdatedAt, arg.ID)
+	return err
 }
 
 const updateWorkspaceStatus = `-- name: UpdateWorkspaceStatus :execrows

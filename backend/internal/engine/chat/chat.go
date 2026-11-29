@@ -1,6 +1,7 @@
 package chat
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -16,6 +17,8 @@ import (
 	"github.com/dnlaglr/openhangar/backend/internal/engine/store"
 	"github.com/dnlaglr/openhangar/backend/internal/shared/logging"
 )
+
+var ErrBusy = errors.New("workspace has a turn running or queued")
 
 // Service runs chat turns one at a time per workspace, because all chats of a workspace share one worktree.
 type Service struct {
@@ -125,14 +128,60 @@ func (s *Service) Close() {
 	s.wg.Wait()
 }
 
-func (s *Service) kick(workspaceID string) {
+// Hold keeps turns from starting in the workspace until release is called; messages posted meanwhile run after it.
+// It fails with ErrBusy while a turn runs or messages wait, and commits whatever a crashed turn left in the sandbox.
+func (s *Service) Hold(ctx context.Context, w domain.Workspace) (release func(), err error) {
 	s.mu.Lock()
-	defer s.mu.Unlock()
+	s.init()
+	_, running := s.workers[w.ID]
+	if !running {
+		s.workers[w.ID] = false
+	}
+	s.mu.Unlock()
+	if running {
+		return nil, ErrBusy
+	}
+
+	release = func() {
+		s.mu.Lock()
+		again := s.workers[w.ID]
+		delete(s.workers, w.ID)
+		s.mu.Unlock()
+		if again {
+			s.kick(w.ID)
+		}
+	}
+	defer func() {
+		if err != nil {
+			release()
+		}
+	}()
+
+	if _, queue, err := s.nextQueue(ctx, w.ID); err != nil || len(queue) > 0 {
+		return nil, cmp.Or(err, ErrBusy)
+	}
+	if w.Status != domain.WorkspaceActive {
+		return release, nil
+	}
+	if _, err := s.checkpoint(ctx, sandbox.NewSpec(w, s.Repos.Dir(w.ProjectID)), leftoverSubject); err != nil {
+		return nil, fmt.Errorf("checkpoint leftovers: %w", err)
+	}
+
+	return release, nil
+}
+
+func (s *Service) init() {
 	if s.base == nil {
 		s.base, s.stop = context.WithCancel(context.Background())
 		s.workers = map[string]bool{}
 		s.turns = map[string]context.CancelFunc{}
 	}
+}
+
+func (s *Service) kick(workspaceID string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.init()
 	if s.base.Err() != nil {
 		return
 	}

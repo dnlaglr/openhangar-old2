@@ -44,13 +44,15 @@ func (s *Store) WorkspacesWithStatus(ctx context.Context, status domain.Workspac
 
 func workspaceFromRow(row db.Workspace) domain.Workspace {
 	return domain.Workspace{
-		ID:        row.ID,
-		ProjectID: row.ProjectID,
-		Name:      row.Name,
-		Slug:      row.Slug,
-		Status:    row.Status,
-		CreatedAt: fromMillis(row.CreatedAt),
-		UpdatedAt: fromMillis(row.UpdatedAt),
+		ID:             row.ID,
+		ProjectID:      row.ProjectID,
+		Name:           row.Name,
+		Slug:           row.Slug,
+		Status:         row.Status,
+		PullRequestURL: row.PullRequestUrl,
+		MergeCommit:    row.MergeCommit,
+		CreatedAt:      fromMillis(row.CreatedAt),
+		UpdatedAt:      fromMillis(row.UpdatedAt),
 	}
 }
 
@@ -81,4 +83,12 @@ func (s *Store) SetWorkspaceStatus(ctx context.Context, id string, from, to doma
 
 func (s *Store) DeleteWorkspace(ctx context.Context, id string) error {
 	return s.q.DeleteWorkspace(ctx, id)
+}
+
+func (s *Store) SetWorkspacePullRequestURL(ctx context.Context, id, url string, at time.Time) error {
+	return s.q.UpdateWorkspacePullRequestURL(ctx, db.UpdateWorkspacePullRequestURLParams{ID: id, PullRequestUrl: url, UpdatedAt: at.UnixMilli()})
+}
+
+func (s *Store) SetWorkspaceMergeCommit(ctx context.Context, id, commit string, at time.Time) error {
+	return s.q.UpdateWorkspaceMergeCommit(ctx, db.UpdateWorkspaceMergeCommitParams{ID: id, MergeCommit: commit, UpdatedAt: at.UnixMilli()})
 }

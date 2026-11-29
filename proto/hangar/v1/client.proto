@@ -36,6 +36,11 @@ service WorkspaceService {
   rpc ActivateWorkspace(ActivateWorkspaceRequest) returns (ActivateWorkspaceResponse);
   rpc IdleWorkspace(IdleWorkspaceRequest) returns (IdleWorkspaceResponse);
   rpc ArchiveWorkspace(ArchiveWorkspaceRequest) returns (ArchiveWorkspaceResponse);
+  rpc GetWorkspaceDiff(GetWorkspaceDiffRequest) returns (GetWorkspaceDiffResponse);
+  // Pushes the workspace branch and opens a pull request for it, or reuses the open one. Merge mode PR only.
+  rpc OpenPullRequest(OpenPullRequestRequest) returns (OpenPullRequestResponse);
+  // Merges the workspace branch into the base branch and pushes the base. Merge mode LOCAL only.
+  rpc MergeWorkspace(MergeWorkspaceRequest) returns (MergeWorkspaceResponse);
 }
 
 message CreateWorkspaceRequest {
@@ -78,6 +83,45 @@ message ArchiveWorkspaceRequest {
 }
 
 message ArchiveWorkspaceResponse {
+  Workspace workspace = 1;
+}
+
+message GetWorkspaceDiffRequest {
+  string workspace_id = 1;
+}
+
+message GetWorkspaceDiffResponse {
+  Diff diff = 1;
+}
+
+message OpenPullRequestRequest {
+  string workspace_id = 1;
+  // Defaults to the workspace name.
+  string title = 2;
+  string body = 3;
+}
+
+message OpenPullRequestResponse {
+  Workspace workspace = 1;
+}
+
+enum MergeStrategy {
+  MERGE_STRATEGY_UNSPECIFIED = 0;
+  MERGE_STRATEGY_SQUASH = 1;
+  MERGE_STRATEGY_MERGE = 2;
+}
+
+message MergeWorkspaceRequest {
+  string workspace_id = 1;
+  // Defaults to squash.
+  MergeStrategy strategy = 2;
+  // Defaults to the workspace name.
+  string message = 3;
+  // Archives the workspace once the merge is pushed.
+  bool archive = 4;
+}
+
+message MergeWorkspaceResponse {
   Workspace workspace = 1;
 }
 

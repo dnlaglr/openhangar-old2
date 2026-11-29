@@ -7,7 +7,10 @@ import (
 	"github.com/dnlaglr/openhangar/backend/internal/engine/sandbox"
 )
 
-const maxSubjectLen = 72
+const (
+	maxSubjectLen   = 72
+	leftoverSubject = "Uncommitted changes"
+)
 
 // checkpoint commits whatever the turn left in the sandbox and returns the commit, or "" when nothing changed.
 // Hooks are skipped because a checkpoint is a snapshot, not a reviewed commit.

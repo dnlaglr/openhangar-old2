@@ -176,6 +176,125 @@ func (WorkspaceStatus) EnumDescriptor() ([]byte, []int) {
 	return file_hangar_v1_model_proto_rawDescGZIP(), []int{2}
 }
 
+type FileStatus int32
+
+const (
+	FileStatus_FILE_STATUS_UNSPECIFIED FileStatus = 0
+	FileStatus_FILE_STATUS_ADDED       FileStatus = 1
+	FileStatus_FILE_STATUS_MODIFIED    FileStatus = 2
+	FileStatus_FILE_STATUS_DELETED     FileStatus = 3
+	FileStatus_FILE_STATUS_RENAMED     FileStatus = 4
+)
+
+// Enum value maps for FileStatus.
+var (
+	FileStatus_name = map[int32]string{
+		0: "FILE_STATUS_UNSPECIFIED",
+		1: "FILE_STATUS_ADDED",
+		2: "FILE_STATUS_MODIFIED",
+		3: "FILE_STATUS_DELETED",
+		4: "FILE_STATUS_RENAMED",
+	}
+	FileStatus_value = map[string]int32{
+		"FILE_STATUS_UNSPECIFIED": 0,
+		"FILE_STATUS_ADDED":       1,
+		"FILE_STATUS_MODIFIED":    2,
+		"FILE_STATUS_DELETED":     3,
+		"FILE_STATUS_RENAMED":     4,
+	}
+)
+
+func (x FileStatus) Enum() *FileStatus {
+	p := new(FileStatus)
+	*p = x
+	return p
+}
+
+func (x FileStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (FileStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_hangar_v1_model_proto_enumTypes[3].Descriptor()
+}
+
+func (FileStatus) Type() protoreflect.EnumType {
+	return &file_hangar_v1_model_proto_enumTypes[3]
+}
+
+func (x FileStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use FileStatus.Descriptor instead.
+func (FileStatus) EnumDescriptor() ([]byte, []int) {
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{3}
+}
+
+type ShipErrorReason int32
+
+const (
+	ShipErrorReason_SHIP_ERROR_REASON_UNSPECIFIED        ShipErrorReason = 0
+	ShipErrorReason_SHIP_ERROR_REASON_BUSY               ShipErrorReason = 1
+	ShipErrorReason_SHIP_ERROR_REASON_NO_CHANGES         ShipErrorReason = 2
+	ShipErrorReason_SHIP_ERROR_REASON_CONFLICT           ShipErrorReason = 3
+	ShipErrorReason_SHIP_ERROR_REASON_REMOTE_REJECTED    ShipErrorReason = 4
+	ShipErrorReason_SHIP_ERROR_REASON_REMOTE_AUTH        ShipErrorReason = 5
+	ShipErrorReason_SHIP_ERROR_REASON_GH_MISSING         ShipErrorReason = 6
+	ShipErrorReason_SHIP_ERROR_REASON_GH_UNAUTHENTICATED ShipErrorReason = 7
+)
+
+// Enum value maps for ShipErrorReason.
+var (
+	ShipErrorReason_name = map[int32]string{
+		0: "SHIP_ERROR_REASON_UNSPECIFIED",
+		1: "SHIP_ERROR_REASON_BUSY",
+		2: "SHIP_ERROR_REASON_NO_CHANGES",
+		3: "SHIP_ERROR_REASON_CONFLICT",
+		4: "SHIP_ERROR_REASON_REMOTE_REJECTED",
+		5: "SHIP_ERROR_REASON_REMOTE_AUTH",
+		6: "SHIP_ERROR_REASON_GH_MISSING",
+		7: "SHIP_ERROR_REASON_GH_UNAUTHENTICATED",
+	}
+	ShipErrorReason_value = map[string]int32{
+		"SHIP_ERROR_REASON_UNSPECIFIED":        0,
+		"SHIP_ERROR_REASON_BUSY":               1,
+		"SHIP_ERROR_REASON_NO_CHANGES":         2,
+		"SHIP_ERROR_REASON_CONFLICT":           3,
+		"SHIP_ERROR_REASON_REMOTE_REJECTED":    4,
+		"SHIP_ERROR_REASON_REMOTE_AUTH":        5,
+		"SHIP_ERROR_REASON_GH_MISSING":         6,
+		"SHIP_ERROR_REASON_GH_UNAUTHENTICATED": 7,
+	}
+)
+
+func (x ShipErrorReason) Enum() *ShipErrorReason {
+	p := new(ShipErrorReason)
+	*p = x
+	return p
+}
+
+func (x ShipErrorReason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ShipErrorReason) Descriptor() protoreflect.EnumDescriptor {
+	return file_hangar_v1_model_proto_enumTypes[4].Descriptor()
+}
+
+func (ShipErrorReason) Type() protoreflect.EnumType {
+	return &file_hangar_v1_model_proto_enumTypes[4]
+}
+
+func (x ShipErrorReason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ShipErrorReason.Descriptor instead.
+func (ShipErrorReason) EnumDescriptor() ([]byte, []int) {
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{4}
+}
+
 type Outcome int32
 
 const (
@@ -212,11 +331,11 @@ func (x Outcome) String() string {
 }
 
 func (Outcome) Descriptor() protoreflect.EnumDescriptor {
-	return file_hangar_v1_model_proto_enumTypes[3].Descriptor()
+	return file_hangar_v1_model_proto_enumTypes[5].Descriptor()
 }
 
 func (Outcome) Type() protoreflect.EnumType {
-	return &file_hangar_v1_model_proto_enumTypes[3]
+	return &file_hangar_v1_model_proto_enumTypes[5]
 }
 
 func (x Outcome) Number() protoreflect.EnumNumber {
@@ -225,7 +344,7 @@ func (x Outcome) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Outcome.Descriptor instead.
 func (Outcome) EnumDescriptor() ([]byte, []int) {
-	return file_hangar_v1_model_proto_rawDescGZIP(), []int{3}
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{5}
 }
 
 type Project struct {
@@ -345,15 +464,19 @@ func (x *Project) GetCreatedAt() *timestamppb.Timestamp {
 }
 
 type Workspace struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ProjectId     string                 `protobuf:"bytes,2,opt,name=project_id,json=projectId,proto3" json:"project_id,omitempty"`
-	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Slug          string                 `protobuf:"bytes,4,opt,name=slug,proto3" json:"slug,omitempty"`
-	Branch        string                 `protobuf:"bytes,5,opt,name=branch,proto3" json:"branch,omitempty"`
-	Status        WorkspaceStatus        `protobuf:"varint,6,opt,name=status,proto3,enum=hangar.v1.WorkspaceStatus" json:"status,omitempty"`
-	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Id        string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ProjectId string                 `protobuf:"bytes,2,opt,name=project_id,json=projectId,proto3" json:"project_id,omitempty"`
+	Name      string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Slug      string                 `protobuf:"bytes,4,opt,name=slug,proto3" json:"slug,omitempty"`
+	Branch    string                 `protobuf:"bytes,5,opt,name=branch,proto3" json:"branch,omitempty"`
+	Status    WorkspaceStatus        `protobuf:"varint,6,opt,name=status,proto3,enum=hangar.v1.WorkspaceStatus" json:"status,omitempty"`
+	CreatedAt *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	// The pull request OpenPullRequest last opened or found; its state on the code host is not tracked yet.
+	PullRequestUrl string `protobuf:"bytes,9,opt,name=pull_request_url,json=pullRequestUrl,proto3" json:"pull_request_url,omitempty"`
+	// The latest commit MergeWorkspace added to the base branch; empty until it succeeds.
+	MergeCommit   string `protobuf:"bytes,10,opt,name=merge_commit,json=mergeCommit,proto3" json:"merge_commit,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -444,6 +567,237 @@ func (x *Workspace) GetUpdatedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *Workspace) GetPullRequestUrl() string {
+	if x != nil {
+		return x.PullRequestUrl
+	}
+	return ""
+}
+
+func (x *Workspace) GetMergeCommit() string {
+	if x != nil {
+		return x.MergeCommit
+	}
+	return ""
+}
+
+type FileDiff struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Path  string                 `protobuf:"bytes,1,opt,name=path,proto3" json:"path,omitempty"`
+	// Set for renames only.
+	OldPath   string     `protobuf:"bytes,2,opt,name=old_path,json=oldPath,proto3" json:"old_path,omitempty"`
+	Status    FileStatus `protobuf:"varint,3,opt,name=status,proto3,enum=hangar.v1.FileStatus" json:"status,omitempty"`
+	Binary    bool       `protobuf:"varint,4,opt,name=binary,proto3" json:"binary,omitempty"`
+	Additions int32      `protobuf:"varint,5,opt,name=additions,proto3" json:"additions,omitempty"`
+	Deletions int32      `protobuf:"varint,6,opt,name=deletions,proto3" json:"deletions,omitempty"`
+	// The file's unified patch, starting at its diff --git header.
+	Patch         string `protobuf:"bytes,7,opt,name=patch,proto3" json:"patch,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FileDiff) Reset() {
+	*x = FileDiff{}
+	mi := &file_hangar_v1_model_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FileDiff) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FileDiff) ProtoMessage() {}
+
+func (x *FileDiff) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_model_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FileDiff.ProtoReflect.Descriptor instead.
+func (*FileDiff) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *FileDiff) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+func (x *FileDiff) GetOldPath() string {
+	if x != nil {
+		return x.OldPath
+	}
+	return ""
+}
+
+func (x *FileDiff) GetStatus() FileStatus {
+	if x != nil {
+		return x.Status
+	}
+	return FileStatus_FILE_STATUS_UNSPECIFIED
+}
+
+func (x *FileDiff) GetBinary() bool {
+	if x != nil {
+		return x.Binary
+	}
+	return false
+}
+
+func (x *FileDiff) GetAdditions() int32 {
+	if x != nil {
+		return x.Additions
+	}
+	return 0
+}
+
+func (x *FileDiff) GetDeletions() int32 {
+	if x != nil {
+		return x.Deletions
+	}
+	return 0
+}
+
+func (x *FileDiff) GetPatch() string {
+	if x != nil {
+		return x.Patch
+	}
+	return ""
+}
+
+// A workspace branch compared with its merge-base with the base branch, as a pull request shows it.
+type Diff struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	BaseBranch    string                 `protobuf:"bytes,1,opt,name=base_branch,json=baseBranch,proto3" json:"base_branch,omitempty"`
+	BaseCommit    string                 `protobuf:"bytes,2,opt,name=base_commit,json=baseCommit,proto3" json:"base_commit,omitempty"`
+	HeadCommit    string                 `protobuf:"bytes,3,opt,name=head_commit,json=headCommit,proto3" json:"head_commit,omitempty"`
+	Files         []*FileDiff            `protobuf:"bytes,4,rep,name=files,proto3" json:"files,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Diff) Reset() {
+	*x = Diff{}
+	mi := &file_hangar_v1_model_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Diff) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Diff) ProtoMessage() {}
+
+func (x *Diff) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_model_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Diff.ProtoReflect.Descriptor instead.
+func (*Diff) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *Diff) GetBaseBranch() string {
+	if x != nil {
+		return x.BaseBranch
+	}
+	return ""
+}
+
+func (x *Diff) GetBaseCommit() string {
+	if x != nil {
+		return x.BaseCommit
+	}
+	return ""
+}
+
+func (x *Diff) GetHeadCommit() string {
+	if x != nil {
+		return x.HeadCommit
+	}
+	return ""
+}
+
+func (x *Diff) GetFiles() []*FileDiff {
+	if x != nil {
+		return x.Files
+	}
+	return nil
+}
+
+// Attached to FailedPrecondition errors of OpenPullRequest and MergeWorkspace.
+type ShipErrorDetail struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	Reason ShipErrorReason        `protobuf:"varint,1,opt,name=reason,proto3,enum=hangar.v1.ShipErrorReason" json:"reason,omitempty"`
+	// The conflicting paths when reason is CONFLICT.
+	Paths         []string `protobuf:"bytes,2,rep,name=paths,proto3" json:"paths,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShipErrorDetail) Reset() {
+	*x = ShipErrorDetail{}
+	mi := &file_hangar_v1_model_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShipErrorDetail) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShipErrorDetail) ProtoMessage() {}
+
+func (x *ShipErrorDetail) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_model_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShipErrorDetail.ProtoReflect.Descriptor instead.
+func (*ShipErrorDetail) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ShipErrorDetail) GetReason() ShipErrorReason {
+	if x != nil {
+		return x.Reason
+	}
+	return ShipErrorReason_SHIP_ERROR_REASON_UNSPECIFIED
+}
+
+func (x *ShipErrorDetail) GetPaths() []string {
+	if x != nil {
+		return x.Paths
+	}
+	return nil
+}
+
 type Agent struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Provider      string                 `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
@@ -455,7 +809,7 @@ type Agent struct {
 
 func (x *Agent) Reset() {
 	*x = Agent{}
-	mi := &file_hangar_v1_model_proto_msgTypes[2]
+	mi := &file_hangar_v1_model_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -467,7 +821,7 @@ func (x *Agent) String() string {
 func (*Agent) ProtoMessage() {}
 
 func (x *Agent) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_model_proto_msgTypes[2]
+	mi := &file_hangar_v1_model_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -480,7 +834,7 @@ func (x *Agent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Agent.ProtoReflect.Descriptor instead.
 func (*Agent) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_model_proto_rawDescGZIP(), []int{2}
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Agent) GetProvider() string {
@@ -517,7 +871,7 @@ type Chat struct {
 
 func (x *Chat) Reset() {
 	*x = Chat{}
-	mi := &file_hangar_v1_model_proto_msgTypes[3]
+	mi := &file_hangar_v1_model_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -529,7 +883,7 @@ func (x *Chat) String() string {
 func (*Chat) ProtoMessage() {}
 
 func (x *Chat) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_model_proto_msgTypes[3]
+	mi := &file_hangar_v1_model_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -542,7 +896,7 @@ func (x *Chat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Chat.ProtoReflect.Descriptor instead.
 func (*Chat) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_model_proto_rawDescGZIP(), []int{3}
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *Chat) GetId() string {
@@ -605,7 +959,7 @@ type Event struct {
 
 func (x *Event) Reset() {
 	*x = Event{}
-	mi := &file_hangar_v1_model_proto_msgTypes[4]
+	mi := &file_hangar_v1_model_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -617,7 +971,7 @@ func (x *Event) String() string {
 func (*Event) ProtoMessage() {}
 
 func (x *Event) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_model_proto_msgTypes[4]
+	mi := &file_hangar_v1_model_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -630,7 +984,7 @@ func (x *Event) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Event.ProtoReflect.Descriptor instead.
 func (*Event) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_model_proto_rawDescGZIP(), []int{4}
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *Event) GetId() string {
@@ -785,7 +1139,7 @@ type UserMessage struct {
 
 func (x *UserMessage) Reset() {
 	*x = UserMessage{}
-	mi := &file_hangar_v1_model_proto_msgTypes[5]
+	mi := &file_hangar_v1_model_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -797,7 +1151,7 @@ func (x *UserMessage) String() string {
 func (*UserMessage) ProtoMessage() {}
 
 func (x *UserMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_model_proto_msgTypes[5]
+	mi := &file_hangar_v1_model_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -810,7 +1164,7 @@ func (x *UserMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserMessage.ProtoReflect.Descriptor instead.
 func (*UserMessage) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_model_proto_rawDescGZIP(), []int{5}
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *UserMessage) GetText() string {
@@ -831,7 +1185,7 @@ type TurnStarted struct {
 
 func (x *TurnStarted) Reset() {
 	*x = TurnStarted{}
-	mi := &file_hangar_v1_model_proto_msgTypes[6]
+	mi := &file_hangar_v1_model_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -843,7 +1197,7 @@ func (x *TurnStarted) String() string {
 func (*TurnStarted) ProtoMessage() {}
 
 func (x *TurnStarted) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_model_proto_msgTypes[6]
+	mi := &file_hangar_v1_model_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -856,7 +1210,7 @@ func (x *TurnStarted) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TurnStarted.ProtoReflect.Descriptor instead.
 func (*TurnStarted) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_model_proto_rawDescGZIP(), []int{6}
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *TurnStarted) GetTurnId() string {
@@ -890,7 +1244,7 @@ type AgentText struct {
 
 func (x *AgentText) Reset() {
 	*x = AgentText{}
-	mi := &file_hangar_v1_model_proto_msgTypes[7]
+	mi := &file_hangar_v1_model_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -902,7 +1256,7 @@ func (x *AgentText) String() string {
 func (*AgentText) ProtoMessage() {}
 
 func (x *AgentText) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_model_proto_msgTypes[7]
+	mi := &file_hangar_v1_model_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -915,7 +1269,7 @@ func (x *AgentText) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentText.ProtoReflect.Descriptor instead.
 func (*AgentText) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_model_proto_rawDescGZIP(), []int{7}
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *AgentText) GetTurnId() string {
@@ -945,7 +1299,7 @@ type ToolCall struct {
 
 func (x *ToolCall) Reset() {
 	*x = ToolCall{}
-	mi := &file_hangar_v1_model_proto_msgTypes[8]
+	mi := &file_hangar_v1_model_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -957,7 +1311,7 @@ func (x *ToolCall) String() string {
 func (*ToolCall) ProtoMessage() {}
 
 func (x *ToolCall) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_model_proto_msgTypes[8]
+	mi := &file_hangar_v1_model_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -970,7 +1324,7 @@ func (x *ToolCall) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ToolCall.ProtoReflect.Descriptor instead.
 func (*ToolCall) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_model_proto_rawDescGZIP(), []int{8}
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ToolCall) GetTurnId() string {
@@ -1020,7 +1374,7 @@ type ToolResult struct {
 
 func (x *ToolResult) Reset() {
 	*x = ToolResult{}
-	mi := &file_hangar_v1_model_proto_msgTypes[9]
+	mi := &file_hangar_v1_model_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1032,7 +1386,7 @@ func (x *ToolResult) String() string {
 func (*ToolResult) ProtoMessage() {}
 
 func (x *ToolResult) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_model_proto_msgTypes[9]
+	mi := &file_hangar_v1_model_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1045,7 +1399,7 @@ func (x *ToolResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ToolResult.ProtoReflect.Descriptor instead.
 func (*ToolResult) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_model_proto_rawDescGZIP(), []int{9}
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ToolResult) GetTurnId() string {
@@ -1088,7 +1442,7 @@ type Usage struct {
 
 func (x *Usage) Reset() {
 	*x = Usage{}
-	mi := &file_hangar_v1_model_proto_msgTypes[10]
+	mi := &file_hangar_v1_model_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1100,7 +1454,7 @@ func (x *Usage) String() string {
 func (*Usage) ProtoMessage() {}
 
 func (x *Usage) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_model_proto_msgTypes[10]
+	mi := &file_hangar_v1_model_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1113,7 +1467,7 @@ func (x *Usage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Usage.ProtoReflect.Descriptor instead.
 func (*Usage) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_model_proto_rawDescGZIP(), []int{10}
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *Usage) GetInputTokens() int64 {
@@ -1159,7 +1513,7 @@ type TurnEnded struct {
 
 func (x *TurnEnded) Reset() {
 	*x = TurnEnded{}
-	mi := &file_hangar_v1_model_proto_msgTypes[11]
+	mi := &file_hangar_v1_model_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1171,7 +1525,7 @@ func (x *TurnEnded) String() string {
 func (*TurnEnded) ProtoMessage() {}
 
 func (x *TurnEnded) ProtoReflect() protoreflect.Message {
-	mi := &file_hangar_v1_model_proto_msgTypes[11]
+	mi := &file_hangar_v1_model_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1184,7 +1538,7 @@ func (x *TurnEnded) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TurnEnded.ProtoReflect.Descriptor instead.
 func (*TurnEnded) Descriptor() ([]byte, []int) {
-	return file_hangar_v1_model_proto_rawDescGZIP(), []int{11}
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *TurnEnded) GetTurnId() string {
@@ -1257,7 +1611,7 @@ const file_hangar_v1_model_proto_rawDesc = "" +
 	"codeRemote\x129\n" +
 	"\n" +
 	"created_at\x18\n" +
-	" \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\xa4\x02\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\xf1\x02\n" +
 	"\tWorkspace\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
 	"\n" +
@@ -1269,7 +1623,29 @@ const file_hangar_v1_model_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"Q\n" +
+	"updated_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12(\n" +
+	"\x10pull_request_url\x18\t \x01(\tR\x0epullRequestUrl\x12!\n" +
+	"\fmerge_commit\x18\n" +
+	" \x01(\tR\vmergeCommit\"\xd2\x01\n" +
+	"\bFileDiff\x12\x12\n" +
+	"\x04path\x18\x01 \x01(\tR\x04path\x12\x19\n" +
+	"\bold_path\x18\x02 \x01(\tR\aoldPath\x12-\n" +
+	"\x06status\x18\x03 \x01(\x0e2\x15.hangar.v1.FileStatusR\x06status\x12\x16\n" +
+	"\x06binary\x18\x04 \x01(\bR\x06binary\x12\x1c\n" +
+	"\tadditions\x18\x05 \x01(\x05R\tadditions\x12\x1c\n" +
+	"\tdeletions\x18\x06 \x01(\x05R\tdeletions\x12\x14\n" +
+	"\x05patch\x18\a \x01(\tR\x05patch\"\x94\x01\n" +
+	"\x04Diff\x12\x1f\n" +
+	"\vbase_branch\x18\x01 \x01(\tR\n" +
+	"baseBranch\x12\x1f\n" +
+	"\vbase_commit\x18\x02 \x01(\tR\n" +
+	"baseCommit\x12\x1f\n" +
+	"\vhead_commit\x18\x03 \x01(\tR\n" +
+	"headCommit\x12)\n" +
+	"\x05files\x18\x04 \x03(\v2\x13.hangar.v1.FileDiffR\x05files\"[\n" +
+	"\x0fShipErrorDetail\x122\n" +
+	"\x06reason\x18\x01 \x01(\x0e2\x1a.hangar.v1.ShipErrorReasonR\x06reason\x12\x14\n" +
+	"\x05paths\x18\x02 \x03(\tR\x05paths\"Q\n" +
 	"\x05Agent\x12\x1a\n" +
 	"\bprovider\x18\x01 \x01(\tR\bprovider\x12\x14\n" +
 	"\x05model\x18\x02 \x01(\tR\x05model\x12\x16\n" +
@@ -1352,7 +1728,23 @@ const file_hangar_v1_model_proto_rawDesc = "" +
 	"\x18WORKSPACE_STATUS_CREATED\x10\x01\x12\x1b\n" +
 	"\x17WORKSPACE_STATUS_ACTIVE\x10\x02\x12\x19\n" +
 	"\x15WORKSPACE_STATUS_IDLE\x10\x03\x12\x1d\n" +
-	"\x19WORKSPACE_STATUS_ARCHIVED\x10\x04*f\n" +
+	"\x19WORKSPACE_STATUS_ARCHIVED\x10\x04*\x8c\x01\n" +
+	"\n" +
+	"FileStatus\x12\x1b\n" +
+	"\x17FILE_STATUS_UNSPECIFIED\x10\x00\x12\x15\n" +
+	"\x11FILE_STATUS_ADDED\x10\x01\x12\x18\n" +
+	"\x14FILE_STATUS_MODIFIED\x10\x02\x12\x17\n" +
+	"\x13FILE_STATUS_DELETED\x10\x03\x12\x17\n" +
+	"\x13FILE_STATUS_RENAMED\x10\x04*\xa8\x02\n" +
+	"\x0fShipErrorReason\x12!\n" +
+	"\x1dSHIP_ERROR_REASON_UNSPECIFIED\x10\x00\x12\x1a\n" +
+	"\x16SHIP_ERROR_REASON_BUSY\x10\x01\x12 \n" +
+	"\x1cSHIP_ERROR_REASON_NO_CHANGES\x10\x02\x12\x1e\n" +
+	"\x1aSHIP_ERROR_REASON_CONFLICT\x10\x03\x12%\n" +
+	"!SHIP_ERROR_REASON_REMOTE_REJECTED\x10\x04\x12!\n" +
+	"\x1dSHIP_ERROR_REASON_REMOTE_AUTH\x10\x05\x12 \n" +
+	"\x1cSHIP_ERROR_REASON_GH_MISSING\x10\x06\x12(\n" +
+	"$SHIP_ERROR_REASON_GH_UNAUTHENTICATED\x10\a*f\n" +
 	"\aOutcome\x12\x17\n" +
 	"\x13OUTCOME_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11OUTCOME_COMPLETED\x10\x01\x12\x17\n" +
@@ -1374,53 +1766,61 @@ func file_hangar_v1_model_proto_rawDescGZIP() []byte {
 	return file_hangar_v1_model_proto_rawDescData
 }
 
-var file_hangar_v1_model_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_hangar_v1_model_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_hangar_v1_model_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
+var file_hangar_v1_model_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_hangar_v1_model_proto_goTypes = []any{
 	(MergeMode)(0),                // 0: hangar.v1.MergeMode
 	(CodeRemote)(0),               // 1: hangar.v1.CodeRemote
 	(WorkspaceStatus)(0),          // 2: hangar.v1.WorkspaceStatus
-	(Outcome)(0),                  // 3: hangar.v1.Outcome
-	(*Project)(nil),               // 4: hangar.v1.Project
-	(*Workspace)(nil),             // 5: hangar.v1.Workspace
-	(*Agent)(nil),                 // 6: hangar.v1.Agent
-	(*Chat)(nil),                  // 7: hangar.v1.Chat
-	(*Event)(nil),                 // 8: hangar.v1.Event
-	(*UserMessage)(nil),           // 9: hangar.v1.UserMessage
-	(*TurnStarted)(nil),           // 10: hangar.v1.TurnStarted
-	(*AgentText)(nil),             // 11: hangar.v1.AgentText
-	(*ToolCall)(nil),              // 12: hangar.v1.ToolCall
-	(*ToolResult)(nil),            // 13: hangar.v1.ToolResult
-	(*Usage)(nil),                 // 14: hangar.v1.Usage
-	(*TurnEnded)(nil),             // 15: hangar.v1.TurnEnded
-	(*timestamppb.Timestamp)(nil), // 16: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),       // 17: google.protobuf.Struct
+	(FileStatus)(0),               // 3: hangar.v1.FileStatus
+	(ShipErrorReason)(0),          // 4: hangar.v1.ShipErrorReason
+	(Outcome)(0),                  // 5: hangar.v1.Outcome
+	(*Project)(nil),               // 6: hangar.v1.Project
+	(*Workspace)(nil),             // 7: hangar.v1.Workspace
+	(*FileDiff)(nil),              // 8: hangar.v1.FileDiff
+	(*Diff)(nil),                  // 9: hangar.v1.Diff
+	(*ShipErrorDetail)(nil),       // 10: hangar.v1.ShipErrorDetail
+	(*Agent)(nil),                 // 11: hangar.v1.Agent
+	(*Chat)(nil),                  // 12: hangar.v1.Chat
+	(*Event)(nil),                 // 13: hangar.v1.Event
+	(*UserMessage)(nil),           // 14: hangar.v1.UserMessage
+	(*TurnStarted)(nil),           // 15: hangar.v1.TurnStarted
+	(*AgentText)(nil),             // 16: hangar.v1.AgentText
+	(*ToolCall)(nil),              // 17: hangar.v1.ToolCall
+	(*ToolResult)(nil),            // 18: hangar.v1.ToolResult
+	(*Usage)(nil),                 // 19: hangar.v1.Usage
+	(*TurnEnded)(nil),             // 20: hangar.v1.TurnEnded
+	(*timestamppb.Timestamp)(nil), // 21: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),       // 22: google.protobuf.Struct
 }
 var file_hangar_v1_model_proto_depIdxs = []int32{
 	0,  // 0: hangar.v1.Project.merge_mode:type_name -> hangar.v1.MergeMode
 	1,  // 1: hangar.v1.Project.code_remote:type_name -> hangar.v1.CodeRemote
-	16, // 2: hangar.v1.Project.created_at:type_name -> google.protobuf.Timestamp
+	21, // 2: hangar.v1.Project.created_at:type_name -> google.protobuf.Timestamp
 	2,  // 3: hangar.v1.Workspace.status:type_name -> hangar.v1.WorkspaceStatus
-	16, // 4: hangar.v1.Workspace.created_at:type_name -> google.protobuf.Timestamp
-	16, // 5: hangar.v1.Workspace.updated_at:type_name -> google.protobuf.Timestamp
-	6,  // 6: hangar.v1.Chat.agent:type_name -> hangar.v1.Agent
-	16, // 7: hangar.v1.Chat.created_at:type_name -> google.protobuf.Timestamp
-	16, // 8: hangar.v1.Event.created_at:type_name -> google.protobuf.Timestamp
-	9,  // 9: hangar.v1.Event.user_message:type_name -> hangar.v1.UserMessage
-	10, // 10: hangar.v1.Event.turn_started:type_name -> hangar.v1.TurnStarted
-	11, // 11: hangar.v1.Event.agent_text:type_name -> hangar.v1.AgentText
-	12, // 12: hangar.v1.Event.tool_call:type_name -> hangar.v1.ToolCall
-	13, // 13: hangar.v1.Event.tool_result:type_name -> hangar.v1.ToolResult
-	15, // 14: hangar.v1.Event.turn_ended:type_name -> hangar.v1.TurnEnded
-	6,  // 15: hangar.v1.TurnStarted.agent:type_name -> hangar.v1.Agent
-	17, // 16: hangar.v1.ToolCall.input:type_name -> google.protobuf.Struct
-	3,  // 17: hangar.v1.TurnEnded.outcome:type_name -> hangar.v1.Outcome
-	14, // 18: hangar.v1.TurnEnded.usage:type_name -> hangar.v1.Usage
-	19, // [19:19] is the sub-list for method output_type
-	19, // [19:19] is the sub-list for method input_type
-	19, // [19:19] is the sub-list for extension type_name
-	19, // [19:19] is the sub-list for extension extendee
-	0,  // [0:19] is the sub-list for field type_name
+	21, // 4: hangar.v1.Workspace.created_at:type_name -> google.protobuf.Timestamp
+	21, // 5: hangar.v1.Workspace.updated_at:type_name -> google.protobuf.Timestamp
+	3,  // 6: hangar.v1.FileDiff.status:type_name -> hangar.v1.FileStatus
+	8,  // 7: hangar.v1.Diff.files:type_name -> hangar.v1.FileDiff
+	4,  // 8: hangar.v1.ShipErrorDetail.reason:type_name -> hangar.v1.ShipErrorReason
+	11, // 9: hangar.v1.Chat.agent:type_name -> hangar.v1.Agent
+	21, // 10: hangar.v1.Chat.created_at:type_name -> google.protobuf.Timestamp
+	21, // 11: hangar.v1.Event.created_at:type_name -> google.protobuf.Timestamp
+	14, // 12: hangar.v1.Event.user_message:type_name -> hangar.v1.UserMessage
+	15, // 13: hangar.v1.Event.turn_started:type_name -> hangar.v1.TurnStarted
+	16, // 14: hangar.v1.Event.agent_text:type_name -> hangar.v1.AgentText
+	17, // 15: hangar.v1.Event.tool_call:type_name -> hangar.v1.ToolCall
+	18, // 16: hangar.v1.Event.tool_result:type_name -> hangar.v1.ToolResult
+	20, // 17: hangar.v1.Event.turn_ended:type_name -> hangar.v1.TurnEnded
+	11, // 18: hangar.v1.TurnStarted.agent:type_name -> hangar.v1.Agent
+	22, // 19: hangar.v1.ToolCall.input:type_name -> google.protobuf.Struct
+	5,  // 20: hangar.v1.TurnEnded.outcome:type_name -> hangar.v1.Outcome
+	19, // 21: hangar.v1.TurnEnded.usage:type_name -> hangar.v1.Usage
+	22, // [22:22] is the sub-list for method output_type
+	22, // [22:22] is the sub-list for method input_type
+	22, // [22:22] is the sub-list for extension type_name
+	22, // [22:22] is the sub-list for extension extendee
+	0,  // [0:22] is the sub-list for field type_name
 }
 
 func init() { file_hangar_v1_model_proto_init() }
@@ -1428,7 +1828,7 @@ func file_hangar_v1_model_proto_init() {
 	if File_hangar_v1_model_proto != nil {
 		return
 	}
-	file_hangar_v1_model_proto_msgTypes[4].OneofWrappers = []any{
+	file_hangar_v1_model_proto_msgTypes[7].OneofWrappers = []any{
 		(*Event_UserMessage)(nil),
 		(*Event_TurnStarted)(nil),
 		(*Event_AgentText)(nil),
@@ -1441,8 +1841,8 @@ func file_hangar_v1_model_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_hangar_v1_model_proto_rawDesc), len(file_hangar_v1_model_proto_rawDesc)),
-			NumEnums:      4,
-			NumMessages:   12,
+			NumEnums:      6,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -18,3 +18,9 @@ SELECT * FROM workspaces WHERE project_id = ? ORDER BY created_at, id;
 
 -- name: ListWorkspacesByStatus :many
 SELECT * FROM workspaces WHERE status = ? ORDER BY created_at, id;
+
+-- name: UpdateWorkspacePullRequestURL :exec
+UPDATE workspaces SET pull_request_url = @pull_request_url, updated_at = @updated_at WHERE id = @id;
+
+-- name: UpdateWorkspaceMergeCommit :exec
+UPDATE workspaces SET merge_commit = @merge_commit, updated_at = @updated_at WHERE id = @id;

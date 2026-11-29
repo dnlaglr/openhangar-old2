@@ -82,6 +82,34 @@ func (s *Server) ArchiveWorkspace(ctx context.Context, req *connect.Request[v1.A
 	return connect.NewResponse(&v1.ArchiveWorkspaceResponse{Workspace: workspaceToProto(w)}), nil
 }
 
+func (s *Server) GetWorkspaceDiff(ctx context.Context, req *connect.Request[v1.GetWorkspaceDiffRequest]) (*connect.Response[v1.GetWorkspaceDiffResponse], error) {
+	base, d, err := s.Ship.Diff(ctx, req.Msg.GetWorkspaceId())
+	if err != nil {
+		return nil, err
+	}
+
+	return connect.NewResponse(&v1.GetWorkspaceDiffResponse{Diff: diffToProto(base, d)}), nil
+}
+
+func (s *Server) OpenPullRequest(ctx context.Context, req *connect.Request[v1.OpenPullRequestRequest]) (*connect.Response[v1.OpenPullRequestResponse], error) {
+	w, err := s.Ship.OpenPullRequest(ctx, req.Msg.GetWorkspaceId(), req.Msg.GetTitle(), req.Msg.GetBody())
+	if err != nil {
+		return nil, err
+	}
+
+	return connect.NewResponse(&v1.OpenPullRequestResponse{Workspace: workspaceToProto(w)}), nil
+}
+
+func (s *Server) MergeWorkspace(ctx context.Context, req *connect.Request[v1.MergeWorkspaceRequest]) (*connect.Response[v1.MergeWorkspaceResponse], error) {
+	m := req.Msg
+	w, err := s.Ship.Merge(ctx, m.GetWorkspaceId(), mergeStrategies[m.GetStrategy()], m.GetMessage(), m.GetArchive())
+	if err != nil {
+		return nil, err
+	}
+
+	return connect.NewResponse(&v1.MergeWorkspaceResponse{Workspace: workspaceToProto(w)}), nil
+}
+
 func (s *Server) CreateChat(ctx context.Context, req *connect.Request[v1.CreateChatRequest]) (*connect.Response[v1.CreateChatResponse], error) {
 	c, err := s.Chats.Create(ctx, req.Msg.GetWorkspaceId(), req.Msg.GetTitle(), agentFromProto(req.Msg.GetAgent()))
 	if err != nil {
