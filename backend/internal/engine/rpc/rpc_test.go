@@ -6,8 +6,10 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -18,10 +20,12 @@ import (
 	"github.com/dnlaglr/openhangar/backend/internal/engine/chat"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/domain"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/git"
+	"github.com/dnlaglr/openhangar/backend/internal/engine/github"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/gittest"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/project"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/provider"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/sandbox/worktree"
+	"github.com/dnlaglr/openhangar/backend/internal/engine/ship"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/store"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/workspace"
 )
@@ -39,6 +43,7 @@ type env struct {
 	workspaces hangarv1connect.WorkspaceServiceClient
 	store      *store.Store
 	url        string
+	dir        string
 	ws         *v1.Workspace
 	chat       *v1.Chat
 }
@@ -62,10 +67,12 @@ func newEnv(t *testing.T, turn turnFunc) env {
 	repos := git.Repos{Root: filepath.Join(root, "repos")}
 	rt := worktree.Runtime{Root: filepath.Join(root, "worktrees")}
 	chats := &chat.Service{Store: st, Repos: repos, Runtime: rt, Providers: map[string]provider.Provider{"fake": turn}}
+	workspaces := workspace.Service{Store: st, Repos: repos, Runtime: rt}
 	srv := &Server{
 		Projects:   project.Service{Store: st, Repos: repos},
-		Workspaces: workspace.Service{Store: st, Repos: repos, Runtime: rt},
+		Workspaces: workspaces,
 		Chats:      chats,
+		Ship:       ship.Service{Workspaces: workspaces, Chats: chats, GitHub: github.CLI{Bin: "gh"}},
 		LogLevel:   new(slog.LevelVar),
 	}
 
@@ -94,6 +101,7 @@ func newEnv(t *testing.T, turn turnFunc) env {
 		t.Fatal(err)
 	}
 	e.ws, e.chat = ws.Msg.GetWorkspace(), ws.Msg.GetChat()
+	e.dir = rt.Dir(e.ws.GetId())
 
 	return e
 }
@@ -303,6 +311,10 @@ func TestDomainErrorsMapToConnectCodes(t *testing.T) {
 			_, err := e.workspaces.ArchiveWorkspace(ctx, connect.NewRequest(&v1.ArchiveWorkspaceRequest{WorkspaceId: e.ws.GetId()}))
 			return err
 		}, connect.CodeFailedPrecondition},
+		{"merge in a pull request project", func() error {
+			_, err := e.workspaces.MergeWorkspace(ctx, connect.NewRequest(&v1.MergeWorkspaceRequest{WorkspaceId: e.ws.GetId()}))
+			return err
+		}, connect.CodeFailedPrecondition},
 		{"subscribe to unknown chat", func() error { return subscribeErr(domain.NewID(), "") }, connect.CodeNotFound},
 		{"subscribe after unknown event", func() error { return subscribeErr(e.chat.GetId(), domain.NewID()) }, connect.CodeNotFound},
 	}
@@ -314,5 +326,52 @@ func TestDomainErrorsMapToConnectCodes(t *testing.T) {
 				t.Fatalf("err = %v, want %s", err, tt.want)
 			}
 		})
+	}
+}
+
+func TestWorkspaceDiffShowsCheckpointedTurn(t *testing.T) {
+	var e env
+	e = newEnv(t, func(context.Context, provider.Request, func(domain.Payload) error) (provider.Result, error) {
+		return provider.Result{}, os.WriteFile(filepath.Join(e.dir, "notes.txt"), []byte("fixed\n"), 0o644)
+	})
+
+	stream := e.subscribe(t, "")
+	e.post(t, "Write notes")
+	ended := receive(t, stream, 3)[2].GetTurnEnded()
+
+	res, err := e.workspaces.GetWorkspaceDiff(t.Context(), connect.NewRequest(&v1.GetWorkspaceDiffRequest{WorkspaceId: e.ws.GetId()}))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	d := res.Msg.GetDiff()
+	if d.GetBaseBranch() != "main" || d.GetHeadCommit() != ended.GetCommit() || len(d.GetFiles()) != 1 {
+		t.Fatalf("diff = %v, want notes.txt up to checkpoint %s", d, ended.GetCommit())
+	}
+	f := d.GetFiles()[0]
+	if f.GetPath() != "notes.txt" || f.GetStatus() != v1.FileStatus_FILE_STATUS_ADDED || f.GetAdditions() != 1 || !strings.HasSuffix(f.GetPatch(), "+fixed\n") {
+		t.Fatalf("file = %v", f)
+	}
+}
+
+func TestShipErrorsCarryReasonDetail(t *testing.T) {
+	e := newEnv(t, nil)
+
+	_, err := e.workspaces.OpenPullRequest(t.Context(), connect.NewRequest(&v1.OpenPullRequestRequest{WorkspaceId: e.ws.GetId()}))
+	var ce *connect.Error
+	if !errors.As(err, &ce) || ce.Code() != connect.CodeFailedPrecondition {
+		t.Fatalf("err = %v, want failed precondition", err)
+	}
+
+	var reasons []v1.ShipErrorReason
+	for _, d := range ce.Details() {
+		if v, err := d.Value(); err == nil {
+			if detail, ok := v.(*v1.ShipErrorDetail); ok {
+				reasons = append(reasons, detail.GetReason())
+			}
+		}
+	}
+	if !slices.Equal(reasons, []v1.ShipErrorReason{v1.ShipErrorReason_SHIP_ERROR_REASON_NO_CHANGES}) {
+		t.Fatalf("detail reasons = %v, want [NO_CHANGES]", reasons)
 	}
 }

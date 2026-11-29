@@ -9,6 +9,8 @@ import (
 
 	v1 "github.com/dnlaglr/openhangar/backend/gen/hangar/v1"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/domain"
+	"github.com/dnlaglr/openhangar/backend/internal/engine/git"
+	"github.com/dnlaglr/openhangar/backend/internal/engine/ship"
 )
 
 var (
@@ -25,6 +27,25 @@ var (
 		domain.WorkspaceActive:   v1.WorkspaceStatus_WORKSPACE_STATUS_ACTIVE,
 		domain.WorkspaceIdle:     v1.WorkspaceStatus_WORKSPACE_STATUS_IDLE,
 		domain.WorkspaceArchived: v1.WorkspaceStatus_WORKSPACE_STATUS_ARCHIVED,
+	}
+	fileStatuses = map[git.FileStatus]v1.FileStatus{
+		git.FileAdded:    v1.FileStatus_FILE_STATUS_ADDED,
+		git.FileModified: v1.FileStatus_FILE_STATUS_MODIFIED,
+		git.FileDeleted:  v1.FileStatus_FILE_STATUS_DELETED,
+		git.FileRenamed:  v1.FileStatus_FILE_STATUS_RENAMED,
+	}
+	mergeStrategies = map[v1.MergeStrategy]ship.Strategy{
+		v1.MergeStrategy_MERGE_STRATEGY_SQUASH: ship.Squash,
+		v1.MergeStrategy_MERGE_STRATEGY_MERGE:  ship.Merge,
+	}
+	shipReasons = map[ship.Reason]v1.ShipErrorReason{
+		ship.ReasonBusy:              v1.ShipErrorReason_SHIP_ERROR_REASON_BUSY,
+		ship.ReasonNoChanges:         v1.ShipErrorReason_SHIP_ERROR_REASON_NO_CHANGES,
+		ship.ReasonConflict:          v1.ShipErrorReason_SHIP_ERROR_REASON_CONFLICT,
+		ship.ReasonRemoteRejected:    v1.ShipErrorReason_SHIP_ERROR_REASON_REMOTE_REJECTED,
+		ship.ReasonRemoteAuth:        v1.ShipErrorReason_SHIP_ERROR_REASON_REMOTE_AUTH,
+		ship.ReasonGHMissing:         v1.ShipErrorReason_SHIP_ERROR_REASON_GH_MISSING,
+		ship.ReasonGHUnauthenticated: v1.ShipErrorReason_SHIP_ERROR_REASON_GH_UNAUTHENTICATED,
 	}
 	outcomes = map[domain.Outcome]v1.Outcome{
 		domain.OutcomeCompleted:   v1.Outcome_OUTCOME_COMPLETED,
@@ -77,14 +98,35 @@ func projectFromProto(r *v1.AddProjectRequest) domain.Project {
 
 func workspaceToProto(w domain.Workspace) *v1.Workspace {
 	return &v1.Workspace{
-		Id:        w.ID,
-		ProjectId: w.ProjectID,
-		Name:      w.Name,
-		Slug:      w.Slug,
-		Branch:    w.Branch(),
-		Status:    workspaceStatuses[w.Status],
-		CreatedAt: timestamppb.New(w.CreatedAt),
-		UpdatedAt: timestamppb.New(w.UpdatedAt),
+		Id:             w.ID,
+		ProjectId:      w.ProjectID,
+		Name:           w.Name,
+		Slug:           w.Slug,
+		Branch:         w.Branch(),
+		Status:         workspaceStatuses[w.Status],
+		CreatedAt:      timestamppb.New(w.CreatedAt),
+		UpdatedAt:      timestamppb.New(w.UpdatedAt),
+		PullRequestUrl: w.PullRequestURL,
+		MergeCommit:    w.MergeCommit,
+	}
+}
+
+func diffToProto(base string, d git.Diff) *v1.Diff {
+	return &v1.Diff{
+		BaseBranch: base,
+		BaseCommit: d.BaseCommit,
+		HeadCommit: d.HeadCommit,
+		Files: toProtos(d.Files, func(f git.FileDiff) *v1.FileDiff {
+			return &v1.FileDiff{
+				Path:      f.Path,
+				OldPath:   f.OldPath,
+				Status:    fileStatuses[f.Status],
+				Binary:    f.Binary,
+				Additions: int32(f.Additions),
+				Deletions: int32(f.Deletions),
+				Patch:     f.Patch,
+			}
+		}),
 	}
 }
 

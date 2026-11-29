@@ -19,11 +19,13 @@ import (
 	"github.com/dnlaglr/openhangar/backend/internal/engine/chat"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/diagnostics"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/git"
+	"github.com/dnlaglr/openhangar/backend/internal/engine/github"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/project"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/provider"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/provider/claudecode"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/rpc"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/sandbox/worktree"
+	"github.com/dnlaglr/openhangar/backend/internal/engine/ship"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/store"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/workspace"
 	"github.com/dnlaglr/openhangar/backend/internal/shared/logging"
@@ -54,6 +56,7 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 	flags.SetOutput(stderr)
 	dataDir := flags.String("data-dir", "", "directory for the database, repos and worktrees (default $XDG_DATA_HOME/hangar)")
 	claudeBin := flags.String("claude-bin", "claude", "claude executable")
+	ghBin := flags.String("gh-bin", "gh", "gh executable, used to open pull requests")
 	flags.TextVar(level, "log-level", level, "debug, info, warn or error")
 	if err := flags.Parse(args); err != nil {
 		return err
@@ -111,6 +114,7 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 		Projects:    project.Service{Store: st, Repos: repos},
 		Workspaces:  workspaces,
 		Chats:       chats,
+		Ship:        ship.Service{Workspaces: workspaces, Chats: chats, GitHub: github.CLI{Bin: *ghBin}},
 		LogLevel:    level,
 		Diagnostics: diagnostics.Options{LogDir: logDir, Redactor: redactor, Runtime: "worktree"},
 	}

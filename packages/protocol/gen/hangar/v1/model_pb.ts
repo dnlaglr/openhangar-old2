@@ -12,7 +12,7 @@ import type { JsonObject, Message } from "@bufbuild/protobuf";
  * Describes the file hangar/v1/model.proto.
  */
 export const file_hangar_v1_model: GenFile = /*@__PURE__*/
-  fileDesc("ChVoYW5nYXIvdjEvbW9kZWwucHJvdG8SCWhhbmdhci52MSKWAgoHUHJvamVjdBIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEhIKCnJlbW90ZV91cmwYAyABKAkSFgoOZGVmYXVsdF9icmFuY2gYBCABKAkSFAoMc2V0dXBfc2NyaXB0GAUgASgJEhIKCnJ1bl9zY3JpcHQYBiABKAkSFQoNc2FuZGJveF9pbWFnZRgHIAEoCRIoCgptZXJnZV9tb2RlGAggASgOMhQuaGFuZ2FyLnYxLk1lcmdlTW9kZRIqCgtjb2RlX3JlbW90ZRgJIAEoDjIVLmhhbmdhci52MS5Db2RlUmVtb3RlEi4KCmNyZWF0ZWRfYXQYCiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIuMBCglXb3Jrc3BhY2USCgoCaWQYASABKAkSEgoKcHJvamVjdF9pZBgCIAEoCRIMCgRuYW1lGAMgASgJEgwKBHNsdWcYBCABKAkSDgoGYnJhbmNoGAUgASgJEioKBnN0YXR1cxgGIAEoDjIaLmhhbmdhci52MS5Xb3Jrc3BhY2VTdGF0dXMSLgoKY3JlYXRlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiOAoFQWdlbnQSEAoIcHJvdmlkZXIYASABKAkSDQoFbW9kZWwYAiABKAkSDgoGZWZmb3J0GAMgASgJIogBCgRDaGF0EgoKAmlkGAEgASgJEhQKDHdvcmtzcGFjZV9pZBgCIAEoCRINCgV0aXRsZRgDIAEoCRIfCgVhZ2VudBgEIAEoCzIQLmhhbmdhci52MS5BZ2VudBIuCgpjcmVhdGVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCKtAwoFRXZlbnQSCgoCaWQYASABKAkSDwoHY2hhdF9pZBgCIAEoCRIQCgNzZXEYAyABKANIAYgBARIOCgZhdXRob3IYBCABKAkSEgoKbWFjaGluZV9pZBgFIAEoCRIuCgpjcmVhdGVkX2F0GAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgx1c2VyX21lc3NhZ2UYCiABKAsyFi5oYW5nYXIudjEuVXNlck1lc3NhZ2VIABIuCgx0dXJuX3N0YXJ0ZWQYCyABKAsyFi5oYW5nYXIudjEuVHVyblN0YXJ0ZWRIABIqCgphZ2VudF90ZXh0GAwgASgLMhQuaGFuZ2FyLnYxLkFnZW50VGV4dEgAEigKCXRvb2xfY2FsbBgNIAEoCzITLmhhbmdhci52MS5Ub29sQ2FsbEgAEiwKC3Rvb2xfcmVzdWx0GA4gASgLMhUuaGFuZ2FyLnYxLlRvb2xSZXN1bHRIABIqCgp0dXJuX2VuZGVkGA8gASgLMhQuaGFuZ2FyLnYxLlR1cm5FbmRlZEgAQgkKB3BheWxvYWRCBgoEX3NlcSIbCgtVc2VyTWVzc2FnZRIMCgR0ZXh0GAEgASgJIlQKC1R1cm5TdGFydGVkEg8KB3R1cm5faWQYASABKAkSEwoLbWVzc2FnZV9pZHMYAiADKAkSHwoFYWdlbnQYAyABKAsyEC5oYW5nYXIudjEuQWdlbnQiKgoJQWdlbnRUZXh0Eg8KB3R1cm5faWQYASABKAkSDAoEdGV4dBgCIAEoCSJ6CghUb29sQ2FsbBIPCgd0dXJuX2lkGAEgASgJEg8KB2NhbGxfaWQYAiABKAkSFgoOcGFyZW50X2NhbGxfaWQYAyABKAkSDAoEbmFtZRgEIAEoCRImCgVpbnB1dBgFIAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3QiUAoKVG9vbFJlc3VsdBIPCgd0dXJuX2lkGAEgASgJEg8KB2NhbGxfaWQYAiABKAkSDgoGb3V0cHV0GAMgASgJEhAKCGlzX2Vycm9yGAQgASgIImsKBVVzYWdlEhQKDGlucHV0X3Rva2VucxgBIAEoAxIVCg1vdXRwdXRfdG9rZW5zGAIgASgDEhkKEWNhY2hlX3JlYWRfdG9rZW5zGAMgASgDEhoKEmNhY2hlX3dyaXRlX3Rva2VucxgEIAEoAyKoAQoJVHVybkVuZGVkEg8KB3R1cm5faWQYASABKAkSIwoHb3V0Y29tZRgCIAEoDjISLmhhbmdhci52MS5PdXRjb21lEg0KBWVycm9yGAMgASgJEhMKC2R1cmF0aW9uX21zGAQgASgDEh8KBXVzYWdlGAUgASgLMhAuaGFuZ2FyLnYxLlVzYWdlEhAKCGNvc3RfdXNkGAYgASgBEg4KBmNvbW1pdBgHIAEoCSpQCglNZXJnZU1vZGUSGgoWTUVSR0VfTU9ERV9VTlNQRUNJRklFRBAAEhEKDU1FUkdFX01PREVfUFIQARIUChBNRVJHRV9NT0RFX0xPQ0FMEAIqWQoKQ29kZVJlbW90ZRIbChdDT0RFX1JFTU9URV9VTlNQRUNJRklFRBAAEhcKE0NPREVfUkVNT1RFX1BST0pFQ1QQARIVChFDT0RFX1JFTU9URV9UT1dFUhACKqgBCg9Xb3Jrc3BhY2VTdGF0dXMSIAocV09SS1NQQUNFX1NUQVRVU19VTlNQRUNJRklFRBAAEhwKGFdPUktTUEFDRV9TVEFUVVNfQ1JFQVRFRBABEhsKF1dPUktTUEFDRV9TVEFUVVNfQUNUSVZFEAISGQoVV09SS1NQQUNFX1NUQVRVU19JRExFEAMSHQoZV09SS1NQQUNFX1NUQVRVU19BUkNISVZFRBAEKmYKB091dGNvbWUSFwoTT1VUQ09NRV9VTlNQRUNJRklFRBAAEhUKEU9VVENPTUVfQ09NUExFVEVEEAESFwoTT1VUQ09NRV9JTlRFUlJVUFRFRBACEhIKDk9VVENPTUVfRkFJTEVEEANCngEKDWNvbS5oYW5nYXIudjFCCk1vZGVsUHJvdG9QAVo8Z2l0aHViLmNvbS9kbmxhZ2xyL29wZW5oYW5nYXIvYmFja2VuZC9nZW4vaGFuZ2FyL3YxO2hhbmdhcnYxogIDSFhYqgIJSGFuZ2FyLlYxygIJSGFuZ2FyXFYx4gIVSGFuZ2FyXFYxXEdQQk1ldGFkYXRh6gIKSGFuZ2FyOjpWMWIGcHJvdG8z", [file_google_protobuf_struct, file_google_protobuf_timestamp]);
+  fileDesc("ChVoYW5nYXIvdjEvbW9kZWwucHJvdG8SCWhhbmdhci52MSKWAgoHUHJvamVjdBIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEhIKCnJlbW90ZV91cmwYAyABKAkSFgoOZGVmYXVsdF9icmFuY2gYBCABKAkSFAoMc2V0dXBfc2NyaXB0GAUgASgJEhIKCnJ1bl9zY3JpcHQYBiABKAkSFQoNc2FuZGJveF9pbWFnZRgHIAEoCRIoCgptZXJnZV9tb2RlGAggASgOMhQuaGFuZ2FyLnYxLk1lcmdlTW9kZRIqCgtjb2RlX3JlbW90ZRgJIAEoDjIVLmhhbmdhci52MS5Db2RlUmVtb3RlEi4KCmNyZWF0ZWRfYXQYCiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIpMCCglXb3Jrc3BhY2USCgoCaWQYASABKAkSEgoKcHJvamVjdF9pZBgCIAEoCRIMCgRuYW1lGAMgASgJEgwKBHNsdWcYBCABKAkSDgoGYnJhbmNoGAUgASgJEioKBnN0YXR1cxgGIAEoDjIaLmhhbmdhci52MS5Xb3Jrc3BhY2VTdGF0dXMSLgoKY3JlYXRlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGAoQcHVsbF9yZXF1ZXN0X3VybBgJIAEoCRIUCgxtZXJnZV9jb21taXQYCiABKAkilgEKCEZpbGVEaWZmEgwKBHBhdGgYASABKAkSEAoIb2xkX3BhdGgYAiABKAkSJQoGc3RhdHVzGAMgASgOMhUuaGFuZ2FyLnYxLkZpbGVTdGF0dXMSDgoGYmluYXJ5GAQgASgIEhEKCWFkZGl0aW9ucxgFIAEoBRIRCglkZWxldGlvbnMYBiABKAUSDQoFcGF0Y2gYByABKAkiaQoERGlmZhITCgtiYXNlX2JyYW5jaBgBIAEoCRITCgtiYXNlX2NvbW1pdBgCIAEoCRITCgtoZWFkX2NvbW1pdBgDIAEoCRIiCgVmaWxlcxgEIAMoCzITLmhhbmdhci52MS5GaWxlRGlmZiJMCg9TaGlwRXJyb3JEZXRhaWwSKgoGcmVhc29uGAEgASgOMhouaGFuZ2FyLnYxLlNoaXBFcnJvclJlYXNvbhINCgVwYXRocxgCIAMoCSI4CgVBZ2VudBIQCghwcm92aWRlchgBIAEoCRINCgVtb2RlbBgCIAEoCRIOCgZlZmZvcnQYAyABKAkiiAEKBENoYXQSCgoCaWQYASABKAkSFAoMd29ya3NwYWNlX2lkGAIgASgJEg0KBXRpdGxlGAMgASgJEh8KBWFnZW50GAQgASgLMhAuaGFuZ2FyLnYxLkFnZW50Ei4KCmNyZWF0ZWRfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIq0DCgVFdmVudBIKCgJpZBgBIAEoCRIPCgdjaGF0X2lkGAIgASgJEhAKA3NlcRgDIAEoA0gBiAEBEg4KBmF1dGhvchgEIAEoCRISCgptYWNoaW5lX2lkGAUgASgJEi4KCmNyZWF0ZWRfYXQYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi4KDHVzZXJfbWVzc2FnZRgKIAEoCzIWLmhhbmdhci52MS5Vc2VyTWVzc2FnZUgAEi4KDHR1cm5fc3RhcnRlZBgLIAEoCzIWLmhhbmdhci52MS5UdXJuU3RhcnRlZEgAEioKCmFnZW50X3RleHQYDCABKAsyFC5oYW5nYXIudjEuQWdlbnRUZXh0SAASKAoJdG9vbF9jYWxsGA0gASgLMhMuaGFuZ2FyLnYxLlRvb2xDYWxsSAASLAoLdG9vbF9yZXN1bHQYDiABKAsyFS5oYW5nYXIudjEuVG9vbFJlc3VsdEgAEioKCnR1cm5fZW5kZWQYDyABKAsyFC5oYW5nYXIudjEuVHVybkVuZGVkSABCCQoHcGF5bG9hZEIGCgRfc2VxIhsKC1VzZXJNZXNzYWdlEgwKBHRleHQYASABKAkiVAoLVHVyblN0YXJ0ZWQSDwoHdHVybl9pZBgBIAEoCRITCgttZXNzYWdlX2lkcxgCIAMoCRIfCgVhZ2VudBgDIAEoCzIQLmhhbmdhci52MS5BZ2VudCIqCglBZ2VudFRleHQSDwoHdHVybl9pZBgBIAEoCRIMCgR0ZXh0GAIgASgJInoKCFRvb2xDYWxsEg8KB3R1cm5faWQYASABKAkSDwoHY2FsbF9pZBgCIAEoCRIWCg5wYXJlbnRfY2FsbF9pZBgDIAEoCRIMCgRuYW1lGAQgASgJEiYKBWlucHV0GAUgASgLMhcuZ29vZ2xlLnByb3RvYnVmLlN0cnVjdCJQCgpUb29sUmVzdWx0Eg8KB3R1cm5faWQYASABKAkSDwoHY2FsbF9pZBgCIAEoCRIOCgZvdXRwdXQYAyABKAkSEAoIaXNfZXJyb3IYBCABKAgiawoFVXNhZ2USFAoMaW5wdXRfdG9rZW5zGAEgASgDEhUKDW91dHB1dF90b2tlbnMYAiABKAMSGQoRY2FjaGVfcmVhZF90b2tlbnMYAyABKAMSGgoSY2FjaGVfd3JpdGVfdG9rZW5zGAQgASgDIqgBCglUdXJuRW5kZWQSDwoHdHVybl9pZBgBIAEoCRIjCgdvdXRjb21lGAIgASgOMhIuaGFuZ2FyLnYxLk91dGNvbWUSDQoFZXJyb3IYAyABKAkSEwoLZHVyYXRpb25fbXMYBCABKAMSHwoFdXNhZ2UYBSABKAsyEC5oYW5nYXIudjEuVXNhZ2USEAoIY29zdF91c2QYBiABKAESDgoGY29tbWl0GAcgASgJKlAKCU1lcmdlTW9kZRIaChZNRVJHRV9NT0RFX1VOU1BFQ0lGSUVEEAASEQoNTUVSR0VfTU9ERV9QUhABEhQKEE1FUkdFX01PREVfTE9DQUwQAipZCgpDb2RlUmVtb3RlEhsKF0NPREVfUkVNT1RFX1VOU1BFQ0lGSUVEEAASFwoTQ09ERV9SRU1PVEVfUFJPSkVDVBABEhUKEUNPREVfUkVNT1RFX1RPV0VSEAIqqAEKD1dvcmtzcGFjZVN0YXR1cxIgChxXT1JLU1BBQ0VfU1RBVFVTX1VOU1BFQ0lGSUVEEAASHAoYV09SS1NQQUNFX1NUQVRVU19DUkVBVEVEEAESGwoXV09SS1NQQUNFX1NUQVRVU19BQ1RJVkUQAhIZChVXT1JLU1BBQ0VfU1RBVFVTX0lETEUQAxIdChlXT1JLU1BBQ0VfU1RBVFVTX0FSQ0hJVkVEEAQqjAEKCkZpbGVTdGF0dXMSGwoXRklMRV9TVEFUVVNfVU5TUEVDSUZJRUQQABIVChFGSUxFX1NUQVRVU19BRERFRBABEhgKFEZJTEVfU1RBVFVTX01PRElGSUVEEAISFwoTRklMRV9TVEFUVVNfREVMRVRFRBADEhcKE0ZJTEVfU1RBVFVTX1JFTkFNRUQQBCqoAgoPU2hpcEVycm9yUmVhc29uEiEKHVNISVBfRVJST1JfUkVBU09OX1VOU1BFQ0lGSUVEEAASGgoWU0hJUF9FUlJPUl9SRUFTT05fQlVTWRABEiAKHFNISVBfRVJST1JfUkVBU09OX05PX0NIQU5HRVMQAhIeChpTSElQX0VSUk9SX1JFQVNPTl9DT05GTElDVBADEiUKIVNISVBfRVJST1JfUkVBU09OX1JFTU9URV9SRUpFQ1RFRBAEEiEKHVNISVBfRVJST1JfUkVBU09OX1JFTU9URV9BVVRIEAUSIAocU0hJUF9FUlJPUl9SRUFTT05fR0hfTUlTU0lORxAGEigKJFNISVBfRVJST1JfUkVBU09OX0dIX1VOQVVUSEVOVElDQVRFRBAHKmYKB091dGNvbWUSFwoTT1VUQ09NRV9VTlNQRUNJRklFRBAAEhUKEU9VVENPTUVfQ09NUExFVEVEEAESFwoTT1VUQ09NRV9JTlRFUlJVUFRFRBACEhIKDk9VVENPTUVfRkFJTEVEEANCngEKDWNvbS5oYW5nYXIudjFCCk1vZGVsUHJvdG9QAVo8Z2l0aHViLmNvbS9kbmxhZ2xyL29wZW5oYW5nYXIvYmFja2VuZC9nZW4vaGFuZ2FyL3YxO2hhbmdhcnYxogIDSFhYqgIJSGFuZ2FyLlYxygIJSGFuZ2FyXFYx4gIVSGFuZ2FyXFYxXEdQQk1ldGFkYXRh6gIKSGFuZ2FyOjpWMWIGcHJvdG8z", [file_google_protobuf_struct, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message hangar.v1.Project
@@ -119,6 +119,20 @@ export type Workspace = Message<"hangar.v1.Workspace"> & {
    * @generated from field: google.protobuf.Timestamp updated_at = 8;
    */
   updatedAt?: Timestamp | undefined;
+
+  /**
+   * The pull request OpenPullRequest last opened or found; its state on the code host is not tracked yet.
+   *
+   * @generated from field: string pull_request_url = 9;
+   */
+  pullRequestUrl: string;
+
+  /**
+   * The latest commit MergeWorkspace added to the base branch; empty until it succeeds.
+   *
+   * @generated from field: string merge_commit = 10;
+   */
+  mergeCommit: string;
 };
 
 /**
@@ -127,6 +141,117 @@ export type Workspace = Message<"hangar.v1.Workspace"> & {
  */
 export const WorkspaceSchema: GenMessage<Workspace> = /*@__PURE__*/
   messageDesc(file_hangar_v1_model, 1);
+
+/**
+ * @generated from message hangar.v1.FileDiff
+ */
+export type FileDiff = Message<"hangar.v1.FileDiff"> & {
+  /**
+   * @generated from field: string path = 1;
+   */
+  path: string;
+
+  /**
+   * Set for renames only.
+   *
+   * @generated from field: string old_path = 2;
+   */
+  oldPath: string;
+
+  /**
+   * @generated from field: hangar.v1.FileStatus status = 3;
+   */
+  status: FileStatus;
+
+  /**
+   * @generated from field: bool binary = 4;
+   */
+  binary: boolean;
+
+  /**
+   * @generated from field: int32 additions = 5;
+   */
+  additions: number;
+
+  /**
+   * @generated from field: int32 deletions = 6;
+   */
+  deletions: number;
+
+  /**
+   * The file's unified patch, starting at its diff --git header.
+   *
+   * @generated from field: string patch = 7;
+   */
+  patch: string;
+};
+
+/**
+ * Describes the message hangar.v1.FileDiff.
+ * Use `create(FileDiffSchema)` to create a new message.
+ */
+export const FileDiffSchema: GenMessage<FileDiff> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_model, 2);
+
+/**
+ * A workspace branch compared with its merge-base with the base branch, as a pull request shows it.
+ *
+ * @generated from message hangar.v1.Diff
+ */
+export type Diff = Message<"hangar.v1.Diff"> & {
+  /**
+   * @generated from field: string base_branch = 1;
+   */
+  baseBranch: string;
+
+  /**
+   * @generated from field: string base_commit = 2;
+   */
+  baseCommit: string;
+
+  /**
+   * @generated from field: string head_commit = 3;
+   */
+  headCommit: string;
+
+  /**
+   * @generated from field: repeated hangar.v1.FileDiff files = 4;
+   */
+  files: FileDiff[];
+};
+
+/**
+ * Describes the message hangar.v1.Diff.
+ * Use `create(DiffSchema)` to create a new message.
+ */
+export const DiffSchema: GenMessage<Diff> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_model, 3);
+
+/**
+ * Attached to FailedPrecondition errors of OpenPullRequest and MergeWorkspace.
+ *
+ * @generated from message hangar.v1.ShipErrorDetail
+ */
+export type ShipErrorDetail = Message<"hangar.v1.ShipErrorDetail"> & {
+  /**
+   * @generated from field: hangar.v1.ShipErrorReason reason = 1;
+   */
+  reason: ShipErrorReason;
+
+  /**
+   * The conflicting paths when reason is CONFLICT.
+   *
+   * @generated from field: repeated string paths = 2;
+   */
+  paths: string[];
+};
+
+/**
+ * Describes the message hangar.v1.ShipErrorDetail.
+ * Use `create(ShipErrorDetailSchema)` to create a new message.
+ */
+export const ShipErrorDetailSchema: GenMessage<ShipErrorDetail> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_model, 4);
 
 /**
  * @generated from message hangar.v1.Agent
@@ -153,7 +278,7 @@ export type Agent = Message<"hangar.v1.Agent"> & {
  * Use `create(AgentSchema)` to create a new message.
  */
 export const AgentSchema: GenMessage<Agent> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_model, 2);
+  messageDesc(file_hangar_v1_model, 5);
 
 /**
  * @generated from message hangar.v1.Chat
@@ -190,7 +315,7 @@ export type Chat = Message<"hangar.v1.Chat"> & {
  * Use `create(ChatSchema)` to create a new message.
  */
 export const ChatSchema: GenMessage<Chat> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_model, 3);
+  messageDesc(file_hangar_v1_model, 6);
 
 /**
  * @generated from message hangar.v1.Event
@@ -275,7 +400,7 @@ export type Event = Message<"hangar.v1.Event"> & {
  * Use `create(EventSchema)` to create a new message.
  */
 export const EventSchema: GenMessage<Event> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_model, 4);
+  messageDesc(file_hangar_v1_model, 7);
 
 /**
  * @generated from message hangar.v1.UserMessage
@@ -292,7 +417,7 @@ export type UserMessage = Message<"hangar.v1.UserMessage"> & {
  * Use `create(UserMessageSchema)` to create a new message.
  */
 export const UserMessageSchema: GenMessage<UserMessage> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_model, 5);
+  messageDesc(file_hangar_v1_model, 8);
 
 /**
  * @generated from message hangar.v1.TurnStarted
@@ -319,7 +444,7 @@ export type TurnStarted = Message<"hangar.v1.TurnStarted"> & {
  * Use `create(TurnStartedSchema)` to create a new message.
  */
 export const TurnStartedSchema: GenMessage<TurnStarted> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_model, 6);
+  messageDesc(file_hangar_v1_model, 9);
 
 /**
  * @generated from message hangar.v1.AgentText
@@ -341,7 +466,7 @@ export type AgentText = Message<"hangar.v1.AgentText"> & {
  * Use `create(AgentTextSchema)` to create a new message.
  */
 export const AgentTextSchema: GenMessage<AgentText> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_model, 7);
+  messageDesc(file_hangar_v1_model, 10);
 
 /**
  * @generated from message hangar.v1.ToolCall
@@ -378,7 +503,7 @@ export type ToolCall = Message<"hangar.v1.ToolCall"> & {
  * Use `create(ToolCallSchema)` to create a new message.
  */
 export const ToolCallSchema: GenMessage<ToolCall> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_model, 8);
+  messageDesc(file_hangar_v1_model, 11);
 
 /**
  * @generated from message hangar.v1.ToolResult
@@ -410,7 +535,7 @@ export type ToolResult = Message<"hangar.v1.ToolResult"> & {
  * Use `create(ToolResultSchema)` to create a new message.
  */
 export const ToolResultSchema: GenMessage<ToolResult> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_model, 9);
+  messageDesc(file_hangar_v1_model, 12);
 
 /**
  * @generated from message hangar.v1.Usage
@@ -442,7 +567,7 @@ export type Usage = Message<"hangar.v1.Usage"> & {
  * Use `create(UsageSchema)` to create a new message.
  */
 export const UsageSchema: GenMessage<Usage> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_model, 10);
+  messageDesc(file_hangar_v1_model, 13);
 
 /**
  * @generated from message hangar.v1.TurnEnded
@@ -489,7 +614,7 @@ export type TurnEnded = Message<"hangar.v1.TurnEnded"> & {
  * Use `create(TurnEndedSchema)` to create a new message.
  */
 export const TurnEndedSchema: GenMessage<TurnEnded> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_model, 11);
+  messageDesc(file_hangar_v1_model, 14);
 
 /**
  * @generated from enum hangar.v1.MergeMode
@@ -580,6 +705,93 @@ export const WorkspaceStatusSchema: GenEnum<WorkspaceStatus> = /*@__PURE__*/
   enumDesc(file_hangar_v1_model, 2);
 
 /**
+ * @generated from enum hangar.v1.FileStatus
+ */
+export enum FileStatus {
+  /**
+   * @generated from enum value: FILE_STATUS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: FILE_STATUS_ADDED = 1;
+   */
+  ADDED = 1,
+
+  /**
+   * @generated from enum value: FILE_STATUS_MODIFIED = 2;
+   */
+  MODIFIED = 2,
+
+  /**
+   * @generated from enum value: FILE_STATUS_DELETED = 3;
+   */
+  DELETED = 3,
+
+  /**
+   * @generated from enum value: FILE_STATUS_RENAMED = 4;
+   */
+  RENAMED = 4,
+}
+
+/**
+ * Describes the enum hangar.v1.FileStatus.
+ */
+export const FileStatusSchema: GenEnum<FileStatus> = /*@__PURE__*/
+  enumDesc(file_hangar_v1_model, 3);
+
+/**
+ * @generated from enum hangar.v1.ShipErrorReason
+ */
+export enum ShipErrorReason {
+  /**
+   * @generated from enum value: SHIP_ERROR_REASON_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: SHIP_ERROR_REASON_BUSY = 1;
+   */
+  BUSY = 1,
+
+  /**
+   * @generated from enum value: SHIP_ERROR_REASON_NO_CHANGES = 2;
+   */
+  NO_CHANGES = 2,
+
+  /**
+   * @generated from enum value: SHIP_ERROR_REASON_CONFLICT = 3;
+   */
+  CONFLICT = 3,
+
+  /**
+   * @generated from enum value: SHIP_ERROR_REASON_REMOTE_REJECTED = 4;
+   */
+  REMOTE_REJECTED = 4,
+
+  /**
+   * @generated from enum value: SHIP_ERROR_REASON_REMOTE_AUTH = 5;
+   */
+  REMOTE_AUTH = 5,
+
+  /**
+   * @generated from enum value: SHIP_ERROR_REASON_GH_MISSING = 6;
+   */
+  GH_MISSING = 6,
+
+  /**
+   * @generated from enum value: SHIP_ERROR_REASON_GH_UNAUTHENTICATED = 7;
+   */
+  GH_UNAUTHENTICATED = 7,
+}
+
+/**
+ * Describes the enum hangar.v1.ShipErrorReason.
+ */
+export const ShipErrorReasonSchema: GenEnum<ShipErrorReason> = /*@__PURE__*/
+  enumDesc(file_hangar_v1_model, 4);
+
+/**
  * @generated from enum hangar.v1.Outcome
  */
 export enum Outcome {
@@ -608,5 +820,5 @@ export enum Outcome {
  * Describes the enum hangar.v1.Outcome.
  */
 export const OutcomeSchema: GenEnum<Outcome> = /*@__PURE__*/
-  enumDesc(file_hangar_v1_model, 3);
+  enumDesc(file_hangar_v1_model, 5);
 

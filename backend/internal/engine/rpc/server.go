@@ -9,11 +9,13 @@ import (
 
 	"connectrpc.com/connect"
 
+	v1 "github.com/dnlaglr/openhangar/backend/gen/hangar/v1"
 	"github.com/dnlaglr/openhangar/backend/gen/hangar/v1/hangarv1connect"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/chat"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/diagnostics"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/domain"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/project"
+	"github.com/dnlaglr/openhangar/backend/internal/engine/ship"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/workspace"
 )
 
@@ -22,6 +24,7 @@ type Server struct {
 	Projects    project.Service
 	Workspaces  workspace.Service
 	Chats       *chat.Service
+	Ship        ship.Service
 	LogLevel    *slog.LevelVar
 	Diagnostics diagnostics.Options
 }
@@ -80,17 +83,31 @@ func (errorMapper) WrapStreamingHandler(next connect.StreamingHandlerFunc) conne
 
 func connectError(ctx context.Context, procedure string, err error) error {
 	var ce *connect.Error
+	var se *ship.Error
 	switch {
 	case err == nil, errors.As(err, &ce), errors.Is(err, context.Canceled), errors.Is(err, context.DeadlineExceeded):
 		return err
+	case errors.As(err, &se):
+		return shipError(se)
 	case errors.Is(err, domain.ErrNotFound):
 		return connect.NewError(connect.CodeNotFound, err)
-	case errors.Is(err, domain.ErrInvalidTransition):
+	case errors.Is(err, domain.ErrInvalidTransition), errors.Is(err, domain.ErrPrecondition):
 		return connect.NewError(connect.CodeFailedPrecondition, err)
+	case errors.Is(err, domain.ErrUnsupported):
+		return connect.NewError(connect.CodeUnimplemented, err)
 	case errors.Is(err, domain.ErrInvalid):
 		return connect.NewError(connect.CodeInvalidArgument, err)
 	default:
 		slog.ErrorContext(ctx, "rpc failed", "procedure", procedure, "err", err)
 		return connect.NewError(connect.CodeInternal, err)
 	}
+}
+
+func shipError(se *ship.Error) error {
+	ce := connect.NewError(connect.CodeFailedPrecondition, se)
+	if detail, err := connect.NewErrorDetail(&v1.ShipErrorDetail{Reason: shipReasons[se.Reason], Paths: se.Paths}); err == nil {
+		ce.AddDetail(detail)
+	}
+
+	return ce
 }
