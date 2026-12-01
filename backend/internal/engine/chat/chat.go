@@ -39,6 +39,22 @@ type Service struct {
 	subs   map[string]map[chan domain.Event]struct{}
 }
 
+func New(st *store.Store, repos git.Repos, rt sandbox.Runtime, providers map[string]provider.Provider) *Service {
+	base, stop := context.WithCancel(context.Background())
+
+	return &Service{
+		Store:     st,
+		Repos:     repos,
+		Runtime:   rt,
+		Providers: providers,
+		base:      base,
+		stop:      stop,
+		workers:   map[string]bool{},
+		turns:     map[string]context.CancelFunc{},
+		subs:      map[string]map[chan domain.Event]struct{}{},
+	}
+}
+
 func (s *Service) Create(ctx context.Context, workspaceID, title string, agent domain.Agent) (domain.Chat, error) {
 	if err := s.CheckAgent(agent); err != nil {
 		return domain.Chat{}, err
@@ -121,9 +137,7 @@ func (s *Service) Interrupt(chatID string) bool {
 // Close interrupts running turns and waits for their checkpoints.
 func (s *Service) Close() {
 	s.mu.Lock()
-	if s.stop != nil {
-		s.stop()
-	}
+	s.stop()
 	s.mu.Unlock()
 	s.wg.Wait()
 }
@@ -132,7 +146,6 @@ func (s *Service) Close() {
 // It fails with ErrBusy while a turn runs or messages wait, and commits whatever a crashed turn left in the sandbox.
 func (s *Service) Hold(ctx context.Context, w domain.Workspace) (release func(), err error) {
 	s.mu.Lock()
-	s.init()
 	_, running := s.workers[w.ID]
 	if !running {
 		s.workers[w.ID] = false
@@ -170,18 +183,9 @@ func (s *Service) Hold(ctx context.Context, w domain.Workspace) (release func(),
 	return release, nil
 }
 
-func (s *Service) init() {
-	if s.base == nil {
-		s.base, s.stop = context.WithCancel(context.Background())
-		s.workers = map[string]bool{}
-		s.turns = map[string]context.CancelFunc{}
-	}
-}
-
 func (s *Service) kick(workspaceID string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	s.init()
 	if s.base.Err() != nil {
 		return
 	}

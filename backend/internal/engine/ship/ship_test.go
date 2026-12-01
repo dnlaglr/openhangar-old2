@@ -77,7 +77,7 @@ func newEnv(t *testing.T, mode domain.MergeMode, setup func(remote string)) env 
 		t.Fatal(err)
 	}
 
-	chats := &chat.Service{Store: st, Repos: repos, Runtime: rt, Providers: map[string]provider.Provider{}}
+	chats := chat.New(st, repos, rt, map[string]provider.Provider{})
 	t.Cleanup(chats.Close)
 
 	return env{

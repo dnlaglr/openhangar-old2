@@ -29,9 +29,6 @@ func (s *Service) Subscribe(ctx context.Context, chatID, afterID string) (Subscr
 	}
 
 	ch := make(chan domain.Event, subscriberBuffer)
-	if s.subs == nil {
-		s.subs = map[string]map[chan domain.Event]struct{}{}
-	}
 	if s.subs[chatID] == nil {
 		s.subs[chatID] = map[chan domain.Event]struct{}{}
 	}

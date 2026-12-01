@@ -66,7 +66,7 @@ func newEnv(t *testing.T, turn turnFunc) env {
 
 	repos := git.Repos{Root: filepath.Join(root, "repos")}
 	rt := worktree.Runtime{Root: filepath.Join(root, "worktrees")}
-	chats := &chat.Service{Store: st, Repos: repos, Runtime: rt, Providers: map[string]provider.Provider{"fake": turn}}
+	chats := chat.New(st, repos, rt, map[string]provider.Provider{"fake": turn})
 	workspaces := workspace.Service{Store: st, Repos: repos, Runtime: rt}
 	srv := &Server{
 		Projects:   project.Service{Store: st, Repos: repos},

@@ -92,14 +92,9 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 
 	repos := git.Repos{Root: filepath.Join(*dataDir, "repos")}
 	rt := worktree.Runtime{Root: filepath.Join(*dataDir, "worktrees")}
-	chats := &chat.Service{
-		Store:   st,
-		Repos:   repos,
-		Runtime: rt,
-		Providers: map[string]provider.Provider{
-			claudecode.Name: claudecode.Provider{Runtime: rt, Bin: *claudeBin, Raw: logging.Raw(rawFile, level, redactor)},
-		},
-	}
+	chats := chat.New(st, repos, rt, map[string]provider.Provider{
+		claudecode.Name: claudecode.Provider{Runtime: rt, Bin: *claudeBin, Raw: logging.Raw(rawFile, level, redactor)},
+	})
 	defer chats.Close()
 	workspaces := workspace.Service{Store: st, Repos: repos, Runtime: rt}
 

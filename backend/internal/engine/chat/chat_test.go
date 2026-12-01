@@ -88,7 +88,7 @@ func newEnv(t *testing.T, turn turnFunc) env {
 	}
 
 	fake := &fakeProvider{turn: turn}
-	svc := &Service{Store: st, Repos: repos, Runtime: rt, Providers: map[string]provider.Provider{"fake": fake}}
+	svc := New(st, repos, rt, map[string]provider.Provider{"fake": fake})
 	t.Cleanup(svc.Close)
 
 	return env{svc: svc, fake: fake, ws: ws, chat: chat, dir: rt.Dir(ws.ID)}
