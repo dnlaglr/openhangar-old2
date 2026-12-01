@@ -72,6 +72,9 @@ const (
 	// ChatServiceInterruptTurnProcedure is the fully-qualified name of the ChatService's InterruptTurn
 	// RPC.
 	ChatServiceInterruptTurnProcedure = "/hangar.v1.ChatService/InterruptTurn"
+	// ChatServiceRespondToPermissionProcedure is the fully-qualified name of the ChatService's
+	// RespondToPermission RPC.
+	ChatServiceRespondToPermissionProcedure = "/hangar.v1.ChatService/RespondToPermission"
 	// ChatServiceSubscribeChatProcedure is the fully-qualified name of the ChatService's SubscribeChat
 	// RPC.
 	ChatServiceSubscribeChatProcedure = "/hangar.v1.ChatService/SubscribeChat"
@@ -389,6 +392,8 @@ type ChatServiceClient interface {
 	ListChats(context.Context, *connect.Request[v1.ListChatsRequest]) (*connect.Response[v1.ListChatsResponse], error)
 	PostMessage(context.Context, *connect.Request[v1.PostMessageRequest]) (*connect.Response[v1.PostMessageResponse], error)
 	InterruptTurn(context.Context, *connect.Request[v1.InterruptTurnRequest]) (*connect.Response[v1.InterruptTurnResponse], error)
+	// Answers a pending permission request with one of the options the agent offered.
+	RespondToPermission(context.Context, *connect.Request[v1.RespondToPermissionRequest]) (*connect.Response[v1.RespondToPermissionResponse], error)
 	// Replays the chat's events after after_event_id (all when empty), then streams new ones live.
 	SubscribeChat(context.Context, *connect.Request[v1.SubscribeChatRequest]) (*connect.ServerStreamForClient[v1.SubscribeChatResponse], error)
 }
@@ -428,6 +433,12 @@ func NewChatServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(chatServiceMethods.ByName("InterruptTurn")),
 			connect.WithClientOptions(opts...),
 		),
+		respondToPermission: connect.NewClient[v1.RespondToPermissionRequest, v1.RespondToPermissionResponse](
+			httpClient,
+			baseURL+ChatServiceRespondToPermissionProcedure,
+			connect.WithSchema(chatServiceMethods.ByName("RespondToPermission")),
+			connect.WithClientOptions(opts...),
+		),
 		subscribeChat: connect.NewClient[v1.SubscribeChatRequest, v1.SubscribeChatResponse](
 			httpClient,
 			baseURL+ChatServiceSubscribeChatProcedure,
@@ -439,11 +450,12 @@ func NewChatServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 
 // chatServiceClient implements ChatServiceClient.
 type chatServiceClient struct {
-	createChat    *connect.Client[v1.CreateChatRequest, v1.CreateChatResponse]
-	listChats     *connect.Client[v1.ListChatsRequest, v1.ListChatsResponse]
-	postMessage   *connect.Client[v1.PostMessageRequest, v1.PostMessageResponse]
-	interruptTurn *connect.Client[v1.InterruptTurnRequest, v1.InterruptTurnResponse]
-	subscribeChat *connect.Client[v1.SubscribeChatRequest, v1.SubscribeChatResponse]
+	createChat          *connect.Client[v1.CreateChatRequest, v1.CreateChatResponse]
+	listChats           *connect.Client[v1.ListChatsRequest, v1.ListChatsResponse]
+	postMessage         *connect.Client[v1.PostMessageRequest, v1.PostMessageResponse]
+	interruptTurn       *connect.Client[v1.InterruptTurnRequest, v1.InterruptTurnResponse]
+	respondToPermission *connect.Client[v1.RespondToPermissionRequest, v1.RespondToPermissionResponse]
+	subscribeChat       *connect.Client[v1.SubscribeChatRequest, v1.SubscribeChatResponse]
 }
 
 // CreateChat calls hangar.v1.ChatService.CreateChat.
@@ -466,6 +478,11 @@ func (c *chatServiceClient) InterruptTurn(ctx context.Context, req *connect.Requ
 	return c.interruptTurn.CallUnary(ctx, req)
 }
 
+// RespondToPermission calls hangar.v1.ChatService.RespondToPermission.
+func (c *chatServiceClient) RespondToPermission(ctx context.Context, req *connect.Request[v1.RespondToPermissionRequest]) (*connect.Response[v1.RespondToPermissionResponse], error) {
+	return c.respondToPermission.CallUnary(ctx, req)
+}
+
 // SubscribeChat calls hangar.v1.ChatService.SubscribeChat.
 func (c *chatServiceClient) SubscribeChat(ctx context.Context, req *connect.Request[v1.SubscribeChatRequest]) (*connect.ServerStreamForClient[v1.SubscribeChatResponse], error) {
 	return c.subscribeChat.CallServerStream(ctx, req)
@@ -477,6 +494,8 @@ type ChatServiceHandler interface {
 	ListChats(context.Context, *connect.Request[v1.ListChatsRequest]) (*connect.Response[v1.ListChatsResponse], error)
 	PostMessage(context.Context, *connect.Request[v1.PostMessageRequest]) (*connect.Response[v1.PostMessageResponse], error)
 	InterruptTurn(context.Context, *connect.Request[v1.InterruptTurnRequest]) (*connect.Response[v1.InterruptTurnResponse], error)
+	// Answers a pending permission request with one of the options the agent offered.
+	RespondToPermission(context.Context, *connect.Request[v1.RespondToPermissionRequest]) (*connect.Response[v1.RespondToPermissionResponse], error)
 	// Replays the chat's events after after_event_id (all when empty), then streams new ones live.
 	SubscribeChat(context.Context, *connect.Request[v1.SubscribeChatRequest], *connect.ServerStream[v1.SubscribeChatResponse]) error
 }
@@ -512,6 +531,12 @@ func NewChatServiceHandler(svc ChatServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(chatServiceMethods.ByName("InterruptTurn")),
 		connect.WithHandlerOptions(opts...),
 	)
+	chatServiceRespondToPermissionHandler := connect.NewUnaryHandler(
+		ChatServiceRespondToPermissionProcedure,
+		svc.RespondToPermission,
+		connect.WithSchema(chatServiceMethods.ByName("RespondToPermission")),
+		connect.WithHandlerOptions(opts...),
+	)
 	chatServiceSubscribeChatHandler := connect.NewServerStreamHandler(
 		ChatServiceSubscribeChatProcedure,
 		svc.SubscribeChat,
@@ -528,6 +553,8 @@ func NewChatServiceHandler(svc ChatServiceHandler, opts ...connect.HandlerOption
 			chatServicePostMessageHandler.ServeHTTP(w, r)
 		case ChatServiceInterruptTurnProcedure:
 			chatServiceInterruptTurnHandler.ServeHTTP(w, r)
+		case ChatServiceRespondToPermissionProcedure:
+			chatServiceRespondToPermissionHandler.ServeHTTP(w, r)
 		case ChatServiceSubscribeChatProcedure:
 			chatServiceSubscribeChatHandler.ServeHTTP(w, r)
 		default:
@@ -553,6 +580,10 @@ func (UnimplementedChatServiceHandler) PostMessage(context.Context, *connect.Req
 
 func (UnimplementedChatServiceHandler) InterruptTurn(context.Context, *connect.Request[v1.InterruptTurnRequest]) (*connect.Response[v1.InterruptTurnResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("hangar.v1.ChatService.InterruptTurn is not implemented"))
+}
+
+func (UnimplementedChatServiceHandler) RespondToPermission(context.Context, *connect.Request[v1.RespondToPermissionRequest]) (*connect.Response[v1.RespondToPermissionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("hangar.v1.ChatService.RespondToPermission is not implemented"))
 }
 
 func (UnimplementedChatServiceHandler) SubscribeChat(context.Context, *connect.Request[v1.SubscribeChatRequest], *connect.ServerStream[v1.SubscribeChatResponse]) error {

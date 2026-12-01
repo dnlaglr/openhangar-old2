@@ -128,6 +128,19 @@ func (s *Server) InterruptTurn(_ context.Context, req *connect.Request[v1.Interr
 	return connect.NewResponse(&v1.InterruptTurnResponse{Interrupted: s.Chats.Interrupt(req.Msg.GetChatId())}), nil
 }
 
+func (s *Server) RespondToPermission(_ context.Context, req *connect.Request[v1.RespondToPermissionRequest]) (*connect.Response[v1.RespondToPermissionResponse], error) {
+	m := req.Msg
+	if err := s.Chats.RespondToPermission(m.GetChatId(), m.GetRequestId(), m.GetOptionId()); err != nil {
+		return nil, err
+	}
+
+	return connect.NewResponse(&v1.RespondToPermissionResponse{}), nil
+}
+
+func (s *Server) ListAgents(ctx context.Context, _ *connect.Request[v1.ListAgentsRequest]) (*connect.Response[v1.ListAgentsResponse], error) {
+	return connect.NewResponse(&v1.ListAgentsResponse{Agents: toProtos(s.Agents.List(ctx), agentInfoToProto)}), nil
+}
+
 func (s *Server) SubscribeChat(ctx context.Context, req *connect.Request[v1.SubscribeChatRequest], stream *connect.ServerStream[v1.SubscribeChatResponse]) error {
 	sub, err := s.Chats.Subscribe(ctx, req.Msg.GetChatId(), req.Msg.GetAfterEventId())
 	if err != nil {

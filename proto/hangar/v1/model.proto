@@ -98,6 +98,9 @@ message Agent {
   string provider = 1;
   string model = 2;
   string effort = 3;
+  string mode = 4;
+  // Answers permission requests without asking, but only when the engine runs agents in an isolated runtime.
+  bool auto_approve = 5;
 }
 
 message Chat {
@@ -124,6 +127,11 @@ message Event {
     ToolCall tool_call = 13;
     ToolResult tool_result = 14;
     TurnEnded turn_ended = 15;
+    PermissionRequested permission_requested = 16;
+    PermissionResolved permission_resolved = 17;
+    Notice notice = 18;
+    // Transient: sent live only, never replayed, and its event has no id.
+    AgentTextDelta agent_text_delta = 19;
   }
 }
 
@@ -179,4 +187,37 @@ message TurnEnded {
   Usage usage = 5;
   double cost_usd = 6;
   string commit = 7;
+}
+
+message AgentTextDelta {
+  string turn_id = 1;
+  string text = 2;
+}
+
+message PermissionOption {
+  string id = 1;
+  string name = 2;
+  // The agent's kind for the option: allow_once, allow_always, reject_once or reject_always.
+  string kind = 3;
+}
+
+message PermissionRequested {
+  string turn_id = 1;
+  string request_id = 2;
+  string call_id = 3;
+  string title = 4;
+  repeated PermissionOption options = 5;
+}
+
+message PermissionResolved {
+  string turn_id = 1;
+  string request_id = 2;
+  // Empty when the request was cancelled.
+  string option_id = 3;
+  bool auto = 4;
+}
+
+message Notice {
+  string turn_id = 1;
+  string text = 2;
 }
