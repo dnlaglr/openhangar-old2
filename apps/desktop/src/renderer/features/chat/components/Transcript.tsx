@@ -4,7 +4,7 @@ import { useStickToBottom } from "../hooks/useStickToBottom";
 import { TurnView } from "./TurnView";
 import { UserMessage } from "./UserMessage";
 
-export function Transcript({ view }: { view: ChatView }) {
+export function Transcript({ chatId, view }: { chatId: string; view: ChatView }) {
   const { scrollRef, contentRef, atBottom, scrollToBottom } = useStickToBottom();
   const showAuthors = view.authors.length > 1;
   const empty = view.turns.length === 0 && view.queued.length === 0;
@@ -15,7 +15,7 @@ export function Transcript({ view }: { view: ChatView }) {
         <div ref={contentRef} className="mx-auto flex max-w-3xl flex-col gap-5 px-6 py-6">
           {empty && <p className="py-16 text-center text-muted">Send a message to start this chat.</p>}
           {view.turns.map((turn) => (
-            <TurnView key={turn.id} turn={turn} showAuthors={showAuthors} />
+            <TurnView key={turn.id} chatId={chatId} turn={turn} showAuthors={showAuthors} />
           ))}
           {view.queued.map((m) => (
             <UserMessage key={m.id} message={m} queued showAuthor={showAuthors} />

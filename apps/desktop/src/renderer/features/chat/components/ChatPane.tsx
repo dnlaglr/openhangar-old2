@@ -32,7 +32,7 @@ export function ChatPane({ chat }: { chat: Chat }) {
         </Banner>
       )}
       {feed?.state === "reconnecting" && ready && <Banner>Reconnecting…</Banner>}
-      <Transcript view={view} />
+      <Transcript chatId={chat.id} view={view} />
       <div className="mx-auto w-full max-w-3xl px-6 pb-4">
         <Composer
           draftKey={chat.id}

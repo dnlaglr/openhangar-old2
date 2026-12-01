@@ -11,9 +11,6 @@ export const chatClient = createClient(ChatService, transport);
 
 export const queryClient = new QueryClient();
 
-// TODO: let the user pick the provider and model once the engine has more than one.
-export const defaultAgent = { provider: "claude-code" };
-
 export function invalidate<I extends DescMessage, O extends DescMessage>(schema: DescMethodUnary<I, O>) {
   return queryClient.invalidateQueries({ queryKey: createConnectQueryKey({ schema, cardinality: undefined }) });
 }

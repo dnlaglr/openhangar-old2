@@ -3,7 +3,8 @@ import { ChatService } from "@openhangar/protocol/v1/client";
 import type { Chat, Workspace } from "@openhangar/protocol/v1/model";
 import { MessageSquare, Plus, X } from "lucide-react";
 import { useEffect, useEffectEvent } from "react";
-import { defaultAgent, invalidate } from "../../../shared/lib/rpc";
+import { invalidate } from "../../../shared/lib/rpc";
+import { useDefaultAgent } from "../../agents/hooks/useAgents";
 import { ActivityIcon } from "../../chat/components/ActivityIcon";
 import { useActivity } from "../../chat/hooks/useChatFeed";
 import { useNavigation } from "../hooks/useNavigation";
@@ -30,6 +31,7 @@ function ChatTabs({ workspace }: { workspace: Workspace }) {
   const tabs = nav.tabs[workspace.id];
   const open = (tabs?.open ?? []).flatMap((id) => chats.find((c) => c.id === id) ?? []);
   const active = chats.find((c) => c.id === tabs?.active);
+  const defaultAgent = useDefaultAgent();
 
   const create = useMutation(ChatService.method.createChat, {
     onSuccess: async ({ chat }) => {
