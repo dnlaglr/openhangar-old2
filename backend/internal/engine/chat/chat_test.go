@@ -325,3 +325,30 @@ func TestHoldDefersTurnsUntilRelease(t *testing.T) {
 		t.Fatalf("turns after release = %+v, want the held message", e.fake.calls)
 	}
 }
+
+func TestTurnsWaitForSetup(t *testing.T) {
+	setupDone := make(chan struct{})
+	waiting := make(chan string, 1)
+	e := newEnv(t, func(context.Context, provider.Request, func(domain.Payload) error) (provider.Result, error) {
+		select {
+		case <-setupDone:
+		default:
+			t.Error("turn started before setup finished")
+		}
+		return provider.Result{}, nil
+	})
+	e.svc.WaitSetup = func(ctx context.Context, workspaceID string) {
+		waiting <- workspaceID
+		<-setupDone
+	}
+
+	e.post(t, e.chat.ID, "after setup")
+	if id := <-waiting; id != e.ws.ID {
+		t.Fatalf("waited for setup of %s, want %s", id, e.ws.ID)
+	}
+	close(setupDone)
+	e.svc.wg.Wait()
+	if len(e.fake.calls) != 1 {
+		t.Fatalf("turns = %d, want 1 once setup finished", len(e.fake.calls))
+	}
+}

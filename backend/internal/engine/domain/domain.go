@@ -65,8 +65,10 @@ type Workspace struct {
 	Status         WorkspaceStatus
 	PullRequestURL string
 	MergeCommit    string
-	CreatedAt      time.Time
-	UpdatedAt      time.Time
+	// PortBase is the first of the 10 ports the workspace owns while it is live.
+	PortBase  int
+	CreatedAt time.Time
+	UpdatedAt time.Time
 }
 
 func (w Workspace) Branch() string {

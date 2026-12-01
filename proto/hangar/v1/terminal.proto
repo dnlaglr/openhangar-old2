@@ -1,0 +1,89 @@
+syntax = "proto3";
+
+package hangar.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// Terminals run in a workspace's worktree with its HANGAR_* environment. They live as long as the engine.
+// Input and resize are unary calls because the desktop's IPC bridge only carries server streams.
+service TerminalService {
+  // Starts a terminal at the viewer's size. A terminal of the same name in the workspace is closed first.
+  rpc CreateTerminal(CreateTerminalRequest) returns (CreateTerminalResponse);
+  rpc ListTerminals(ListTerminalsRequest) returns (ListTerminalsResponse);
+  // Streams the terminal's output. The first message is the recent output; once the process exits, the last one
+  // carries its exit code.
+  rpc AttachTerminal(AttachTerminalRequest) returns (stream AttachTerminalResponse);
+  rpc WriteTerminal(WriteTerminalRequest) returns (WriteTerminalResponse);
+  rpc ResizeTerminal(ResizeTerminalRequest) returns (ResizeTerminalResponse);
+  // Kills the terminal's processes and removes it.
+  rpc CloseTerminal(CloseTerminalRequest) returns (CloseTerminalResponse);
+}
+
+message Terminal {
+  string id = 1;
+  string workspace_id = 2;
+  string name = 3;
+  google.protobuf.Timestamp created_at = 4;
+  // Set once the process exited; -1 when a signal killed it.
+  optional int32 exit_code = 5;
+}
+
+message CreateTerminalRequest {
+  string workspace_id = 1;
+  // 1 to 1000.
+  uint32 cols = 2;
+  // 1 to 1000.
+  uint32 rows = 3;
+  // A preset from the workspace's .hangar/config.json, or "run" for its run commands. Empty starts a shell.
+  string preset = 4;
+  // Defaults to the preset, or "shell".
+  string name = 5;
+}
+
+message CreateTerminalResponse {
+  Terminal terminal = 1;
+}
+
+message ListTerminalsRequest {
+  string workspace_id = 1;
+}
+
+message ListTerminalsResponse {
+  repeated Terminal terminals = 1;
+  // Preset names from the workspace's config.
+  repeated string presets = 2;
+  // Whether the config has run commands.
+  bool runnable = 3;
+  // Why the config could not be read; empty when it was read or doesn't exist.
+  string config_error = 4;
+}
+
+message AttachTerminalRequest {
+  string terminal_id = 1;
+}
+
+message AttachTerminalResponse {
+  bytes data = 1;
+  optional int32 exit_code = 2;
+}
+
+message WriteTerminalRequest {
+  string terminal_id = 1;
+  bytes data = 2;
+}
+
+message WriteTerminalResponse {}
+
+message ResizeTerminalRequest {
+  string terminal_id = 1;
+  uint32 cols = 2;
+  uint32 rows = 3;
+}
+
+message ResizeTerminalResponse {}
+
+message CloseTerminalRequest {
+  string terminal_id = 1;
+}
+
+message CloseTerminalResponse {}

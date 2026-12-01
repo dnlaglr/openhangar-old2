@@ -27,6 +27,7 @@ import (
 	"github.com/dnlaglr/openhangar/backend/internal/engine/sandbox/worktree"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/ship"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/store"
+	"github.com/dnlaglr/openhangar/backend/internal/engine/terminal"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/workspace"
 	"github.com/dnlaglr/openhangar/backend/internal/shared/logging"
 )
@@ -96,7 +97,10 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 		claudecode.Name: claudecode.Provider{Runtime: rt, Bin: *claudeBin, Raw: logging.Raw(rawFile, level, redactor)},
 	})
 	defer chats.Close()
-	workspaces := workspace.Service{Store: st, Repos: repos, Runtime: rt}
+	terminals := terminal.New(st, repos, rt)
+	defer terminals.Shutdown()
+	chats.WaitSetup = terminals.WaitSetup
+	workspaces := workspace.Service{Store: st, Repos: repos, Runtime: rt, Terminals: terminals}
 
 	if err := workspaces.Reconcile(ctx); err != nil {
 		return fmt.Errorf("reconcile workspaces: %w", err)
@@ -110,6 +114,7 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 		Workspaces:  workspaces,
 		Chats:       chats,
 		Ship:        ship.Service{Workspaces: workspaces, Chats: chats, GitHub: github.CLI{Bin: *ghBin}},
+		Terminals:   terminals,
 		LogLevel:    level,
 		Diagnostics: diagnostics.Options{LogDir: logDir, Redactor: redactor, Runtime: "worktree"},
 	}

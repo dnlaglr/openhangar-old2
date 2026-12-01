@@ -21,7 +21,7 @@ func (q *Queries) DeleteWorkspace(ctx context.Context, id string) error {
 }
 
 const getWorkspace = `-- name: GetWorkspace :one
-SELECT id, project_id, name, slug, status, created_at, updated_at, pull_request_url, merge_commit FROM workspaces WHERE id = ?
+SELECT id, project_id, name, slug, status, created_at, updated_at, pull_request_url, merge_commit, port_base FROM workspaces WHERE id = ?
 `
 
 func (q *Queries) GetWorkspace(ctx context.Context, id string) (Workspace, error) {
@@ -37,12 +37,22 @@ func (q *Queries) GetWorkspace(ctx context.Context, id string) (Workspace, error
 		&i.UpdatedAt,
 		&i.PullRequestUrl,
 		&i.MergeCommit,
+		&i.PortBase,
 	)
 	return i, err
 }
 
-const insertWorkspace = `-- name: InsertWorkspace :exec
-INSERT INTO workspaces (id, project_id, name, slug, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)
+const insertWorkspace = `-- name: InsertWorkspace :one
+INSERT INTO workspaces (id, project_id, name, slug, status, created_at, updated_at, port_base)
+VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, (
+    SELECT MIN(c.port_base) FROM (
+        SELECT 40000 AS port_base
+        UNION ALL
+        SELECT port_base + 10 FROM workspaces WHERE status != 'archived'
+    ) c
+    WHERE NOT EXISTS (SELECT 1 FROM workspaces w WHERE w.status != 'archived' AND w.port_base = c.port_base)
+))
+RETURNING port_base
 `
 
 type InsertWorkspaceParams struct {
@@ -55,8 +65,9 @@ type InsertWorkspaceParams struct {
 	UpdatedAt int64
 }
 
-func (q *Queries) InsertWorkspace(ctx context.Context, arg InsertWorkspaceParams) error {
-	_, err := q.db.ExecContext(ctx, insertWorkspace,
+// Takes the lowest block of 10 ports no live workspace holds, starting at 40000.
+func (q *Queries) InsertWorkspace(ctx context.Context, arg InsertWorkspaceParams) (int64, error) {
+	row := q.db.QueryRowContext(ctx, insertWorkspace,
 		arg.ID,
 		arg.ProjectID,
 		arg.Name,
@@ -65,7 +76,9 @@ func (q *Queries) InsertWorkspace(ctx context.Context, arg InsertWorkspaceParams
 		arg.CreatedAt,
 		arg.UpdatedAt,
 	)
-	return err
+	var port_base int64
+	err := row.Scan(&port_base)
+	return port_base, err
 }
 
 const listWorkspaceSlugs = `-- name: ListWorkspaceSlugs :many
@@ -96,7 +109,7 @@ func (q *Queries) ListWorkspaceSlugs(ctx context.Context, projectID string) ([]s
 }
 
 const listWorkspaces = `-- name: ListWorkspaces :many
-SELECT id, project_id, name, slug, status, created_at, updated_at, pull_request_url, merge_commit FROM workspaces WHERE project_id = ? ORDER BY created_at, id
+SELECT id, project_id, name, slug, status, created_at, updated_at, pull_request_url, merge_commit, port_base FROM workspaces WHERE project_id = ? ORDER BY created_at, id
 `
 
 func (q *Queries) ListWorkspaces(ctx context.Context, projectID string) ([]Workspace, error) {
@@ -118,6 +131,7 @@ func (q *Queries) ListWorkspaces(ctx context.Context, projectID string) ([]Works
 			&i.UpdatedAt,
 			&i.PullRequestUrl,
 			&i.MergeCommit,
+			&i.PortBase,
 		); err != nil {
 			return nil, err
 		}
@@ -133,7 +147,7 @@ func (q *Queries) ListWorkspaces(ctx context.Context, projectID string) ([]Works
 }
 
 const listWorkspacesByStatus = `-- name: ListWorkspacesByStatus :many
-SELECT id, project_id, name, slug, status, created_at, updated_at, pull_request_url, merge_commit FROM workspaces WHERE status = ? ORDER BY created_at, id
+SELECT id, project_id, name, slug, status, created_at, updated_at, pull_request_url, merge_commit, port_base FROM workspaces WHERE status = ? ORDER BY created_at, id
 `
 
 func (q *Queries) ListWorkspacesByStatus(ctx context.Context, status domain.WorkspaceStatus) ([]Workspace, error) {
@@ -155,6 +169,7 @@ func (q *Queries) ListWorkspacesByStatus(ctx context.Context, status domain.Work
 			&i.UpdatedAt,
 			&i.PullRequestUrl,
 			&i.MergeCommit,
+			&i.PortBase,
 		); err != nil {
 			return nil, err
 		}

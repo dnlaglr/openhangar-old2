@@ -79,13 +79,13 @@ func TestLifecycle(t *testing.T) {
 	if err != nil || len(chats) != 1 || chats[0].ID != chat.ID {
 		t.Fatalf("chats = %+v, %v; want first chat %s", chats, err, chat.ID)
 	}
-	if _, err := e.svc.Archive(ctx, w.ID); err != nil {
+	if _, _, err := e.svc.Archive(ctx, w.ID); err != nil {
 		t.Fatal(err)
 	}
 	if got, err := e.svc.Store.Workspace(ctx, w.ID); err != nil || got.Status != domain.WorkspaceArchived {
 		t.Fatalf("status = %s, %v; want archived", got.Status, err)
 	}
-	if _, err := e.svc.Archive(ctx, w.ID); !errors.Is(err, domain.ErrInvalidTransition) {
+	if _, _, err := e.svc.Archive(ctx, w.ID); !errors.Is(err, domain.ErrInvalidTransition) {
 		t.Fatalf("archive twice err = %v, want ErrInvalidTransition", err)
 	}
 	if _, err := os.Stat(e.rt.Dir(w.ID)); !os.IsNotExist(err) {
@@ -131,7 +131,7 @@ func TestReconcileRemovesHalfCreatedWorkspace(t *testing.T) {
 
 	now := domain.Now()
 	w := domain.Workspace{ID: domain.NewID(), ProjectID: e.project.ID, Name: "Crashed", Slug: "crashed", Status: domain.WorkspaceCreated, CreatedAt: now, UpdatedAt: now}
-	if err := e.svc.Store.CreateWorkspace(ctx, w); err != nil {
+	if _, err := e.svc.Store.CreateWorkspace(ctx, w); err != nil {
 		t.Fatal(err)
 	}
 	if err := e.svc.Repos.CreateBranch(ctx, e.project.ID, w.Branch(), e.project.DefaultBranch); err != nil {

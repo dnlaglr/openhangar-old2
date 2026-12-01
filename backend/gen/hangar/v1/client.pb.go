@@ -562,8 +562,10 @@ func (x *ArchiveWorkspaceRequest) GetWorkspaceId() string {
 }
 
 type ArchiveWorkspaceResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Workspace     *Workspace             `protobuf:"bytes,1,opt,name=workspace,proto3" json:"workspace,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Workspace *Workspace             `protobuf:"bytes,1,opt,name=workspace,proto3" json:"workspace,omitempty"`
+	// Why the teardown failed or timed out, with the end of its output; the workspace is archived anyway.
+	Warning       string `protobuf:"bytes,2,opt,name=warning,proto3" json:"warning,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -603,6 +605,13 @@ func (x *ArchiveWorkspaceResponse) GetWorkspace() *Workspace {
 		return x.Workspace
 	}
 	return nil
+}
+
+func (x *ArchiveWorkspaceResponse) GetWarning() string {
+	if x != nil {
+		return x.Warning
+	}
+	return ""
 }
 
 type GetWorkspaceDiffRequest struct {
@@ -1595,9 +1604,10 @@ const file_hangar_v1_client_proto_rawDesc = "" +
 	"workspaces\x18\x01 \x03(\v2\x14.hangar.v1.WorkspaceR\n" +
 	"workspaces\"<\n" +
 	"\x17ArchiveWorkspaceRequest\x12!\n" +
-	"\fworkspace_id\x18\x01 \x01(\tR\vworkspaceId\"N\n" +
+	"\fworkspace_id\x18\x01 \x01(\tR\vworkspaceId\"h\n" +
 	"\x18ArchiveWorkspaceResponse\x122\n" +
-	"\tworkspace\x18\x01 \x01(\v2\x14.hangar.v1.WorkspaceR\tworkspace\"<\n" +
+	"\tworkspace\x18\x01 \x01(\v2\x14.hangar.v1.WorkspaceR\tworkspace\x12\x18\n" +
+	"\awarning\x18\x02 \x01(\tR\awarning\"<\n" +
 	"\x17GetWorkspaceDiffRequest\x12!\n" +
 	"\fworkspace_id\x18\x01 \x01(\tR\vworkspaceId\"?\n" +
 	"\x18GetWorkspaceDiffResponse\x12#\n" +

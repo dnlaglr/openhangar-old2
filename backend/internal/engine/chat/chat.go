@@ -26,6 +26,8 @@ type Service struct {
 	Repos     git.Repos
 	Runtime   sandbox.Runtime
 	Providers map[string]provider.Provider
+	// WaitSetup, when set, blocks until the workspace's setup script has exited or ctx is done.
+	WaitSetup func(ctx context.Context, workspaceID string)
 
 	mu      sync.Mutex
 	base    context.Context
@@ -242,6 +244,11 @@ func (s *Service) runNext(ctx context.Context, workspaceID string) (bool, error)
 	c, queue, err := s.nextQueue(ctx, workspaceID)
 	if err != nil || len(queue) == 0 {
 		return false, err
+	}
+	if s.WaitSetup != nil {
+		if s.WaitSetup(ctx, workspaceID); ctx.Err() != nil {
+			return false, nil
+		}
 	}
 
 	return true, s.runTurn(ctx, w, c, queue)

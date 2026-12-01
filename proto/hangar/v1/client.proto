@@ -65,6 +65,8 @@ message ArchiveWorkspaceRequest {
 
 message ArchiveWorkspaceResponse {
   Workspace workspace = 1;
+  // Why the teardown failed or timed out, with the end of its output; the workspace is archived anyway.
+  string warning = 2;
 }
 
 message GetWorkspaceDiffRequest {

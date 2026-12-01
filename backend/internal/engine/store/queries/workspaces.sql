@@ -1,5 +1,15 @@
--- name: InsertWorkspace :exec
-INSERT INTO workspaces (id, project_id, name, slug, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?);
+-- name: InsertWorkspace :one
+-- Takes the lowest block of 10 ports no live workspace holds, starting at 40000.
+INSERT INTO workspaces (id, project_id, name, slug, status, created_at, updated_at, port_base)
+VALUES (@id, @project_id, @name, @slug, @status, @created_at, @updated_at, (
+    SELECT MIN(c.port_base) FROM (
+        SELECT 40000 AS port_base
+        UNION ALL
+        SELECT port_base + 10 FROM workspaces WHERE status != 'archived'
+    ) c
+    WHERE NOT EXISTS (SELECT 1 FROM workspaces w WHERE w.status != 'archived' AND w.port_base = c.port_base)
+))
+RETURNING port_base;
 
 -- name: GetWorkspace :one
 SELECT * FROM workspaces WHERE id = ?;

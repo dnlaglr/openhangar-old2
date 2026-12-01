@@ -56,12 +56,12 @@ func (s *Server) ListWorkspaces(ctx context.Context, req *connect.Request[v1.Lis
 }
 
 func (s *Server) ArchiveWorkspace(ctx context.Context, req *connect.Request[v1.ArchiveWorkspaceRequest]) (*connect.Response[v1.ArchiveWorkspaceResponse], error) {
-	w, err := s.Workspaces.Archive(ctx, req.Msg.GetWorkspaceId())
+	w, warning, err := s.Workspaces.Archive(ctx, req.Msg.GetWorkspaceId())
 	if err != nil {
 		return nil, err
 	}
 
-	return connect.NewResponse(&v1.ArchiveWorkspaceResponse{Workspace: workspaceToProto(w)}), nil
+	return connect.NewResponse(&v1.ArchiveWorkspaceResponse{Workspace: workspaceToProto(w), Warning: warning}), nil
 }
 
 func (s *Server) GetWorkspaceDiff(ctx context.Context, req *connect.Request[v1.GetWorkspaceDiffRequest]) (*connect.Response[v1.GetWorkspaceDiffResponse], error) {

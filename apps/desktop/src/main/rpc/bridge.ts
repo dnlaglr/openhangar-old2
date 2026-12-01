@@ -8,6 +8,7 @@ import {
 } from "@bufbuild/protobuf";
 import { Code, ConnectError, type Transport } from "@connectrpc/connect";
 import { ChatService, EngineService, ProjectService, WorkspaceService } from "@openhangar/protocol/v1/client";
+import { TerminalService } from "@openhangar/protocol/v1/terminal";
 import type { RpcCall, RpcFrame } from "../../shared/ipc";
 
 export type RpcPort = {
@@ -18,7 +19,7 @@ export type RpcPort = {
 };
 
 const services = new Map<string, DescService>(
-  [ProjectService, WorkspaceService, ChatService, EngineService].map((s) => [s.typeName, s]),
+  [ProjectService, WorkspaceService, ChatService, EngineService, TerminalService].map((s) => [s.typeName, s]),
 );
 
 export async function serveCall(port: RpcPort, call: RpcCall, transport: Transport | undefined): Promise<void> {
