@@ -137,8 +137,8 @@ func TestWorkspaceStatusIsCompareAndSet(t *testing.T) {
 		t.Fatalf("stale from-status err = %v, want ErrInvalidTransition", err)
 	}
 
-	if err := s.SetWorkspaceStatus(ctx, w.ID, domain.WorkspaceActive, domain.WorkspaceArchived, at); !errors.Is(err, domain.ErrInvalidTransition) {
-		t.Fatalf("active -> archived err = %v, want ErrInvalidTransition", err)
+	if err := s.SetWorkspaceStatus(ctx, w.ID, domain.WorkspaceActive, domain.WorkspaceCreated, at); !errors.Is(err, domain.ErrInvalidTransition) {
+		t.Fatalf("active -> created err = %v, want ErrInvalidTransition", err)
 	}
 }
 

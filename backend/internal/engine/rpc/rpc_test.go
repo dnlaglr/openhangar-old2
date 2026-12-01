@@ -307,10 +307,6 @@ func TestDomainErrorsMapToConnectCodes(t *testing.T) {
 			_, err := e.workspaces.CreateWorkspace(ctx, connect.NewRequest(&v1.CreateWorkspaceRequest{ProjectId: e.ws.GetProjectId(), Name: "x", Agent: &v1.Agent{Provider: "nope"}}))
 			return err
 		}, connect.CodeInvalidArgument},
-		{"archive active workspace", func() error {
-			_, err := e.workspaces.ArchiveWorkspace(ctx, connect.NewRequest(&v1.ArchiveWorkspaceRequest{WorkspaceId: e.ws.GetId()}))
-			return err
-		}, connect.CodeFailedPrecondition},
 		{"merge in a pull request project", func() error {
 			_, err := e.workspaces.MergeWorkspace(ctx, connect.NewRequest(&v1.MergeWorkspaceRequest{WorkspaceId: e.ws.GetId()}))
 			return err

@@ -2,8 +2,8 @@ import { timestampDate } from "@bufbuild/protobuf/wkt";
 import { useQuery } from "@connectrpc/connect-query";
 import { formatRelative } from "@openhangar/client";
 import { ChatService } from "@openhangar/protocol/v1/client";
-import { type Chat, type Workspace, WorkspaceStatus } from "@openhangar/protocol/v1/model";
-import { GitBranch, MessageSquare, Moon, Pin, PinOff } from "lucide-react";
+import type { Chat, Workspace } from "@openhangar/protocol/v1/model";
+import { GitBranch, MessageSquare, Pin, PinOff } from "lucide-react";
 import { ActivityIcon, QueuedDot } from "../../chat/components/ActivityIcon";
 import { useActivity } from "../../chat/hooks/useChatFeed";
 import { useNavigation } from "../../layout/hooks/useNavigation";
@@ -15,7 +15,6 @@ export function WorkspaceRow({ workspace }: { workspace: Workspace }) {
   const selected = nav.workspaceId === workspace.id && !nav.composing;
   const pinned = nav.pinned.includes(workspace.id);
   const activity = useActivity(nav.tabs[workspace.id]?.open ?? []);
-  const idle = workspace.status === WorkspaceStatus.IDLE;
   const PinIcon = pinned ? PinOff : Pin;
 
   return (
@@ -29,7 +28,7 @@ export function WorkspaceRow({ workspace }: { workspace: Workspace }) {
           className={rowClass}
           onClick={() => selectWorkspace(workspace.projectId, workspace.id)}
         >
-          <ActivityIcon activity={activity} fallback={idle ? Moon : GitBranch} />
+          <ActivityIcon activity={activity} fallback={GitBranch} />
           <span className="truncate">{workspace.name}</span>
           <QueuedDot activity={activity} />
           {workspace.updatedAt && (

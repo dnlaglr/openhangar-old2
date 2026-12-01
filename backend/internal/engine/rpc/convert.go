@@ -21,7 +21,6 @@ var (
 	workspaceStatuses = map[domain.WorkspaceStatus]v1.WorkspaceStatus{
 		domain.WorkspaceCreated:  v1.WorkspaceStatus_WORKSPACE_STATUS_CREATED,
 		domain.WorkspaceActive:   v1.WorkspaceStatus_WORKSPACE_STATUS_ACTIVE,
-		domain.WorkspaceIdle:     v1.WorkspaceStatus_WORKSPACE_STATUS_IDLE,
 		domain.WorkspaceArchived: v1.WorkspaceStatus_WORKSPACE_STATUS_ARCHIVED,
 	}
 	fileStatuses = map[git.FileStatus]v1.FileStatus{

@@ -45,14 +45,12 @@ type WorkspaceStatus string
 const (
 	WorkspaceCreated  WorkspaceStatus = "created"
 	WorkspaceActive   WorkspaceStatus = "active"
-	WorkspaceIdle     WorkspaceStatus = "idle"
 	WorkspaceArchived WorkspaceStatus = "archived"
 )
 
 var transitions = map[WorkspaceStatus][]WorkspaceStatus{
 	WorkspaceCreated: {WorkspaceActive, WorkspaceArchived},
-	WorkspaceActive:  {WorkspaceIdle},
-	WorkspaceIdle:    {WorkspaceActive, WorkspaceArchived},
+	WorkspaceActive:  {WorkspaceArchived},
 }
 
 func (s WorkspaceStatus) CanTransition(to WorkspaceStatus) bool {

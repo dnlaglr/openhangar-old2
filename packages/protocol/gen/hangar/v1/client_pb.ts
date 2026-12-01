@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file hangar/v1/client.proto.
  */
 export const file_hangar_v1_client: GenFile = /*@__PURE__*/
-  fileDesc("ChZoYW5nYXIvdjEvY2xpZW50LnByb3RvEgloYW5nYXIudjEixQEKEUFkZFByb2plY3RSZXF1ZXN0EgwKBG5hbWUYASABKAkSEgoKcmVtb3RlX3VybBgCIAEoCRIWCg5kZWZhdWx0X2JyYW5jaBgDIAEoCRIoCgptZXJnZV9tb2RlGAcgASgOMhQuaGFuZ2FyLnYxLk1lcmdlTW9kZUoECAQQBUoECAUQBkoECAYQB0oECAgQCVIMc2V0dXBfc2NyaXB0UgpydW5fc2NyaXB0Ug1zYW5kYm94X2ltYWdlUgtjb2RlX3JlbW90ZSI5ChJBZGRQcm9qZWN0UmVzcG9uc2USIwoHcHJvamVjdBgBIAEoCzISLmhhbmdhci52MS5Qcm9qZWN0IhUKE0xpc3RQcm9qZWN0c1JlcXVlc3QiPAoUTGlzdFByb2plY3RzUmVzcG9uc2USJAoIcHJvamVjdHMYASADKAsyEi5oYW5nYXIudjEuUHJvamVjdCJbChZDcmVhdGVXb3Jrc3BhY2VSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSDAoEbmFtZRgCIAEoCRIfCgVhZ2VudBgDIAEoCzIQLmhhbmdhci52MS5BZ2VudCJhChdDcmVhdGVXb3Jrc3BhY2VSZXNwb25zZRInCgl3b3Jrc3BhY2UYASABKAsyFC5oYW5nYXIudjEuV29ya3NwYWNlEh0KBGNoYXQYAiABKAsyDy5oYW5nYXIudjEuQ2hhdCIrChVMaXN0V29ya3NwYWNlc1JlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCSJCChZMaXN0V29ya3NwYWNlc1Jlc3BvbnNlEigKCndvcmtzcGFjZXMYASADKAsyFC5oYW5nYXIudjEuV29ya3NwYWNlIjAKGEFjdGl2YXRlV29ya3NwYWNlUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkiRAoZQWN0aXZhdGVXb3Jrc3BhY2VSZXNwb25zZRInCgl3b3Jrc3BhY2UYASABKAsyFC5oYW5nYXIudjEuV29ya3NwYWNlIiwKFElkbGVXb3Jrc3BhY2VSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCSJAChVJZGxlV29ya3NwYWNlUmVzcG9uc2USJwoJd29ya3NwYWNlGAEgASgLMhQuaGFuZ2FyLnYxLldvcmtzcGFjZSIvChdBcmNoaXZlV29ya3NwYWNlUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkiQwoYQXJjaGl2ZVdvcmtzcGFjZVJlc3BvbnNlEicKCXdvcmtzcGFjZRgBIAEoCzIULmhhbmdhci52MS5Xb3Jrc3BhY2UiLwoXR2V0V29ya3NwYWNlRGlmZlJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJIjkKGEdldFdvcmtzcGFjZURpZmZSZXNwb25zZRIdCgRkaWZmGAEgASgLMg8uaGFuZ2FyLnYxLkRpZmYiSwoWT3BlblB1bGxSZXF1ZXN0UmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSDQoFdGl0bGUYAiABKAkSDAoEYm9keRgDIAEoCSJCChdPcGVuUHVsbFJlcXVlc3RSZXNwb25zZRInCgl3b3Jrc3BhY2UYASABKAsyFC5oYW5nYXIudjEuV29ya3NwYWNlInsKFU1lcmdlV29ya3NwYWNlUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSKgoIc3RyYXRlZ3kYAiABKA4yGC5oYW5nYXIudjEuTWVyZ2VTdHJhdGVneRIPCgdtZXNzYWdlGAMgASgJEg8KB2FyY2hpdmUYBCABKAgiQQoWTWVyZ2VXb3Jrc3BhY2VSZXNwb25zZRInCgl3b3Jrc3BhY2UYASABKAsyFC5oYW5nYXIudjEuV29ya3NwYWNlIlkKEUNyZWF0ZUNoYXRSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRINCgV0aXRsZRgCIAEoCRIfCgVhZ2VudBgDIAEoCzIQLmhhbmdhci52MS5BZ2VudCIzChJDcmVhdGVDaGF0UmVzcG9uc2USHQoEY2hhdBgBIAEoCzIPLmhhbmdhci52MS5DaGF0IigKEExpc3RDaGF0c1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJIjMKEUxpc3RDaGF0c1Jlc3BvbnNlEh4KBWNoYXRzGAEgAygLMg8uaGFuZ2FyLnYxLkNoYXQiMwoSUG9zdE1lc3NhZ2VSZXF1ZXN0Eg8KB2NoYXRfaWQYASABKAkSDAoEdGV4dBgCIAEoCSI2ChNQb3N0TWVzc2FnZVJlc3BvbnNlEh8KBWV2ZW50GAEgASgLMhAuaGFuZ2FyLnYxLkV2ZW50IicKFEludGVycnVwdFR1cm5SZXF1ZXN0Eg8KB2NoYXRfaWQYASABKAkiLAoVSW50ZXJydXB0VHVyblJlc3BvbnNlEhMKC2ludGVycnVwdGVkGAEgASgIIj8KFFN1YnNjcmliZUNoYXRSZXF1ZXN0Eg8KB2NoYXRfaWQYASABKAkSFgoOYWZ0ZXJfZXZlbnRfaWQYAiABKAkiOAoVU3Vic2NyaWJlQ2hhdFJlc3BvbnNlEh8KBWV2ZW50GAEgASgLMhAuaGFuZ2FyLnYxLkV2ZW50IkQKGEV4cG9ydERpYWdub3N0aWNzUmVxdWVzdBITCgthcHBfdmVyc2lvbhgBIAEoCRITCgt3c2xfdmVyc2lvbhgCIAEoCSIoChlFeHBvcnREaWFnbm9zdGljc1Jlc3BvbnNlEgsKA3ppcBgBIAEoDCI4ChJTZXRMb2dMZXZlbFJlcXVlc3QSIgoFbGV2ZWwYASABKA4yEy5oYW5nYXIudjEuTG9nTGV2ZWwiFQoTU2V0TG9nTGV2ZWxSZXNwb25zZSpkCg1NZXJnZVN0cmF0ZWd5Eh4KGk1FUkdFX1NUUkFURUdZX1VOU1BFQ0lGSUVEEAASGQoVTUVSR0VfU1RSQVRFR1lfU1FVQVNIEAESGAoUTUVSR0VfU1RSQVRFR1lfTUVSR0UQAip3CghMb2dMZXZlbBIZChVMT0dfTEVWRUxfVU5TUEVDSUZJRUQQABITCg9MT0dfTEVWRUxfREVCVUcQARISCg5MT0dfTEVWRUxfSU5GTxACEhIKDkxPR19MRVZFTF9XQVJOEAMSEwoPTE9HX0xFVkVMX0VSUk9SEAQyrAEKDlByb2plY3RTZXJ2aWNlEkkKCkFkZFByb2plY3QSHC5oYW5nYXIudjEuQWRkUHJvamVjdFJlcXVlc3QaHS5oYW5nYXIudjEuQWRkUHJvamVjdFJlc3BvbnNlEk8KDExpc3RQcm9qZWN0cxIeLmhhbmdhci52MS5MaXN0UHJvamVjdHNSZXF1ZXN0Gh8uaGFuZ2FyLnYxLkxpc3RQcm9qZWN0c1Jlc3BvbnNlMuIFChBXb3Jrc3BhY2VTZXJ2aWNlElgKD0NyZWF0ZVdvcmtzcGFjZRIhLmhhbmdhci52MS5DcmVhdGVXb3Jrc3BhY2VSZXF1ZXN0GiIuaGFuZ2FyLnYxLkNyZWF0ZVdvcmtzcGFjZVJlc3BvbnNlElUKDkxpc3RXb3Jrc3BhY2VzEiAuaGFuZ2FyLnYxLkxpc3RXb3Jrc3BhY2VzUmVxdWVzdBohLmhhbmdhci52MS5MaXN0V29ya3NwYWNlc1Jlc3BvbnNlEl4KEUFjdGl2YXRlV29ya3NwYWNlEiMuaGFuZ2FyLnYxLkFjdGl2YXRlV29ya3NwYWNlUmVxdWVzdBokLmhhbmdhci52MS5BY3RpdmF0ZVdvcmtzcGFjZVJlc3BvbnNlElIKDUlkbGVXb3Jrc3BhY2USHy5oYW5nYXIudjEuSWRsZVdvcmtzcGFjZVJlcXVlc3QaIC5oYW5nYXIudjEuSWRsZVdvcmtzcGFjZVJlc3BvbnNlElsKEEFyY2hpdmVXb3Jrc3BhY2USIi5oYW5nYXIudjEuQXJjaGl2ZVdvcmtzcGFjZVJlcXVlc3QaIy5oYW5nYXIudjEuQXJjaGl2ZVdvcmtzcGFjZVJlc3BvbnNlElsKEEdldFdvcmtzcGFjZURpZmYSIi5oYW5nYXIudjEuR2V0V29ya3NwYWNlRGlmZlJlcXVlc3QaIy5oYW5nYXIudjEuR2V0V29ya3NwYWNlRGlmZlJlc3BvbnNlElgKD09wZW5QdWxsUmVxdWVzdBIhLmhhbmdhci52MS5PcGVuUHVsbFJlcXVlc3RSZXF1ZXN0GiIuaGFuZ2FyLnYxLk9wZW5QdWxsUmVxdWVzdFJlc3BvbnNlElUKDk1lcmdlV29ya3NwYWNlEiAuaGFuZ2FyLnYxLk1lcmdlV29ya3NwYWNlUmVxdWVzdBohLmhhbmdhci52MS5NZXJnZVdvcmtzcGFjZVJlc3BvbnNlMpgDCgtDaGF0U2VydmljZRJJCgpDcmVhdGVDaGF0EhwuaGFuZ2FyLnYxLkNyZWF0ZUNoYXRSZXF1ZXN0Gh0uaGFuZ2FyLnYxLkNyZWF0ZUNoYXRSZXNwb25zZRJGCglMaXN0Q2hhdHMSGy5oYW5nYXIudjEuTGlzdENoYXRzUmVxdWVzdBocLmhhbmdhci52MS5MaXN0Q2hhdHNSZXNwb25zZRJMCgtQb3N0TWVzc2FnZRIdLmhhbmdhci52MS5Qb3N0TWVzc2FnZVJlcXVlc3QaHi5oYW5nYXIudjEuUG9zdE1lc3NhZ2VSZXNwb25zZRJSCg1JbnRlcnJ1cHRUdXJuEh8uaGFuZ2FyLnYxLkludGVycnVwdFR1cm5SZXF1ZXN0GiAuaGFuZ2FyLnYxLkludGVycnVwdFR1cm5SZXNwb25zZRJUCg1TdWJzY3JpYmVDaGF0Eh8uaGFuZ2FyLnYxLlN1YnNjcmliZUNoYXRSZXF1ZXN0GiAuaGFuZ2FyLnYxLlN1YnNjcmliZUNoYXRSZXNwb25zZTABMr0BCg1FbmdpbmVTZXJ2aWNlEl4KEUV4cG9ydERpYWdub3N0aWNzEiMuaGFuZ2FyLnYxLkV4cG9ydERpYWdub3N0aWNzUmVxdWVzdBokLmhhbmdhci52MS5FeHBvcnREaWFnbm9zdGljc1Jlc3BvbnNlEkwKC1NldExvZ0xldmVsEh0uaGFuZ2FyLnYxLlNldExvZ0xldmVsUmVxdWVzdBoeLmhhbmdhci52MS5TZXRMb2dMZXZlbFJlc3BvbnNlQp8BCg1jb20uaGFuZ2FyLnYxQgtDbGllbnRQcm90b1ABWjxnaXRodWIuY29tL2RubGFnbHIvb3Blbmhhbmdhci9iYWNrZW5kL2dlbi9oYW5nYXIvdjE7aGFuZ2FydjGiAgNIWFiqAglIYW5nYXIuVjHKAglIYW5nYXJcVjHiAhVIYW5nYXJcVjFcR1BCTWV0YWRhdGHqAgpIYW5nYXI6OlYxYgZwcm90bzM", [file_hangar_v1_model]);
+  fileDesc("ChZoYW5nYXIvdjEvY2xpZW50LnByb3RvEgloYW5nYXIudjEixQEKEUFkZFByb2plY3RSZXF1ZXN0EgwKBG5hbWUYASABKAkSEgoKcmVtb3RlX3VybBgCIAEoCRIWCg5kZWZhdWx0X2JyYW5jaBgDIAEoCRIoCgptZXJnZV9tb2RlGAcgASgOMhQuaGFuZ2FyLnYxLk1lcmdlTW9kZUoECAQQBUoECAUQBkoECAYQB0oECAgQCVIMc2V0dXBfc2NyaXB0UgpydW5fc2NyaXB0Ug1zYW5kYm94X2ltYWdlUgtjb2RlX3JlbW90ZSI5ChJBZGRQcm9qZWN0UmVzcG9uc2USIwoHcHJvamVjdBgBIAEoCzISLmhhbmdhci52MS5Qcm9qZWN0IhUKE0xpc3RQcm9qZWN0c1JlcXVlc3QiPAoUTGlzdFByb2plY3RzUmVzcG9uc2USJAoIcHJvamVjdHMYASADKAsyEi5oYW5nYXIudjEuUHJvamVjdCJbChZDcmVhdGVXb3Jrc3BhY2VSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSDAoEbmFtZRgCIAEoCRIfCgVhZ2VudBgDIAEoCzIQLmhhbmdhci52MS5BZ2VudCJhChdDcmVhdGVXb3Jrc3BhY2VSZXNwb25zZRInCgl3b3Jrc3BhY2UYASABKAsyFC5oYW5nYXIudjEuV29ya3NwYWNlEh0KBGNoYXQYAiABKAsyDy5oYW5nYXIudjEuQ2hhdCIrChVMaXN0V29ya3NwYWNlc1JlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCSJCChZMaXN0V29ya3NwYWNlc1Jlc3BvbnNlEigKCndvcmtzcGFjZXMYASADKAsyFC5oYW5nYXIudjEuV29ya3NwYWNlIi8KF0FyY2hpdmVXb3Jrc3BhY2VSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCSJDChhBcmNoaXZlV29ya3NwYWNlUmVzcG9uc2USJwoJd29ya3NwYWNlGAEgASgLMhQuaGFuZ2FyLnYxLldvcmtzcGFjZSIvChdHZXRXb3Jrc3BhY2VEaWZmUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkiOQoYR2V0V29ya3NwYWNlRGlmZlJlc3BvbnNlEh0KBGRpZmYYASABKAsyDy5oYW5nYXIudjEuRGlmZiJLChZPcGVuUHVsbFJlcXVlc3RSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRINCgV0aXRsZRgCIAEoCRIMCgRib2R5GAMgASgJIkIKF09wZW5QdWxsUmVxdWVzdFJlc3BvbnNlEicKCXdvcmtzcGFjZRgBIAEoCzIULmhhbmdhci52MS5Xb3Jrc3BhY2UiewoVTWVyZ2VXb3Jrc3BhY2VSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIqCghzdHJhdGVneRgCIAEoDjIYLmhhbmdhci52MS5NZXJnZVN0cmF0ZWd5Eg8KB21lc3NhZ2UYAyABKAkSDwoHYXJjaGl2ZRgEIAEoCCJBChZNZXJnZVdvcmtzcGFjZVJlc3BvbnNlEicKCXdvcmtzcGFjZRgBIAEoCzIULmhhbmdhci52MS5Xb3Jrc3BhY2UiWQoRQ3JlYXRlQ2hhdFJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg0KBXRpdGxlGAIgASgJEh8KBWFnZW50GAMgASgLMhAuaGFuZ2FyLnYxLkFnZW50IjMKEkNyZWF0ZUNoYXRSZXNwb25zZRIdCgRjaGF0GAEgASgLMg8uaGFuZ2FyLnYxLkNoYXQiKAoQTGlzdENoYXRzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkiMwoRTGlzdENoYXRzUmVzcG9uc2USHgoFY2hhdHMYASADKAsyDy5oYW5nYXIudjEuQ2hhdCIzChJQb3N0TWVzc2FnZVJlcXVlc3QSDwoHY2hhdF9pZBgBIAEoCRIMCgR0ZXh0GAIgASgJIjYKE1Bvc3RNZXNzYWdlUmVzcG9uc2USHwoFZXZlbnQYASABKAsyEC5oYW5nYXIudjEuRXZlbnQiJwoUSW50ZXJydXB0VHVyblJlcXVlc3QSDwoHY2hhdF9pZBgBIAEoCSIsChVJbnRlcnJ1cHRUdXJuUmVzcG9uc2USEwoLaW50ZXJydXB0ZWQYASABKAgiPwoUU3Vic2NyaWJlQ2hhdFJlcXVlc3QSDwoHY2hhdF9pZBgBIAEoCRIWCg5hZnRlcl9ldmVudF9pZBgCIAEoCSI4ChVTdWJzY3JpYmVDaGF0UmVzcG9uc2USHwoFZXZlbnQYASABKAsyEC5oYW5nYXIudjEuRXZlbnQiRAoYRXhwb3J0RGlhZ25vc3RpY3NSZXF1ZXN0EhMKC2FwcF92ZXJzaW9uGAEgASgJEhMKC3dzbF92ZXJzaW9uGAIgASgJIigKGUV4cG9ydERpYWdub3N0aWNzUmVzcG9uc2USCwoDemlwGAEgASgMIjgKElNldExvZ0xldmVsUmVxdWVzdBIiCgVsZXZlbBgBIAEoDjITLmhhbmdhci52MS5Mb2dMZXZlbCIVChNTZXRMb2dMZXZlbFJlc3BvbnNlKmQKDU1lcmdlU3RyYXRlZ3kSHgoaTUVSR0VfU1RSQVRFR1lfVU5TUEVDSUZJRUQQABIZChVNRVJHRV9TVFJBVEVHWV9TUVVBU0gQARIYChRNRVJHRV9TVFJBVEVHWV9NRVJHRRACKncKCExvZ0xldmVsEhkKFUxPR19MRVZFTF9VTlNQRUNJRklFRBAAEhMKD0xPR19MRVZFTF9ERUJVRxABEhIKDkxPR19MRVZFTF9JTkZPEAISEgoOTE9HX0xFVkVMX1dBUk4QAxITCg9MT0dfTEVWRUxfRVJST1IQBDKsAQoOUHJvamVjdFNlcnZpY2USSQoKQWRkUHJvamVjdBIcLmhhbmdhci52MS5BZGRQcm9qZWN0UmVxdWVzdBodLmhhbmdhci52MS5BZGRQcm9qZWN0UmVzcG9uc2USTwoMTGlzdFByb2plY3RzEh4uaGFuZ2FyLnYxLkxpc3RQcm9qZWN0c1JlcXVlc3QaHy5oYW5nYXIudjEuTGlzdFByb2plY3RzUmVzcG9uc2UyrgQKEFdvcmtzcGFjZVNlcnZpY2USWAoPQ3JlYXRlV29ya3NwYWNlEiEuaGFuZ2FyLnYxLkNyZWF0ZVdvcmtzcGFjZVJlcXVlc3QaIi5oYW5nYXIudjEuQ3JlYXRlV29ya3NwYWNlUmVzcG9uc2USVQoOTGlzdFdvcmtzcGFjZXMSIC5oYW5nYXIudjEuTGlzdFdvcmtzcGFjZXNSZXF1ZXN0GiEuaGFuZ2FyLnYxLkxpc3RXb3Jrc3BhY2VzUmVzcG9uc2USWwoQQXJjaGl2ZVdvcmtzcGFjZRIiLmhhbmdhci52MS5BcmNoaXZlV29ya3NwYWNlUmVxdWVzdBojLmhhbmdhci52MS5BcmNoaXZlV29ya3NwYWNlUmVzcG9uc2USWwoQR2V0V29ya3NwYWNlRGlmZhIiLmhhbmdhci52MS5HZXRXb3Jrc3BhY2VEaWZmUmVxdWVzdBojLmhhbmdhci52MS5HZXRXb3Jrc3BhY2VEaWZmUmVzcG9uc2USWAoPT3BlblB1bGxSZXF1ZXN0EiEuaGFuZ2FyLnYxLk9wZW5QdWxsUmVxdWVzdFJlcXVlc3QaIi5oYW5nYXIudjEuT3BlblB1bGxSZXF1ZXN0UmVzcG9uc2USVQoOTWVyZ2VXb3Jrc3BhY2USIC5oYW5nYXIudjEuTWVyZ2VXb3Jrc3BhY2VSZXF1ZXN0GiEuaGFuZ2FyLnYxLk1lcmdlV29ya3NwYWNlUmVzcG9uc2UymAMKC0NoYXRTZXJ2aWNlEkkKCkNyZWF0ZUNoYXQSHC5oYW5nYXIudjEuQ3JlYXRlQ2hhdFJlcXVlc3QaHS5oYW5nYXIudjEuQ3JlYXRlQ2hhdFJlc3BvbnNlEkYKCUxpc3RDaGF0cxIbLmhhbmdhci52MS5MaXN0Q2hhdHNSZXF1ZXN0GhwuaGFuZ2FyLnYxLkxpc3RDaGF0c1Jlc3BvbnNlEkwKC1Bvc3RNZXNzYWdlEh0uaGFuZ2FyLnYxLlBvc3RNZXNzYWdlUmVxdWVzdBoeLmhhbmdhci52MS5Qb3N0TWVzc2FnZVJlc3BvbnNlElIKDUludGVycnVwdFR1cm4SHy5oYW5nYXIudjEuSW50ZXJydXB0VHVyblJlcXVlc3QaIC5oYW5nYXIudjEuSW50ZXJydXB0VHVyblJlc3BvbnNlElQKDVN1YnNjcmliZUNoYXQSHy5oYW5nYXIudjEuU3Vic2NyaWJlQ2hhdFJlcXVlc3QaIC5oYW5nYXIudjEuU3Vic2NyaWJlQ2hhdFJlc3BvbnNlMAEyvQEKDUVuZ2luZVNlcnZpY2USXgoRRXhwb3J0RGlhZ25vc3RpY3MSIy5oYW5nYXIudjEuRXhwb3J0RGlhZ25vc3RpY3NSZXF1ZXN0GiQuaGFuZ2FyLnYxLkV4cG9ydERpYWdub3N0aWNzUmVzcG9uc2USTAoLU2V0TG9nTGV2ZWwSHS5oYW5nYXIudjEuU2V0TG9nTGV2ZWxSZXF1ZXN0Gh4uaGFuZ2FyLnYxLlNldExvZ0xldmVsUmVzcG9uc2VCnwEKDWNvbS5oYW5nYXIudjFCC0NsaWVudFByb3RvUAFaPGdpdGh1Yi5jb20vZG5sYWdsci9vcGVuaGFuZ2FyL2JhY2tlbmQvZ2VuL2hhbmdhci92MTtoYW5nYXJ2MaICA0hYWKoCCUhhbmdhci5WMcoCCUhhbmdhclxWMeICFUhhbmdhclxWMVxHUEJNZXRhZGF0YeoCCkhhbmdhcjo6VjFiBnByb3RvMw", [file_hangar_v1_model]);
 
 /**
  * @generated from message hangar.v1.AddProjectRequest
@@ -177,74 +177,6 @@ export const ListWorkspacesResponseSchema: GenMessage<ListWorkspacesResponse> = 
   messageDesc(file_hangar_v1_client, 7);
 
 /**
- * @generated from message hangar.v1.ActivateWorkspaceRequest
- */
-export type ActivateWorkspaceRequest = Message<"hangar.v1.ActivateWorkspaceRequest"> & {
-  /**
-   * @generated from field: string workspace_id = 1;
-   */
-  workspaceId: string;
-};
-
-/**
- * Describes the message hangar.v1.ActivateWorkspaceRequest.
- * Use `create(ActivateWorkspaceRequestSchema)` to create a new message.
- */
-export const ActivateWorkspaceRequestSchema: GenMessage<ActivateWorkspaceRequest> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 8);
-
-/**
- * @generated from message hangar.v1.ActivateWorkspaceResponse
- */
-export type ActivateWorkspaceResponse = Message<"hangar.v1.ActivateWorkspaceResponse"> & {
-  /**
-   * @generated from field: hangar.v1.Workspace workspace = 1;
-   */
-  workspace?: Workspace | undefined;
-};
-
-/**
- * Describes the message hangar.v1.ActivateWorkspaceResponse.
- * Use `create(ActivateWorkspaceResponseSchema)` to create a new message.
- */
-export const ActivateWorkspaceResponseSchema: GenMessage<ActivateWorkspaceResponse> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 9);
-
-/**
- * @generated from message hangar.v1.IdleWorkspaceRequest
- */
-export type IdleWorkspaceRequest = Message<"hangar.v1.IdleWorkspaceRequest"> & {
-  /**
-   * @generated from field: string workspace_id = 1;
-   */
-  workspaceId: string;
-};
-
-/**
- * Describes the message hangar.v1.IdleWorkspaceRequest.
- * Use `create(IdleWorkspaceRequestSchema)` to create a new message.
- */
-export const IdleWorkspaceRequestSchema: GenMessage<IdleWorkspaceRequest> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 10);
-
-/**
- * @generated from message hangar.v1.IdleWorkspaceResponse
- */
-export type IdleWorkspaceResponse = Message<"hangar.v1.IdleWorkspaceResponse"> & {
-  /**
-   * @generated from field: hangar.v1.Workspace workspace = 1;
-   */
-  workspace?: Workspace | undefined;
-};
-
-/**
- * Describes the message hangar.v1.IdleWorkspaceResponse.
- * Use `create(IdleWorkspaceResponseSchema)` to create a new message.
- */
-export const IdleWorkspaceResponseSchema: GenMessage<IdleWorkspaceResponse> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 11);
-
-/**
  * @generated from message hangar.v1.ArchiveWorkspaceRequest
  */
 export type ArchiveWorkspaceRequest = Message<"hangar.v1.ArchiveWorkspaceRequest"> & {
@@ -259,7 +191,7 @@ export type ArchiveWorkspaceRequest = Message<"hangar.v1.ArchiveWorkspaceRequest
  * Use `create(ArchiveWorkspaceRequestSchema)` to create a new message.
  */
 export const ArchiveWorkspaceRequestSchema: GenMessage<ArchiveWorkspaceRequest> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 12);
+  messageDesc(file_hangar_v1_client, 8);
 
 /**
  * @generated from message hangar.v1.ArchiveWorkspaceResponse
@@ -276,7 +208,7 @@ export type ArchiveWorkspaceResponse = Message<"hangar.v1.ArchiveWorkspaceRespon
  * Use `create(ArchiveWorkspaceResponseSchema)` to create a new message.
  */
 export const ArchiveWorkspaceResponseSchema: GenMessage<ArchiveWorkspaceResponse> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 13);
+  messageDesc(file_hangar_v1_client, 9);
 
 /**
  * @generated from message hangar.v1.GetWorkspaceDiffRequest
@@ -293,7 +225,7 @@ export type GetWorkspaceDiffRequest = Message<"hangar.v1.GetWorkspaceDiffRequest
  * Use `create(GetWorkspaceDiffRequestSchema)` to create a new message.
  */
 export const GetWorkspaceDiffRequestSchema: GenMessage<GetWorkspaceDiffRequest> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 14);
+  messageDesc(file_hangar_v1_client, 10);
 
 /**
  * @generated from message hangar.v1.GetWorkspaceDiffResponse
@@ -310,7 +242,7 @@ export type GetWorkspaceDiffResponse = Message<"hangar.v1.GetWorkspaceDiffRespon
  * Use `create(GetWorkspaceDiffResponseSchema)` to create a new message.
  */
 export const GetWorkspaceDiffResponseSchema: GenMessage<GetWorkspaceDiffResponse> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 15);
+  messageDesc(file_hangar_v1_client, 11);
 
 /**
  * @generated from message hangar.v1.OpenPullRequestRequest
@@ -339,7 +271,7 @@ export type OpenPullRequestRequest = Message<"hangar.v1.OpenPullRequestRequest">
  * Use `create(OpenPullRequestRequestSchema)` to create a new message.
  */
 export const OpenPullRequestRequestSchema: GenMessage<OpenPullRequestRequest> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 16);
+  messageDesc(file_hangar_v1_client, 12);
 
 /**
  * @generated from message hangar.v1.OpenPullRequestResponse
@@ -356,7 +288,7 @@ export type OpenPullRequestResponse = Message<"hangar.v1.OpenPullRequestResponse
  * Use `create(OpenPullRequestResponseSchema)` to create a new message.
  */
 export const OpenPullRequestResponseSchema: GenMessage<OpenPullRequestResponse> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 17);
+  messageDesc(file_hangar_v1_client, 13);
 
 /**
  * @generated from message hangar.v1.MergeWorkspaceRequest
@@ -394,7 +326,7 @@ export type MergeWorkspaceRequest = Message<"hangar.v1.MergeWorkspaceRequest"> &
  * Use `create(MergeWorkspaceRequestSchema)` to create a new message.
  */
 export const MergeWorkspaceRequestSchema: GenMessage<MergeWorkspaceRequest> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 18);
+  messageDesc(file_hangar_v1_client, 14);
 
 /**
  * @generated from message hangar.v1.MergeWorkspaceResponse
@@ -411,7 +343,7 @@ export type MergeWorkspaceResponse = Message<"hangar.v1.MergeWorkspaceResponse">
  * Use `create(MergeWorkspaceResponseSchema)` to create a new message.
  */
 export const MergeWorkspaceResponseSchema: GenMessage<MergeWorkspaceResponse> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 19);
+  messageDesc(file_hangar_v1_client, 15);
 
 /**
  * @generated from message hangar.v1.CreateChatRequest
@@ -438,7 +370,7 @@ export type CreateChatRequest = Message<"hangar.v1.CreateChatRequest"> & {
  * Use `create(CreateChatRequestSchema)` to create a new message.
  */
 export const CreateChatRequestSchema: GenMessage<CreateChatRequest> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 20);
+  messageDesc(file_hangar_v1_client, 16);
 
 /**
  * @generated from message hangar.v1.CreateChatResponse
@@ -455,7 +387,7 @@ export type CreateChatResponse = Message<"hangar.v1.CreateChatResponse"> & {
  * Use `create(CreateChatResponseSchema)` to create a new message.
  */
 export const CreateChatResponseSchema: GenMessage<CreateChatResponse> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 21);
+  messageDesc(file_hangar_v1_client, 17);
 
 /**
  * @generated from message hangar.v1.ListChatsRequest
@@ -472,7 +404,7 @@ export type ListChatsRequest = Message<"hangar.v1.ListChatsRequest"> & {
  * Use `create(ListChatsRequestSchema)` to create a new message.
  */
 export const ListChatsRequestSchema: GenMessage<ListChatsRequest> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 22);
+  messageDesc(file_hangar_v1_client, 18);
 
 /**
  * @generated from message hangar.v1.ListChatsResponse
@@ -489,7 +421,7 @@ export type ListChatsResponse = Message<"hangar.v1.ListChatsResponse"> & {
  * Use `create(ListChatsResponseSchema)` to create a new message.
  */
 export const ListChatsResponseSchema: GenMessage<ListChatsResponse> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 23);
+  messageDesc(file_hangar_v1_client, 19);
 
 /**
  * @generated from message hangar.v1.PostMessageRequest
@@ -511,7 +443,7 @@ export type PostMessageRequest = Message<"hangar.v1.PostMessageRequest"> & {
  * Use `create(PostMessageRequestSchema)` to create a new message.
  */
 export const PostMessageRequestSchema: GenMessage<PostMessageRequest> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 24);
+  messageDesc(file_hangar_v1_client, 20);
 
 /**
  * @generated from message hangar.v1.PostMessageResponse
@@ -528,7 +460,7 @@ export type PostMessageResponse = Message<"hangar.v1.PostMessageResponse"> & {
  * Use `create(PostMessageResponseSchema)` to create a new message.
  */
 export const PostMessageResponseSchema: GenMessage<PostMessageResponse> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 25);
+  messageDesc(file_hangar_v1_client, 21);
 
 /**
  * @generated from message hangar.v1.InterruptTurnRequest
@@ -545,7 +477,7 @@ export type InterruptTurnRequest = Message<"hangar.v1.InterruptTurnRequest"> & {
  * Use `create(InterruptTurnRequestSchema)` to create a new message.
  */
 export const InterruptTurnRequestSchema: GenMessage<InterruptTurnRequest> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 26);
+  messageDesc(file_hangar_v1_client, 22);
 
 /**
  * @generated from message hangar.v1.InterruptTurnResponse
@@ -562,7 +494,7 @@ export type InterruptTurnResponse = Message<"hangar.v1.InterruptTurnResponse"> &
  * Use `create(InterruptTurnResponseSchema)` to create a new message.
  */
 export const InterruptTurnResponseSchema: GenMessage<InterruptTurnResponse> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 27);
+  messageDesc(file_hangar_v1_client, 23);
 
 /**
  * @generated from message hangar.v1.SubscribeChatRequest
@@ -584,7 +516,7 @@ export type SubscribeChatRequest = Message<"hangar.v1.SubscribeChatRequest"> & {
  * Use `create(SubscribeChatRequestSchema)` to create a new message.
  */
 export const SubscribeChatRequestSchema: GenMessage<SubscribeChatRequest> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 28);
+  messageDesc(file_hangar_v1_client, 24);
 
 /**
  * @generated from message hangar.v1.SubscribeChatResponse
@@ -601,7 +533,7 @@ export type SubscribeChatResponse = Message<"hangar.v1.SubscribeChatResponse"> &
  * Use `create(SubscribeChatResponseSchema)` to create a new message.
  */
 export const SubscribeChatResponseSchema: GenMessage<SubscribeChatResponse> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 29);
+  messageDesc(file_hangar_v1_client, 25);
 
 /**
  * @generated from message hangar.v1.ExportDiagnosticsRequest
@@ -623,7 +555,7 @@ export type ExportDiagnosticsRequest = Message<"hangar.v1.ExportDiagnosticsReque
  * Use `create(ExportDiagnosticsRequestSchema)` to create a new message.
  */
 export const ExportDiagnosticsRequestSchema: GenMessage<ExportDiagnosticsRequest> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 30);
+  messageDesc(file_hangar_v1_client, 26);
 
 /**
  * @generated from message hangar.v1.ExportDiagnosticsResponse
@@ -640,7 +572,7 @@ export type ExportDiagnosticsResponse = Message<"hangar.v1.ExportDiagnosticsResp
  * Use `create(ExportDiagnosticsResponseSchema)` to create a new message.
  */
 export const ExportDiagnosticsResponseSchema: GenMessage<ExportDiagnosticsResponse> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 31);
+  messageDesc(file_hangar_v1_client, 27);
 
 /**
  * @generated from message hangar.v1.SetLogLevelRequest
@@ -657,7 +589,7 @@ export type SetLogLevelRequest = Message<"hangar.v1.SetLogLevelRequest"> & {
  * Use `create(SetLogLevelRequestSchema)` to create a new message.
  */
 export const SetLogLevelRequestSchema: GenMessage<SetLogLevelRequest> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 32);
+  messageDesc(file_hangar_v1_client, 28);
 
 /**
  * @generated from message hangar.v1.SetLogLevelResponse
@@ -670,7 +602,7 @@ export type SetLogLevelResponse = Message<"hangar.v1.SetLogLevelResponse"> & {
  * Use `create(SetLogLevelResponseSchema)` to create a new message.
  */
 export const SetLogLevelResponseSchema: GenMessage<SetLogLevelResponse> = /*@__PURE__*/
-  messageDesc(file_hangar_v1_client, 33);
+  messageDesc(file_hangar_v1_client, 29);
 
 /**
  * @generated from enum hangar.v1.MergeStrategy
@@ -776,22 +708,6 @@ export const WorkspaceService: GenService<{
     methodKind: "unary";
     input: typeof ListWorkspacesRequestSchema;
     output: typeof ListWorkspacesResponseSchema;
-  },
-  /**
-   * @generated from rpc hangar.v1.WorkspaceService.ActivateWorkspace
-   */
-  activateWorkspace: {
-    methodKind: "unary";
-    input: typeof ActivateWorkspaceRequestSchema;
-    output: typeof ActivateWorkspaceResponseSchema;
-  },
-  /**
-   * @generated from rpc hangar.v1.WorkspaceService.IdleWorkspace
-   */
-  idleWorkspace: {
-    methodKind: "unary";
-    input: typeof IdleWorkspaceRequestSchema;
-    output: typeof IdleWorkspaceResponseSchema;
   },
   /**
    * @generated from rpc hangar.v1.WorkspaceService.ArchiveWorkspace

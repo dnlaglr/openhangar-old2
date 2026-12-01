@@ -32,8 +32,6 @@ message ListProjectsResponse {
 service WorkspaceService {
   rpc CreateWorkspace(CreateWorkspaceRequest) returns (CreateWorkspaceResponse);
   rpc ListWorkspaces(ListWorkspacesRequest) returns (ListWorkspacesResponse);
-  rpc ActivateWorkspace(ActivateWorkspaceRequest) returns (ActivateWorkspaceResponse);
-  rpc IdleWorkspace(IdleWorkspaceRequest) returns (IdleWorkspaceResponse);
   rpc ArchiveWorkspace(ArchiveWorkspaceRequest) returns (ArchiveWorkspaceResponse);
   rpc GetWorkspaceDiff(GetWorkspaceDiffRequest) returns (GetWorkspaceDiffResponse);
   // Pushes the workspace branch and opens a pull request for it, or reuses the open one. Merge mode PR only.
@@ -59,22 +57,6 @@ message ListWorkspacesRequest {
 
 message ListWorkspacesResponse {
   repeated Workspace workspaces = 1;
-}
-
-message ActivateWorkspaceRequest {
-  string workspace_id = 1;
-}
-
-message ActivateWorkspaceResponse {
-  Workspace workspace = 1;
-}
-
-message IdleWorkspaceRequest {
-  string workspace_id = 1;
-}
-
-message IdleWorkspaceResponse {
-  Workspace workspace = 1;
 }
 
 message ArchiveWorkspaceRequest {

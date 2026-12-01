@@ -31,10 +31,6 @@ func (r Runtime) Create(ctx context.Context, spec sandbox.Spec) error {
 	return err
 }
 
-func (r Runtime) Start(context.Context, sandbox.Spec) error { return nil }
-
-func (r Runtime) Stop(context.Context, sandbox.Spec) error { return nil }
-
 func (r Runtime) Destroy(ctx context.Context, spec sandbox.Spec) error {
 	dir := r.Dir(spec.WorkspaceID)
 	if _, err := os.Stat(dir); errors.Is(err, fs.ErrNotExist) {

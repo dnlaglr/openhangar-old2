@@ -79,27 +79,14 @@ func TestLifecycle(t *testing.T) {
 	if err != nil || len(chats) != 1 || chats[0].ID != chat.ID {
 		t.Fatalf("chats = %+v, %v; want first chat %s", chats, err, chat.ID)
 	}
-	if _, err := e.svc.Archive(ctx, w.ID); !errors.Is(err, domain.ErrInvalidTransition) {
-		t.Fatalf("archive while active err = %v, want ErrInvalidTransition", err)
+	if _, err := e.svc.Archive(ctx, w.ID); err != nil {
+		t.Fatal(err)
 	}
-
-	for _, step := range []struct {
-		do   func(context.Context, string) (domain.Workspace, error)
-		want domain.WorkspaceStatus
-	}{
-		{e.svc.Idle, domain.WorkspaceIdle},
-		{e.svc.Activate, domain.WorkspaceActive},
-		{e.svc.Idle, domain.WorkspaceIdle},
-		{e.svc.Archive, domain.WorkspaceArchived},
-	} {
-		if _, err := step.do(ctx, w.ID); err != nil {
-			t.Fatalf("-> %s: %v", step.want, err)
-		}
-
-		got, err := e.svc.Store.Workspace(ctx, w.ID)
-		if err != nil || got.Status != step.want {
-			t.Fatalf("status = %s, %v; want %s", got.Status, err, step.want)
-		}
+	if got, err := e.svc.Store.Workspace(ctx, w.ID); err != nil || got.Status != domain.WorkspaceArchived {
+		t.Fatalf("status = %s, %v; want archived", got.Status, err)
+	}
+	if _, err := e.svc.Archive(ctx, w.ID); !errors.Is(err, domain.ErrInvalidTransition) {
+		t.Fatalf("archive twice err = %v, want ErrInvalidTransition", err)
 	}
 	if _, err := os.Stat(e.rt.Dir(w.ID)); !os.IsNotExist(err) {
 		t.Fatalf("archived worktree still on disk: %v", err)
@@ -114,12 +101,12 @@ func TestLifecycle(t *testing.T) {
 	}
 }
 
-type failingStart struct{ sandbox.Runtime }
+type failingCreate struct{ sandbox.Runtime }
 
-func (failingStart) Start(context.Context, sandbox.Spec) error { return errors.New("boom") }
+func (failingCreate) Create(context.Context, sandbox.Spec) error { return errors.New("boom") }
 
 func TestCreateFailureCleansUp(t *testing.T) {
-	e := newEnv(t, func(rt sandbox.Runtime) sandbox.Runtime { return failingStart{rt} })
+	e := newEnv(t, func(rt sandbox.Runtime) sandbox.Runtime { return failingCreate{rt} })
 	ctx := t.Context()
 
 	if _, _, err := e.svc.Create(ctx, e.project.ID, "doomed", agent); err == nil {

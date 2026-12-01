@@ -35,8 +35,6 @@ type Process interface {
 
 type Runtime interface {
 	Create(ctx context.Context, spec Spec) error
-	Start(ctx context.Context, spec Spec) error
-	Stop(ctx context.Context, spec Spec) error
 	Destroy(ctx context.Context, spec Spec) error
 	Exec(ctx context.Context, spec Spec, cmd Cmd) (Process, error)
 	Isolated() bool

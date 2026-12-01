@@ -121,16 +121,6 @@ func (s Service) Merge(ctx context.Context, workspaceID string, strategy Strateg
 	}
 	release()
 
-	return s.archive(ctx, w)
-}
-
-func (s Service) archive(ctx context.Context, w domain.Workspace) (domain.Workspace, error) {
-	if w.Status == domain.WorkspaceActive {
-		if _, err := s.Workspaces.Idle(ctx, w.ID); err != nil {
-			return domain.Workspace{}, err
-		}
-	}
-
 	return s.Workspaces.Archive(ctx, w.ID)
 }
 
@@ -151,7 +141,7 @@ func (s Service) loadFor(ctx context.Context, workspaceID string, mode domain.Me
 		return domain.Workspace{}, domain.Project{}, err
 	case p.MergeMode != mode:
 		return domain.Workspace{}, domain.Project{}, fmt.Errorf("project %s merges by %s, not %s: %w", p.ID, p.MergeMode, mode, domain.ErrPrecondition)
-	case w.Status != domain.WorkspaceActive && w.Status != domain.WorkspaceIdle:
+	case w.Status != domain.WorkspaceActive:
 		return domain.Workspace{}, domain.Project{}, fmt.Errorf("workspace %s is %s: %w", w.ID, w.Status, domain.ErrPrecondition)
 	}
 

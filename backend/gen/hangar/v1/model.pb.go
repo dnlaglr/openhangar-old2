@@ -78,7 +78,6 @@ const (
 	WorkspaceStatus_WORKSPACE_STATUS_UNSPECIFIED WorkspaceStatus = 0
 	WorkspaceStatus_WORKSPACE_STATUS_CREATED     WorkspaceStatus = 1
 	WorkspaceStatus_WORKSPACE_STATUS_ACTIVE      WorkspaceStatus = 2
-	WorkspaceStatus_WORKSPACE_STATUS_IDLE        WorkspaceStatus = 3
 	WorkspaceStatus_WORKSPACE_STATUS_ARCHIVED    WorkspaceStatus = 4
 )
 
@@ -88,14 +87,12 @@ var (
 		0: "WORKSPACE_STATUS_UNSPECIFIED",
 		1: "WORKSPACE_STATUS_CREATED",
 		2: "WORKSPACE_STATUS_ACTIVE",
-		3: "WORKSPACE_STATUS_IDLE",
 		4: "WORKSPACE_STATUS_ARCHIVED",
 	}
 	WorkspaceStatus_value = map[string]int32{
 		"WORKSPACE_STATUS_UNSPECIFIED": 0,
 		"WORKSPACE_STATUS_CREATED":     1,
 		"WORKSPACE_STATUS_ACTIVE":      2,
-		"WORKSPACE_STATUS_IDLE":        3,
 		"WORKSPACE_STATUS_ARCHIVED":    4,
 	}
 )
@@ -1632,13 +1629,12 @@ const file_hangar_v1_model_proto_rawDesc = "" +
 	"\tMergeMode\x12\x1a\n" +
 	"\x16MERGE_MODE_UNSPECIFIED\x10\x00\x12\x11\n" +
 	"\rMERGE_MODE_PR\x10\x01\x12\x14\n" +
-	"\x10MERGE_MODE_LOCAL\x10\x02*\xa8\x01\n" +
+	"\x10MERGE_MODE_LOCAL\x10\x02*\xaa\x01\n" +
 	"\x0fWorkspaceStatus\x12 \n" +
 	"\x1cWORKSPACE_STATUS_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18WORKSPACE_STATUS_CREATED\x10\x01\x12\x1b\n" +
-	"\x17WORKSPACE_STATUS_ACTIVE\x10\x02\x12\x19\n" +
-	"\x15WORKSPACE_STATUS_IDLE\x10\x03\x12\x1d\n" +
-	"\x19WORKSPACE_STATUS_ARCHIVED\x10\x04*\x8c\x01\n" +
+	"\x17WORKSPACE_STATUS_ACTIVE\x10\x02\x12\x1d\n" +
+	"\x19WORKSPACE_STATUS_ARCHIVED\x10\x04\"\x04\b\x03\x10\x03*\x15WORKSPACE_STATUS_IDLE*\x8c\x01\n" +
 	"\n" +
 	"FileStatus\x12\x1b\n" +
 	"\x17FILE_STATUS_UNSPECIFIED\x10\x00\x12\x15\n" +
