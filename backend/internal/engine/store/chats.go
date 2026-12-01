@@ -15,6 +15,8 @@ func (s *Store) CreateChat(ctx context.Context, c domain.Chat) error {
 		Provider:          c.Agent.Provider,
 		Model:             c.Agent.Model,
 		Effort:            c.Agent.Effort,
+		Mode:              c.Agent.Mode,
+		AutoApprove:       boolInt(c.Agent.AutoApprove),
 		ProviderSessionID: nullable(c.ProviderSessionID),
 		CreatedAt:         c.CreatedAt.UnixMilli(),
 	})
@@ -44,7 +46,7 @@ func chatFromRow(row db.Chat) domain.Chat {
 		ID:                row.ID,
 		WorkspaceID:       row.WorkspaceID,
 		Title:             row.Title,
-		Agent:             domain.Agent{Provider: row.Provider, Model: row.Model, Effort: row.Effort},
+		Agent:             domain.Agent{Provider: row.Provider, Model: row.Model, Effort: row.Effort, Mode: row.Mode, AutoApprove: row.AutoApprove == 1},
 		ProviderSessionID: deref(row.ProviderSessionID),
 		CreatedAt:         fromMillis(row.CreatedAt),
 	}
@@ -64,4 +66,12 @@ func deref(s *string) string {
 	}
 
 	return *s
+}
+
+func boolInt(b bool) int64 {
+	if b {
+		return 1
+	}
+
+	return 0
 }

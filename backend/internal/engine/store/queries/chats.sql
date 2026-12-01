@@ -1,6 +1,6 @@
 -- name: InsertChat :exec
-INSERT INTO chats (id, workspace_id, title, provider, model, effort, provider_session_id, created_at)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+INSERT INTO chats (id, workspace_id, title, provider, model, effort, mode, auto_approve, provider_session_id, created_at)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 -- name: GetChat :one
 SELECT * FROM chats WHERE id = ?;

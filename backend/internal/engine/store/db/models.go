@@ -17,6 +17,8 @@ type Chat struct {
 	Provider          string
 	Model             string
 	Effort            string
+	Mode              string
+	AutoApprove       int64
 }
 
 type Event struct {

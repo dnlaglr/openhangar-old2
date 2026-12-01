@@ -10,7 +10,7 @@ import (
 )
 
 const getChat = `-- name: GetChat :one
-SELECT id, workspace_id, title, provider_session_id, created_at, provider, model, effort FROM chats WHERE id = ?
+SELECT id, workspace_id, title, provider_session_id, created_at, provider, model, effort, mode, auto_approve FROM chats WHERE id = ?
 `
 
 func (q *Queries) GetChat(ctx context.Context, id string) (Chat, error) {
@@ -25,13 +25,15 @@ func (q *Queries) GetChat(ctx context.Context, id string) (Chat, error) {
 		&i.Provider,
 		&i.Model,
 		&i.Effort,
+		&i.Mode,
+		&i.AutoApprove,
 	)
 	return i, err
 }
 
 const insertChat = `-- name: InsertChat :exec
-INSERT INTO chats (id, workspace_id, title, provider, model, effort, provider_session_id, created_at)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+INSERT INTO chats (id, workspace_id, title, provider, model, effort, mode, auto_approve, provider_session_id, created_at)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 `
 
 type InsertChatParams struct {
@@ -41,6 +43,8 @@ type InsertChatParams struct {
 	Provider          string
 	Model             string
 	Effort            string
+	Mode              string
+	AutoApprove       int64
 	ProviderSessionID *string
 	CreatedAt         int64
 }
@@ -53,6 +57,8 @@ func (q *Queries) InsertChat(ctx context.Context, arg InsertChatParams) error {
 		arg.Provider,
 		arg.Model,
 		arg.Effort,
+		arg.Mode,
+		arg.AutoApprove,
 		arg.ProviderSessionID,
 		arg.CreatedAt,
 	)
@@ -60,7 +66,7 @@ func (q *Queries) InsertChat(ctx context.Context, arg InsertChatParams) error {
 }
 
 const listChats = `-- name: ListChats :many
-SELECT id, workspace_id, title, provider_session_id, created_at, provider, model, effort FROM chats WHERE workspace_id = ? ORDER BY created_at, id
+SELECT id, workspace_id, title, provider_session_id, created_at, provider, model, effort, mode, auto_approve FROM chats WHERE workspace_id = ? ORDER BY created_at, id
 `
 
 func (q *Queries) ListChats(ctx context.Context, workspaceID string) ([]Chat, error) {
@@ -81,6 +87,8 @@ func (q *Queries) ListChats(ctx context.Context, workspaceID string) ([]Chat, er
 			&i.Provider,
 			&i.Model,
 			&i.Effort,
+			&i.Mode,
+			&i.AutoApprove,
 		); err != nil {
 			return nil, err
 		}
