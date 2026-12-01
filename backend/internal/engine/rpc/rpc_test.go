@@ -72,7 +72,7 @@ func newEnv(t *testing.T, turn turnFunc) env {
 	terminals := terminal.New(st, repos, rt)
 	terminals.KillGrace = time.Second
 	t.Cleanup(terminals.Shutdown)
-	workspaces := workspace.Service{Store: st, Repos: repos, Runtime: rt}
+	workspaces := workspace.Service{Store: st, Repos: repos, Runtime: rt, Terminals: terminals}
 	srv := &Server{
 		Projects:   project.Service{Store: st, Repos: repos},
 		Workspaces: workspaces,

@@ -121,7 +121,9 @@ func (s Service) Merge(ctx context.Context, workspaceID string, strategy Strateg
 	}
 	release()
 
-	return s.Workspaces.Archive(ctx, w.ID)
+	w, _, err = s.Workspaces.Archive(ctx, w.ID)
+
+	return w, err
 }
 
 func (s Service) load(ctx context.Context, workspaceID string) (domain.Workspace, domain.Project, error) {

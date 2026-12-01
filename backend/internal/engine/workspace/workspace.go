@@ -12,6 +12,7 @@ import (
 	"github.com/dnlaglr/openhangar/backend/internal/engine/git"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/sandbox"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/store"
+	"github.com/dnlaglr/openhangar/backend/internal/engine/terminal"
 )
 
 const maxSlugLen = 48
@@ -20,6 +21,8 @@ type Service struct {
 	Store   *store.Store
 	Repos   git.Repos
 	Runtime sandbox.Runtime
+	// Terminals runs the lifecycle scripts; nil skips them.
+	Terminals *terminal.Service
 }
 
 func (s Service) Create(ctx context.Context, projectID, name string, agent domain.Agent) (domain.Workspace, domain.Chat, error) {
@@ -50,6 +53,9 @@ func (s Service) Create(ctx context.Context, projectID, name string, agent domai
 	}
 
 	w.Status = domain.WorkspaceActive
+	if s.Terminals != nil {
+		s.Terminals.Setup(ctx, w)
+	}
 
 	return w, chat, nil
 }
@@ -112,28 +118,33 @@ func (s Service) Reconcile(ctx context.Context) error {
 	return nil
 }
 
-func (s Service) Archive(ctx context.Context, id string) (domain.Workspace, error) {
+// Archive runs the teardown, kills the terminals and removes the worktree. A failed teardown doesn't stop it;
+// it comes back as a warning.
+func (s Service) Archive(ctx context.Context, id string) (_ domain.Workspace, warning string, _ error) {
 	w, err := s.Store.Workspace(ctx, id)
 	if err != nil {
-		return domain.Workspace{}, err
+		return domain.Workspace{}, "", err
 	}
 
 	if w.Status != domain.WorkspaceActive {
-		return domain.Workspace{}, fmt.Errorf("workspace %s is %s, want %s: %w", id, w.Status, domain.WorkspaceActive, domain.ErrInvalidTransition)
+		return domain.Workspace{}, "", fmt.Errorf("workspace %s is %s, want %s: %w", id, w.Status, domain.WorkspaceActive, domain.ErrInvalidTransition)
 	}
 
+	if s.Terminals != nil {
+		warning = s.Terminals.Teardown(ctx, w)
+	}
 	if err := s.Runtime.Destroy(ctx, s.spec(w)); err != nil {
-		return domain.Workspace{}, err
+		return domain.Workspace{}, warning, err
 	}
 
 	now := domain.Now()
 	if err := s.Store.SetWorkspaceStatus(ctx, id, domain.WorkspaceActive, domain.WorkspaceArchived, now); err != nil {
-		return domain.Workspace{}, err
+		return domain.Workspace{}, warning, err
 	}
 
 	w.Status, w.UpdatedAt = domain.WorkspaceArchived, now
 
-	return w, nil
+	return w, warning, nil
 }
 
 func (s Service) spec(w domain.Workspace) sandbox.Spec {

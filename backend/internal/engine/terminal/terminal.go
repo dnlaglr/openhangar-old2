@@ -4,7 +4,10 @@ package terminal
 import (
 	"cmp"
 	"context"
+	"errors"
 	"fmt"
+	"io"
+	"log/slog"
 	"maps"
 	"os"
 	"slices"
@@ -25,6 +28,12 @@ import (
 const RunPreset = "run"
 
 const maxSize = 1000
+
+// The size of terminals the engine starts on its own; viewers resize them when they attach.
+const defaultCols, defaultRows = 120, 32
+
+// teardownOutput is how much of a failed teardown's output its warning keeps.
+const teardownOutput = 2000
 
 type Terminal struct {
 	ID          string
@@ -52,13 +61,19 @@ type Service struct {
 	Runtime worktree.Runtime
 	// KillGrace is how long a terminal gets to exit after its hangup before it is killed.
 	KillGrace time.Duration
+	// TeardownTimeout bounds the config's teardown commands when the workspace is archived.
+	TeardownTimeout time.Duration
 
-	mu    sync.Mutex
-	terms map[string]*Terminal
+	mu     sync.Mutex
+	terms  map[string]*Terminal
+	setups map[string]<-chan struct{}
 }
 
 func New(st *store.Store, repos git.Repos, rt worktree.Runtime) *Service {
-	return &Service{Store: st, Repos: repos, Runtime: rt, KillGrace: 5 * time.Second, terms: map[string]*Terminal{}}
+	return &Service{
+		Store: st, Repos: repos, Runtime: rt, KillGrace: 5 * time.Second, TeardownTimeout: time.Minute,
+		terms: map[string]*Terminal{}, setups: map[string]<-chan struct{}{},
+	}
 }
 
 // Create starts a shell, or the preset's commands, in the workspace.
@@ -235,4 +250,81 @@ func (s *Service) Shutdown() {
 	all := slices.Collect(maps.Values(s.terms))
 	s.mu.Unlock()
 	s.remove(all...)
+}
+
+// Setup starts the config's setup commands in a terminal named "setup". A broken config shows in List instead.
+func (s *Service) Setup(ctx context.Context, w domain.Workspace) {
+	c, err := config.Load(s.Runtime.Dir(w.ID))
+	if err != nil || len(c.Setup) == 0 {
+		return
+	}
+	t, err := s.start(w, "setup", shell(c.Cwd, c.Setup), defaultCols, defaultRows)
+	if err != nil {
+		slog.WarnContext(ctx, "start setup", "workspace_id", w.ID, "err", err)
+		return
+	}
+	s.mu.Lock()
+	s.setups[w.ID] = t.Done()
+	s.mu.Unlock()
+}
+
+// WaitSetup blocks until the workspace's setup has exited, however it ended, or ctx is done.
+func (s *Service) WaitSetup(ctx context.Context, workspaceID string) {
+	s.mu.Lock()
+	done := s.setups[workspaceID]
+	s.mu.Unlock()
+	if done == nil {
+		return
+	}
+	select {
+	case <-done:
+	case <-ctx.Done():
+	}
+}
+
+// Teardown runs the config's teardown commands, then kills the workspace's terminals. It returns a warning
+// when the teardown failed or timed out; archiving goes on regardless.
+func (s *Service) Teardown(ctx context.Context, w domain.Workspace) (warning string) {
+	defer func() {
+		s.mu.Lock()
+		var ts []*Terminal
+		for _, t := range s.terms {
+			if t.WorkspaceID == w.ID {
+				ts = append(ts, t)
+			}
+		}
+		delete(s.setups, w.ID)
+		s.mu.Unlock()
+		s.remove(ts...)
+		if warning != "" {
+			slog.WarnContext(ctx, "teardown failed", "workspace_id", w.ID, "warning", warning)
+		}
+	}()
+
+	c, err := config.Load(s.Runtime.Dir(w.ID))
+	if err != nil {
+		return fmt.Sprintf("teardown skipped: %v", err)
+	}
+	if len(c.Teardown) == 0 {
+		return ""
+	}
+
+	ctx, cancel := context.WithTimeout(ctx, s.TeardownTimeout)
+	defer cancel()
+	argv := shell(c.Cwd, c.Teardown)
+	p, err := s.Runtime.Exec(ctx, sandbox.NewSpec(w, s.Repos.Dir(w.ProjectID)), sandbox.Cmd{Name: argv[0], Args: []string{argv[1], "exec 2>&1; " + argv[2]}})
+	if err != nil {
+		return fmt.Sprintf("teardown: %v", err)
+	}
+	closeErr := p.Stdin().Close()
+	out, readErr := io.ReadAll(p.Stdout())
+	err = errors.Join(p.Wait(), readErr, closeErr)
+	switch {
+	case errors.Is(ctx.Err(), context.DeadlineExceeded):
+		err = fmt.Errorf("timed out after %s", s.TeardownTimeout)
+	case err == nil:
+		return ""
+	}
+
+	return fmt.Sprintf("teardown failed: %v\n%s", err, strings.TrimSpace(string(out[max(0, len(out)-teardownOutput):])))
 }

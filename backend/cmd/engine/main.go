@@ -99,7 +99,8 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 	defer chats.Close()
 	terminals := terminal.New(st, repos, rt)
 	defer terminals.Shutdown()
-	workspaces := workspace.Service{Store: st, Repos: repos, Runtime: rt}
+	chats.WaitSetup = terminals.WaitSetup
+	workspaces := workspace.Service{Store: st, Repos: repos, Runtime: rt, Terminals: terminals}
 
 	if err := workspaces.Reconcile(ctx); err != nil {
 		return fmt.Errorf("reconcile workspaces: %w", err)
