@@ -37,10 +37,9 @@ func newEnv(t *testing.T, wrap func(sandbox.Runtime) sandbox.Runtime) env {
 	repos := git.Repos{Root: filepath.Join(root, "repos")}
 
 	p, err := project.Service{Store: st, Repos: repos}.Add(t.Context(), domain.Project{
-		Name:       "hangar",
-		RemoteURL:  gittest.NewRemote(t),
-		MergeMode:  domain.MergePR,
-		CodeRemote: domain.CodeRemoteProject,
+		Name:      "hangar",
+		RemoteURL: gittest.NewRemote(t),
+		MergeMode: domain.MergePR,
 	})
 	if err != nil {
 		t.Fatal(err)

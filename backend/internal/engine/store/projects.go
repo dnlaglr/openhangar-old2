@@ -13,11 +13,7 @@ func (s *Store) CreateProject(ctx context.Context, p domain.Project) error {
 		Name:          p.Name,
 		RemoteUrl:     p.RemoteURL,
 		DefaultBranch: p.DefaultBranch,
-		SetupScript:   p.SetupScript,
-		RunScript:     p.RunScript,
-		SandboxImage:  p.SandboxImage,
 		MergeMode:     p.MergeMode,
-		CodeRemote:    p.CodeRemote,
 		CreatedAt:     p.CreatedAt.UnixMilli(),
 	})
 }
@@ -43,11 +39,7 @@ func projectFromRow(row db.Project) domain.Project {
 		Name:          row.Name,
 		RemoteURL:     row.RemoteUrl,
 		DefaultBranch: row.DefaultBranch,
-		SetupScript:   row.SetupScript,
-		RunScript:     row.RunScript,
-		SandboxImage:  row.SandboxImage,
 		MergeMode:     row.MergeMode,
-		CodeRemote:    row.CodeRemote,
 		CreatedAt:     fromMillis(row.CreatedAt),
 	}
 }

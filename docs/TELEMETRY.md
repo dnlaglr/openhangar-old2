@@ -21,7 +21,7 @@ The engine writes structured JSON logs so problems can be diagnosed after the fa
 - **Contents:** timestamps, log levels, event messages, error messages, and internal IDs (workspace, chat, turn and host IDs, which are random UUIDs).
 - **Redaction:** every line is redacted before it is written:
   - Your home directory becomes `~`. Your Windows home becomes `<winhome>`.
-  - All URLs become `scheme://<redacted>`, including git remotes and Tower addresses. So do `user@host:path` remotes.
+  - All URLs become `scheme://<redacted>`, including git remotes. So do `user@host:path` remotes.
   - API keys, bearer, OAuth and GitHub tokens, JWTs and other credential-shaped strings are replaced with `<redacted>`, as are values whose name looks like a secret (`token`, `password`, `api_key`, ...).
   - Email addresses, your machine's hostname and `hangar/<name>` branch names are masked.
 - **Debug mode:** turning on Debug mode in the app adds detailed debug lines. It also records raw agent output (which contains your code and prompts) to `logs/raw/`. That directory never leaves your machine and is never included in a diagnostics bundle.
@@ -41,7 +41,7 @@ The bundle contains:
   - Sandbox runtime type (`worktree` or `firecracker`) and whether KVM is available
   - Whether telemetry is disabled
 
-The bundle never contains your code, prompts, repository contents, file paths outside the redacted forms above, credentials, or your Tower address.
+The bundle never contains your code, prompts, repository contents, file paths outside the redacted forms above, or credentials.
 
 ## Crash Reports and Analytics (Planned)
 

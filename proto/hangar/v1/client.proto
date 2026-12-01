@@ -10,14 +10,13 @@ service ProjectService {
 }
 
 message AddProjectRequest {
+  reserved 4, 5, 6, 8;
+  reserved "setup_script", "run_script", "sandbox_image", "code_remote";
+
   string name = 1;
   string remote_url = 2;
   string default_branch = 3;
-  string setup_script = 4;
-  string run_script = 5;
-  string sandbox_image = 6;
   MergeMode merge_mode = 7;
-  CodeRemote code_remote = 8;
 }
 
 message AddProjectResponse {

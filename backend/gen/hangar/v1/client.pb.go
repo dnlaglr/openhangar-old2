@@ -130,11 +130,7 @@ type AddProjectRequest struct {
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	RemoteUrl     string                 `protobuf:"bytes,2,opt,name=remote_url,json=remoteUrl,proto3" json:"remote_url,omitempty"`
 	DefaultBranch string                 `protobuf:"bytes,3,opt,name=default_branch,json=defaultBranch,proto3" json:"default_branch,omitempty"`
-	SetupScript   string                 `protobuf:"bytes,4,opt,name=setup_script,json=setupScript,proto3" json:"setup_script,omitempty"`
-	RunScript     string                 `protobuf:"bytes,5,opt,name=run_script,json=runScript,proto3" json:"run_script,omitempty"`
-	SandboxImage  string                 `protobuf:"bytes,6,opt,name=sandbox_image,json=sandboxImage,proto3" json:"sandbox_image,omitempty"`
 	MergeMode     MergeMode              `protobuf:"varint,7,opt,name=merge_mode,json=mergeMode,proto3,enum=hangar.v1.MergeMode" json:"merge_mode,omitempty"`
-	CodeRemote    CodeRemote             `protobuf:"varint,8,opt,name=code_remote,json=codeRemote,proto3,enum=hangar.v1.CodeRemote" json:"code_remote,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -190,39 +186,11 @@ func (x *AddProjectRequest) GetDefaultBranch() string {
 	return ""
 }
 
-func (x *AddProjectRequest) GetSetupScript() string {
-	if x != nil {
-		return x.SetupScript
-	}
-	return ""
-}
-
-func (x *AddProjectRequest) GetRunScript() string {
-	if x != nil {
-		return x.RunScript
-	}
-	return ""
-}
-
-func (x *AddProjectRequest) GetSandboxImage() string {
-	if x != nil {
-		return x.SandboxImage
-	}
-	return ""
-}
-
 func (x *AddProjectRequest) GetMergeMode() MergeMode {
 	if x != nil {
 		return x.MergeMode
 	}
 	return MergeMode_MERGE_MODE_UNSPECIFIED
-}
-
-func (x *AddProjectRequest) GetCodeRemote() CodeRemote {
-	if x != nil {
-		return x.CodeRemote
-	}
-	return CodeRemote_CODE_REMOTE_UNSPECIFIED
 }
 
 type AddProjectResponse struct {
@@ -1773,20 +1741,15 @@ var File_hangar_v1_client_proto protoreflect.FileDescriptor
 
 const file_hangar_v1_client_proto_rawDesc = "" +
 	"\n" +
-	"\x16hangar/v1/client.proto\x12\thangar.v1\x1a\x15hangar/v1/model.proto\"\xc1\x02\n" +
+	"\x16hangar/v1/client.proto\x12\thangar.v1\x1a\x15hangar/v1/model.proto\"\xf0\x01\n" +
 	"\x11AddProjectRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1d\n" +
 	"\n" +
 	"remote_url\x18\x02 \x01(\tR\tremoteUrl\x12%\n" +
-	"\x0edefault_branch\x18\x03 \x01(\tR\rdefaultBranch\x12!\n" +
-	"\fsetup_script\x18\x04 \x01(\tR\vsetupScript\x12\x1d\n" +
+	"\x0edefault_branch\x18\x03 \x01(\tR\rdefaultBranch\x123\n" +
 	"\n" +
-	"run_script\x18\x05 \x01(\tR\trunScript\x12#\n" +
-	"\rsandbox_image\x18\x06 \x01(\tR\fsandboxImage\x123\n" +
-	"\n" +
-	"merge_mode\x18\a \x01(\x0e2\x14.hangar.v1.MergeModeR\tmergeMode\x126\n" +
-	"\vcode_remote\x18\b \x01(\x0e2\x15.hangar.v1.CodeRemoteR\n" +
-	"codeRemote\"B\n" +
+	"merge_mode\x18\a \x01(\x0e2\x14.hangar.v1.MergeModeR\tmergeModeJ\x04\b\x04\x10\x05J\x04\b\x05\x10\x06J\x04\b\x06\x10\aJ\x04\b\b\x10\tR\fsetup_scriptR\n" +
+	"run_scriptR\rsandbox_imageR\vcode_remote\"B\n" +
 	"\x12AddProjectResponse\x12,\n" +
 	"\aproject\x18\x01 \x01(\v2\x12.hangar.v1.ProjectR\aproject\"\x15\n" +
 	"\x13ListProjectsRequest\"F\n" +
@@ -1958,75 +1921,73 @@ var file_hangar_v1_client_proto_goTypes = []any{
 	(*SetLogLevelRequest)(nil),        // 34: hangar.v1.SetLogLevelRequest
 	(*SetLogLevelResponse)(nil),       // 35: hangar.v1.SetLogLevelResponse
 	(MergeMode)(0),                    // 36: hangar.v1.MergeMode
-	(CodeRemote)(0),                   // 37: hangar.v1.CodeRemote
-	(*Project)(nil),                   // 38: hangar.v1.Project
-	(*Agent)(nil),                     // 39: hangar.v1.Agent
-	(*Workspace)(nil),                 // 40: hangar.v1.Workspace
-	(*Chat)(nil),                      // 41: hangar.v1.Chat
-	(*Diff)(nil),                      // 42: hangar.v1.Diff
-	(*Event)(nil),                     // 43: hangar.v1.Event
+	(*Project)(nil),                   // 37: hangar.v1.Project
+	(*Agent)(nil),                     // 38: hangar.v1.Agent
+	(*Workspace)(nil),                 // 39: hangar.v1.Workspace
+	(*Chat)(nil),                      // 40: hangar.v1.Chat
+	(*Diff)(nil),                      // 41: hangar.v1.Diff
+	(*Event)(nil),                     // 42: hangar.v1.Event
 }
 var file_hangar_v1_client_proto_depIdxs = []int32{
 	36, // 0: hangar.v1.AddProjectRequest.merge_mode:type_name -> hangar.v1.MergeMode
-	37, // 1: hangar.v1.AddProjectRequest.code_remote:type_name -> hangar.v1.CodeRemote
-	38, // 2: hangar.v1.AddProjectResponse.project:type_name -> hangar.v1.Project
-	38, // 3: hangar.v1.ListProjectsResponse.projects:type_name -> hangar.v1.Project
-	39, // 4: hangar.v1.CreateWorkspaceRequest.agent:type_name -> hangar.v1.Agent
-	40, // 5: hangar.v1.CreateWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
-	41, // 6: hangar.v1.CreateWorkspaceResponse.chat:type_name -> hangar.v1.Chat
-	40, // 7: hangar.v1.ListWorkspacesResponse.workspaces:type_name -> hangar.v1.Workspace
-	40, // 8: hangar.v1.ActivateWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
-	40, // 9: hangar.v1.IdleWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
-	40, // 10: hangar.v1.ArchiveWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
-	42, // 11: hangar.v1.GetWorkspaceDiffResponse.diff:type_name -> hangar.v1.Diff
-	40, // 12: hangar.v1.OpenPullRequestResponse.workspace:type_name -> hangar.v1.Workspace
-	0,  // 13: hangar.v1.MergeWorkspaceRequest.strategy:type_name -> hangar.v1.MergeStrategy
-	40, // 14: hangar.v1.MergeWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
-	39, // 15: hangar.v1.CreateChatRequest.agent:type_name -> hangar.v1.Agent
-	41, // 16: hangar.v1.CreateChatResponse.chat:type_name -> hangar.v1.Chat
-	41, // 17: hangar.v1.ListChatsResponse.chats:type_name -> hangar.v1.Chat
-	43, // 18: hangar.v1.PostMessageResponse.event:type_name -> hangar.v1.Event
-	43, // 19: hangar.v1.SubscribeChatResponse.event:type_name -> hangar.v1.Event
-	1,  // 20: hangar.v1.SetLogLevelRequest.level:type_name -> hangar.v1.LogLevel
-	2,  // 21: hangar.v1.ProjectService.AddProject:input_type -> hangar.v1.AddProjectRequest
-	4,  // 22: hangar.v1.ProjectService.ListProjects:input_type -> hangar.v1.ListProjectsRequest
-	6,  // 23: hangar.v1.WorkspaceService.CreateWorkspace:input_type -> hangar.v1.CreateWorkspaceRequest
-	8,  // 24: hangar.v1.WorkspaceService.ListWorkspaces:input_type -> hangar.v1.ListWorkspacesRequest
-	10, // 25: hangar.v1.WorkspaceService.ActivateWorkspace:input_type -> hangar.v1.ActivateWorkspaceRequest
-	12, // 26: hangar.v1.WorkspaceService.IdleWorkspace:input_type -> hangar.v1.IdleWorkspaceRequest
-	14, // 27: hangar.v1.WorkspaceService.ArchiveWorkspace:input_type -> hangar.v1.ArchiveWorkspaceRequest
-	16, // 28: hangar.v1.WorkspaceService.GetWorkspaceDiff:input_type -> hangar.v1.GetWorkspaceDiffRequest
-	18, // 29: hangar.v1.WorkspaceService.OpenPullRequest:input_type -> hangar.v1.OpenPullRequestRequest
-	20, // 30: hangar.v1.WorkspaceService.MergeWorkspace:input_type -> hangar.v1.MergeWorkspaceRequest
-	22, // 31: hangar.v1.ChatService.CreateChat:input_type -> hangar.v1.CreateChatRequest
-	24, // 32: hangar.v1.ChatService.ListChats:input_type -> hangar.v1.ListChatsRequest
-	26, // 33: hangar.v1.ChatService.PostMessage:input_type -> hangar.v1.PostMessageRequest
-	28, // 34: hangar.v1.ChatService.InterruptTurn:input_type -> hangar.v1.InterruptTurnRequest
-	30, // 35: hangar.v1.ChatService.SubscribeChat:input_type -> hangar.v1.SubscribeChatRequest
-	32, // 36: hangar.v1.EngineService.ExportDiagnostics:input_type -> hangar.v1.ExportDiagnosticsRequest
-	34, // 37: hangar.v1.EngineService.SetLogLevel:input_type -> hangar.v1.SetLogLevelRequest
-	3,  // 38: hangar.v1.ProjectService.AddProject:output_type -> hangar.v1.AddProjectResponse
-	5,  // 39: hangar.v1.ProjectService.ListProjects:output_type -> hangar.v1.ListProjectsResponse
-	7,  // 40: hangar.v1.WorkspaceService.CreateWorkspace:output_type -> hangar.v1.CreateWorkspaceResponse
-	9,  // 41: hangar.v1.WorkspaceService.ListWorkspaces:output_type -> hangar.v1.ListWorkspacesResponse
-	11, // 42: hangar.v1.WorkspaceService.ActivateWorkspace:output_type -> hangar.v1.ActivateWorkspaceResponse
-	13, // 43: hangar.v1.WorkspaceService.IdleWorkspace:output_type -> hangar.v1.IdleWorkspaceResponse
-	15, // 44: hangar.v1.WorkspaceService.ArchiveWorkspace:output_type -> hangar.v1.ArchiveWorkspaceResponse
-	17, // 45: hangar.v1.WorkspaceService.GetWorkspaceDiff:output_type -> hangar.v1.GetWorkspaceDiffResponse
-	19, // 46: hangar.v1.WorkspaceService.OpenPullRequest:output_type -> hangar.v1.OpenPullRequestResponse
-	21, // 47: hangar.v1.WorkspaceService.MergeWorkspace:output_type -> hangar.v1.MergeWorkspaceResponse
-	23, // 48: hangar.v1.ChatService.CreateChat:output_type -> hangar.v1.CreateChatResponse
-	25, // 49: hangar.v1.ChatService.ListChats:output_type -> hangar.v1.ListChatsResponse
-	27, // 50: hangar.v1.ChatService.PostMessage:output_type -> hangar.v1.PostMessageResponse
-	29, // 51: hangar.v1.ChatService.InterruptTurn:output_type -> hangar.v1.InterruptTurnResponse
-	31, // 52: hangar.v1.ChatService.SubscribeChat:output_type -> hangar.v1.SubscribeChatResponse
-	33, // 53: hangar.v1.EngineService.ExportDiagnostics:output_type -> hangar.v1.ExportDiagnosticsResponse
-	35, // 54: hangar.v1.EngineService.SetLogLevel:output_type -> hangar.v1.SetLogLevelResponse
-	38, // [38:55] is the sub-list for method output_type
-	21, // [21:38] is the sub-list for method input_type
-	21, // [21:21] is the sub-list for extension type_name
-	21, // [21:21] is the sub-list for extension extendee
-	0,  // [0:21] is the sub-list for field type_name
+	37, // 1: hangar.v1.AddProjectResponse.project:type_name -> hangar.v1.Project
+	37, // 2: hangar.v1.ListProjectsResponse.projects:type_name -> hangar.v1.Project
+	38, // 3: hangar.v1.CreateWorkspaceRequest.agent:type_name -> hangar.v1.Agent
+	39, // 4: hangar.v1.CreateWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
+	40, // 5: hangar.v1.CreateWorkspaceResponse.chat:type_name -> hangar.v1.Chat
+	39, // 6: hangar.v1.ListWorkspacesResponse.workspaces:type_name -> hangar.v1.Workspace
+	39, // 7: hangar.v1.ActivateWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
+	39, // 8: hangar.v1.IdleWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
+	39, // 9: hangar.v1.ArchiveWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
+	41, // 10: hangar.v1.GetWorkspaceDiffResponse.diff:type_name -> hangar.v1.Diff
+	39, // 11: hangar.v1.OpenPullRequestResponse.workspace:type_name -> hangar.v1.Workspace
+	0,  // 12: hangar.v1.MergeWorkspaceRequest.strategy:type_name -> hangar.v1.MergeStrategy
+	39, // 13: hangar.v1.MergeWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
+	38, // 14: hangar.v1.CreateChatRequest.agent:type_name -> hangar.v1.Agent
+	40, // 15: hangar.v1.CreateChatResponse.chat:type_name -> hangar.v1.Chat
+	40, // 16: hangar.v1.ListChatsResponse.chats:type_name -> hangar.v1.Chat
+	42, // 17: hangar.v1.PostMessageResponse.event:type_name -> hangar.v1.Event
+	42, // 18: hangar.v1.SubscribeChatResponse.event:type_name -> hangar.v1.Event
+	1,  // 19: hangar.v1.SetLogLevelRequest.level:type_name -> hangar.v1.LogLevel
+	2,  // 20: hangar.v1.ProjectService.AddProject:input_type -> hangar.v1.AddProjectRequest
+	4,  // 21: hangar.v1.ProjectService.ListProjects:input_type -> hangar.v1.ListProjectsRequest
+	6,  // 22: hangar.v1.WorkspaceService.CreateWorkspace:input_type -> hangar.v1.CreateWorkspaceRequest
+	8,  // 23: hangar.v1.WorkspaceService.ListWorkspaces:input_type -> hangar.v1.ListWorkspacesRequest
+	10, // 24: hangar.v1.WorkspaceService.ActivateWorkspace:input_type -> hangar.v1.ActivateWorkspaceRequest
+	12, // 25: hangar.v1.WorkspaceService.IdleWorkspace:input_type -> hangar.v1.IdleWorkspaceRequest
+	14, // 26: hangar.v1.WorkspaceService.ArchiveWorkspace:input_type -> hangar.v1.ArchiveWorkspaceRequest
+	16, // 27: hangar.v1.WorkspaceService.GetWorkspaceDiff:input_type -> hangar.v1.GetWorkspaceDiffRequest
+	18, // 28: hangar.v1.WorkspaceService.OpenPullRequest:input_type -> hangar.v1.OpenPullRequestRequest
+	20, // 29: hangar.v1.WorkspaceService.MergeWorkspace:input_type -> hangar.v1.MergeWorkspaceRequest
+	22, // 30: hangar.v1.ChatService.CreateChat:input_type -> hangar.v1.CreateChatRequest
+	24, // 31: hangar.v1.ChatService.ListChats:input_type -> hangar.v1.ListChatsRequest
+	26, // 32: hangar.v1.ChatService.PostMessage:input_type -> hangar.v1.PostMessageRequest
+	28, // 33: hangar.v1.ChatService.InterruptTurn:input_type -> hangar.v1.InterruptTurnRequest
+	30, // 34: hangar.v1.ChatService.SubscribeChat:input_type -> hangar.v1.SubscribeChatRequest
+	32, // 35: hangar.v1.EngineService.ExportDiagnostics:input_type -> hangar.v1.ExportDiagnosticsRequest
+	34, // 36: hangar.v1.EngineService.SetLogLevel:input_type -> hangar.v1.SetLogLevelRequest
+	3,  // 37: hangar.v1.ProjectService.AddProject:output_type -> hangar.v1.AddProjectResponse
+	5,  // 38: hangar.v1.ProjectService.ListProjects:output_type -> hangar.v1.ListProjectsResponse
+	7,  // 39: hangar.v1.WorkspaceService.CreateWorkspace:output_type -> hangar.v1.CreateWorkspaceResponse
+	9,  // 40: hangar.v1.WorkspaceService.ListWorkspaces:output_type -> hangar.v1.ListWorkspacesResponse
+	11, // 41: hangar.v1.WorkspaceService.ActivateWorkspace:output_type -> hangar.v1.ActivateWorkspaceResponse
+	13, // 42: hangar.v1.WorkspaceService.IdleWorkspace:output_type -> hangar.v1.IdleWorkspaceResponse
+	15, // 43: hangar.v1.WorkspaceService.ArchiveWorkspace:output_type -> hangar.v1.ArchiveWorkspaceResponse
+	17, // 44: hangar.v1.WorkspaceService.GetWorkspaceDiff:output_type -> hangar.v1.GetWorkspaceDiffResponse
+	19, // 45: hangar.v1.WorkspaceService.OpenPullRequest:output_type -> hangar.v1.OpenPullRequestResponse
+	21, // 46: hangar.v1.WorkspaceService.MergeWorkspace:output_type -> hangar.v1.MergeWorkspaceResponse
+	23, // 47: hangar.v1.ChatService.CreateChat:output_type -> hangar.v1.CreateChatResponse
+	25, // 48: hangar.v1.ChatService.ListChats:output_type -> hangar.v1.ListChatsResponse
+	27, // 49: hangar.v1.ChatService.PostMessage:output_type -> hangar.v1.PostMessageResponse
+	29, // 50: hangar.v1.ChatService.InterruptTurn:output_type -> hangar.v1.InterruptTurnResponse
+	31, // 51: hangar.v1.ChatService.SubscribeChat:output_type -> hangar.v1.SubscribeChatResponse
+	33, // 52: hangar.v1.EngineService.ExportDiagnostics:output_type -> hangar.v1.ExportDiagnosticsResponse
+	35, // 53: hangar.v1.EngineService.SetLogLevel:output_type -> hangar.v1.SetLogLevelResponse
+	37, // [37:54] is the sub-list for method output_type
+	20, // [20:37] is the sub-list for method input_type
+	20, // [20:20] is the sub-list for extension type_name
+	20, // [20:20] is the sub-list for extension extendee
+	0,  // [0:20] is the sub-list for field type_name
 }
 
 func init() { file_hangar_v1_client_proto_init() }

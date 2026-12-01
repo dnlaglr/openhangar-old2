@@ -1,7 +1,7 @@
 import { createContext, type ReactNode, use, useEffect, useMemo, useReducer } from "react";
 import { initialNavigation, type Navigation, type NavigationAction, navigate } from "../utils/navigation";
 
-// TODO: move pins and open tabs to the engine once Tower syncs member preferences across machines.
+// TODO: move pins and open tabs to the engine if member preferences need to follow you across machines.
 const storageKey = "hangar.navigation.v1";
 
 type NavigationContext = {

@@ -17,7 +17,6 @@ func newRule(pattern, repl string) rule {
 }
 
 // URLs go first: masking a token inside a URL earlier would cut the URL match short and leak its host and path.
-// TODO: mask bare Tower hostnames in net errors ("lookup tower.example.com") when sync lands.
 var baseRules = []rule{
 	newRule(`(?i)\b([a-z][a-z0-9+.-]*://)[^\s"'<>\\]+`, `${1}<redacted>`),
 	newRule(`(?i)("[\w-]*(?:token|secret|passw(?:or)?d|credential|api[_-]?key|authorization|cookie)[\w-]*":)"(?:[^"\\]|\\.)*"`, `${1}"<redacted>"`),

@@ -18,10 +18,6 @@ var (
 		domain.MergePR:    v1.MergeMode_MERGE_MODE_PR,
 		domain.MergeLocal: v1.MergeMode_MERGE_MODE_LOCAL,
 	}
-	codeRemotes = map[domain.CodeRemote]v1.CodeRemote{
-		domain.CodeRemoteProject: v1.CodeRemote_CODE_REMOTE_PROJECT,
-		domain.CodeRemoteTower:   v1.CodeRemote_CODE_REMOTE_TOWER,
-	}
 	workspaceStatuses = map[domain.WorkspaceStatus]v1.WorkspaceStatus{
 		domain.WorkspaceCreated:  v1.WorkspaceStatus_WORKSPACE_STATUS_CREATED,
 		domain.WorkspaceActive:   v1.WorkspaceStatus_WORKSPACE_STATUS_ACTIVE,
@@ -63,10 +59,7 @@ func reverse[K, V comparable](m map[K]V) map[V]K {
 	return r
 }
 
-var (
-	mergeModesFromProto  = reverse(mergeModes)
-	codeRemotesFromProto = reverse(codeRemotes)
-)
+var mergeModesFromProto = reverse(mergeModes)
 
 func projectToProto(p domain.Project) *v1.Project {
 	return &v1.Project{
@@ -74,11 +67,7 @@ func projectToProto(p domain.Project) *v1.Project {
 		Name:          p.Name,
 		RemoteUrl:     p.RemoteURL,
 		DefaultBranch: p.DefaultBranch,
-		SetupScript:   p.SetupScript,
-		RunScript:     p.RunScript,
-		SandboxImage:  p.SandboxImage,
 		MergeMode:     mergeModes[p.MergeMode],
-		CodeRemote:    codeRemotes[p.CodeRemote],
 		CreatedAt:     timestamppb.New(p.CreatedAt),
 	}
 }
@@ -88,11 +77,7 @@ func projectFromProto(r *v1.AddProjectRequest) domain.Project {
 		Name:          r.GetName(),
 		RemoteURL:     r.GetRemoteUrl(),
 		DefaultBranch: r.GetDefaultBranch(),
-		SetupScript:   r.GetSetupScript(),
-		RunScript:     r.GetRunScript(),
-		SandboxImage:  r.GetSandboxImage(),
 		MergeMode:     mergeModesFromProto[r.GetMergeMode()],
-		CodeRemote:    codeRemotesFromProto[r.GetCodeRemote()],
 	}
 }
 

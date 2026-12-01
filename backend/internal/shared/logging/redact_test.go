@@ -12,7 +12,7 @@ func TestRedact(t *testing.T) {
 	cases := []struct{ name, in, want string }{
 		{"url with credentials", "clone https://x-access-token:" + ghp + "@github.com/acme/repo.git failed", "clone https://<redacted> failed"},
 		{"url inside json", `{"remote":"ssh://git@github.com/acme/repo"}`, `{"remote":"ssh://<redacted>"}`},
-		{"url query", "GET https://tower.acme.dev/v1?token=abc", "GET https://<redacted>"},
+		{"url query", "GET https://git.acme.dev/v1?token=abc", "GET https://<redacted>"},
 		{"scp remote", "fetch git@github.com:acme/repo.git", "fetch <redacted>"},
 		{"secret json key", `{"api_key":"abc123","level":"INFO"}`, `{"api_key":"<redacted>","level":"INFO"}`},
 		{"secret json key escaped quote", `{"session_token":"a\"b","x":1}`, `{"session_token":"<redacted>","x":1}`},

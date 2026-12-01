@@ -74,7 +74,7 @@ func (s *Store) MachineID() string {
 	return s.machineID
 }
 
-// MemberID identifies the local member until Tower accounts exist; it authors this machine's user messages.
+// MemberID identifies the local member; it authors this machine's user messages.
 func (s *Store) MemberID() string {
 	return s.memberID
 }

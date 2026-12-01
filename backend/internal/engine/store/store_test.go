@@ -36,11 +36,7 @@ func seed(t *testing.T, s *Store) (domain.Project, domain.Workspace, domain.Chat
 		Name:          "hangar",
 		RemoteURL:     "git@github.com:dnlaglr/openhangar.git",
 		DefaultBranch: "main",
-		SetupScript:   "pnpm install",
-		RunScript:     "pnpm dev",
-		SandboxImage:  "default",
 		MergeMode:     domain.MergePR,
-		CodeRemote:    domain.CodeRemoteProject,
 		CreatedAt:     at,
 	}
 

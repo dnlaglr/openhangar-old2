@@ -31,23 +31,12 @@ const (
 	MergeLocal MergeMode = "local"
 )
 
-type CodeRemote string
-
-const (
-	CodeRemoteProject CodeRemote = "project"
-	CodeRemoteTower   CodeRemote = "tower"
-)
-
 type Project struct {
 	ID            string
 	Name          string
 	RemoteURL     string
 	DefaultBranch string
-	SetupScript   string
-	RunScript     string
-	SandboxImage  string
 	MergeMode     MergeMode
-	CodeRemote    CodeRemote
 	CreatedAt     time.Time
 }
 

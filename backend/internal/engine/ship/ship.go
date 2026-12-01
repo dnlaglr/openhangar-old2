@@ -149,8 +149,6 @@ func (s Service) loadFor(ctx context.Context, workspaceID string, mode domain.Me
 	switch {
 	case err != nil:
 		return domain.Workspace{}, domain.Project{}, err
-	case p.CodeRemote != domain.CodeRemoteProject:
-		return domain.Workspace{}, domain.Project{}, fmt.Errorf("code remote %s: %w", p.CodeRemote, domain.ErrUnsupported)
 	case p.MergeMode != mode:
 		return domain.Workspace{}, domain.Project{}, fmt.Errorf("project %s merges by %s, not %s: %w", p.ID, p.MergeMode, mode, domain.ErrPrecondition)
 	case w.Status != domain.WorkspaceActive && w.Status != domain.WorkspaceIdle:

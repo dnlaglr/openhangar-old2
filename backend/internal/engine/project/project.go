@@ -24,7 +24,6 @@ func (s Service) Add(ctx context.Context, p domain.Project) (domain.Project, err
 	}
 
 	p.MergeMode = cmp.Or(p.MergeMode, domain.MergePR)
-	p.CodeRemote = cmp.Or(p.CodeRemote, domain.CodeRemoteProject)
 	p.ID = domain.NewID()
 	p.CreatedAt = domain.Now()
 	head, err := s.Repos.Clone(ctx, p.ID, p.RemoteURL)
