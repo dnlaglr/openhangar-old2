@@ -16,6 +16,7 @@ import (
 	"github.com/dnlaglr/openhangar/backend/internal/engine/domain"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/project"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/ship"
+	"github.com/dnlaglr/openhangar/backend/internal/engine/terminal"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/workspace"
 )
 
@@ -25,6 +26,7 @@ type Server struct {
 	Workspaces  workspace.Service
 	Chats       *chat.Service
 	Ship        ship.Service
+	Terminals   *terminal.Service
 	LogLevel    *slog.LevelVar
 	Diagnostics diagnostics.Options
 }
@@ -34,6 +36,7 @@ var (
 	_ hangarv1connect.WorkspaceServiceHandler = (*Server)(nil)
 	_ hangarv1connect.ChatServiceHandler      = (*Server)(nil)
 	_ hangarv1connect.EngineServiceHandler    = (*Server)(nil)
+	_ hangarv1connect.TerminalServiceHandler  = (*Server)(nil)
 )
 
 // Handler serves all services and rejects any request that does not carry the bearer token.
@@ -44,6 +47,7 @@ func (s *Server) Handler(token string) http.Handler {
 	mux.Handle(hangarv1connect.NewWorkspaceServiceHandler(s, opts))
 	mux.Handle(hangarv1connect.NewChatServiceHandler(s, opts))
 	mux.Handle(hangarv1connect.NewEngineServiceHandler(s, opts))
+	mux.Handle(hangarv1connect.NewTerminalServiceHandler(s, opts))
 
 	return authenticate(token, mux)
 }

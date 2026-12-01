@@ -27,6 +27,7 @@ import (
 	"github.com/dnlaglr/openhangar/backend/internal/engine/sandbox/worktree"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/ship"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/store"
+	"github.com/dnlaglr/openhangar/backend/internal/engine/terminal"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/workspace"
 )
 
@@ -41,6 +42,7 @@ func (f turnFunc) Run(ctx context.Context, req provider.Request, emit func(domai
 type env struct {
 	chats      hangarv1connect.ChatServiceClient
 	workspaces hangarv1connect.WorkspaceServiceClient
+	terminals  hangarv1connect.TerminalServiceClient
 	store      *store.Store
 	url        string
 	dir        string
@@ -67,12 +69,16 @@ func newEnv(t *testing.T, turn turnFunc) env {
 	repos := git.Repos{Root: filepath.Join(root, "repos")}
 	rt := worktree.Runtime{Root: filepath.Join(root, "worktrees")}
 	chats := chat.New(st, repos, rt, map[string]provider.Provider{"fake": turn})
+	terminals := terminal.New(st, repos, rt)
+	terminals.KillGrace = time.Second
+	t.Cleanup(terminals.Shutdown)
 	workspaces := workspace.Service{Store: st, Repos: repos, Runtime: rt}
 	srv := &Server{
 		Projects:   project.Service{Store: st, Repos: repos},
 		Workspaces: workspaces,
 		Chats:      chats,
 		Ship:       ship.Service{Workspaces: workspaces, Chats: chats, GitHub: github.CLI{Bin: "gh"}},
+		Terminals:  terminals,
 		LogLevel:   new(slog.LevelVar),
 	}
 
@@ -83,6 +89,7 @@ func newEnv(t *testing.T, turn turnFunc) env {
 	e := env{
 		chats:      hangarv1connect.NewChatServiceClient(authed(token), hs.URL),
 		workspaces: hangarv1connect.NewWorkspaceServiceClient(authed(token), hs.URL),
+		terminals:  hangarv1connect.NewTerminalServiceClient(authed(token), hs.URL),
 		store:      st,
 		url:        hs.URL,
 	}
