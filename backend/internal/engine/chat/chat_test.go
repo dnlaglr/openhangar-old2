@@ -74,10 +74,9 @@ func newEnv(t *testing.T, turn turnFunc) env {
 	repos := git.Repos{Root: filepath.Join(root, "repos")}
 	rt := worktree.Runtime{Root: filepath.Join(root, "worktrees")}
 	p, err := project.Service{Store: st, Repos: repos}.Add(t.Context(), domain.Project{
-		Name:       "hangar",
-		RemoteURL:  gittest.NewRemote(t),
-		MergeMode:  domain.MergePR,
-		CodeRemote: domain.CodeRemoteProject,
+		Name:      "hangar",
+		RemoteURL: gittest.NewRemote(t),
+		MergeMode: domain.MergePR,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -89,7 +88,7 @@ func newEnv(t *testing.T, turn turnFunc) env {
 	}
 
 	fake := &fakeProvider{turn: turn}
-	svc := &Service{Store: st, Repos: repos, Runtime: rt, Providers: map[string]provider.Provider{"fake": fake}}
+	svc := New(st, repos, rt, map[string]provider.Provider{"fake": fake})
 	t.Cleanup(svc.Close)
 
 	return env{svc: svc, fake: fake, ws: ws, chat: chat, dir: rt.Dir(ws.ID)}

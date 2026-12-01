@@ -51,12 +51,6 @@ const (
 	// WorkspaceServiceListWorkspacesProcedure is the fully-qualified name of the WorkspaceService's
 	// ListWorkspaces RPC.
 	WorkspaceServiceListWorkspacesProcedure = "/hangar.v1.WorkspaceService/ListWorkspaces"
-	// WorkspaceServiceActivateWorkspaceProcedure is the fully-qualified name of the WorkspaceService's
-	// ActivateWorkspace RPC.
-	WorkspaceServiceActivateWorkspaceProcedure = "/hangar.v1.WorkspaceService/ActivateWorkspace"
-	// WorkspaceServiceIdleWorkspaceProcedure is the fully-qualified name of the WorkspaceService's
-	// IdleWorkspace RPC.
-	WorkspaceServiceIdleWorkspaceProcedure = "/hangar.v1.WorkspaceService/IdleWorkspace"
 	// WorkspaceServiceArchiveWorkspaceProcedure is the fully-qualified name of the WorkspaceService's
 	// ArchiveWorkspace RPC.
 	WorkspaceServiceArchiveWorkspaceProcedure = "/hangar.v1.WorkspaceService/ArchiveWorkspace"
@@ -189,8 +183,6 @@ func (UnimplementedProjectServiceHandler) ListProjects(context.Context, *connect
 type WorkspaceServiceClient interface {
 	CreateWorkspace(context.Context, *connect.Request[v1.CreateWorkspaceRequest]) (*connect.Response[v1.CreateWorkspaceResponse], error)
 	ListWorkspaces(context.Context, *connect.Request[v1.ListWorkspacesRequest]) (*connect.Response[v1.ListWorkspacesResponse], error)
-	ActivateWorkspace(context.Context, *connect.Request[v1.ActivateWorkspaceRequest]) (*connect.Response[v1.ActivateWorkspaceResponse], error)
-	IdleWorkspace(context.Context, *connect.Request[v1.IdleWorkspaceRequest]) (*connect.Response[v1.IdleWorkspaceResponse], error)
 	ArchiveWorkspace(context.Context, *connect.Request[v1.ArchiveWorkspaceRequest]) (*connect.Response[v1.ArchiveWorkspaceResponse], error)
 	GetWorkspaceDiff(context.Context, *connect.Request[v1.GetWorkspaceDiffRequest]) (*connect.Response[v1.GetWorkspaceDiffResponse], error)
 	// Pushes the workspace branch and opens a pull request for it, or reuses the open one. Merge mode PR only.
@@ -222,18 +214,6 @@ func NewWorkspaceServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			connect.WithSchema(workspaceServiceMethods.ByName("ListWorkspaces")),
 			connect.WithClientOptions(opts...),
 		),
-		activateWorkspace: connect.NewClient[v1.ActivateWorkspaceRequest, v1.ActivateWorkspaceResponse](
-			httpClient,
-			baseURL+WorkspaceServiceActivateWorkspaceProcedure,
-			connect.WithSchema(workspaceServiceMethods.ByName("ActivateWorkspace")),
-			connect.WithClientOptions(opts...),
-		),
-		idleWorkspace: connect.NewClient[v1.IdleWorkspaceRequest, v1.IdleWorkspaceResponse](
-			httpClient,
-			baseURL+WorkspaceServiceIdleWorkspaceProcedure,
-			connect.WithSchema(workspaceServiceMethods.ByName("IdleWorkspace")),
-			connect.WithClientOptions(opts...),
-		),
 		archiveWorkspace: connect.NewClient[v1.ArchiveWorkspaceRequest, v1.ArchiveWorkspaceResponse](
 			httpClient,
 			baseURL+WorkspaceServiceArchiveWorkspaceProcedure,
@@ -263,14 +243,12 @@ func NewWorkspaceServiceClient(httpClient connect.HTTPClient, baseURL string, op
 
 // workspaceServiceClient implements WorkspaceServiceClient.
 type workspaceServiceClient struct {
-	createWorkspace   *connect.Client[v1.CreateWorkspaceRequest, v1.CreateWorkspaceResponse]
-	listWorkspaces    *connect.Client[v1.ListWorkspacesRequest, v1.ListWorkspacesResponse]
-	activateWorkspace *connect.Client[v1.ActivateWorkspaceRequest, v1.ActivateWorkspaceResponse]
-	idleWorkspace     *connect.Client[v1.IdleWorkspaceRequest, v1.IdleWorkspaceResponse]
-	archiveWorkspace  *connect.Client[v1.ArchiveWorkspaceRequest, v1.ArchiveWorkspaceResponse]
-	getWorkspaceDiff  *connect.Client[v1.GetWorkspaceDiffRequest, v1.GetWorkspaceDiffResponse]
-	openPullRequest   *connect.Client[v1.OpenPullRequestRequest, v1.OpenPullRequestResponse]
-	mergeWorkspace    *connect.Client[v1.MergeWorkspaceRequest, v1.MergeWorkspaceResponse]
+	createWorkspace  *connect.Client[v1.CreateWorkspaceRequest, v1.CreateWorkspaceResponse]
+	listWorkspaces   *connect.Client[v1.ListWorkspacesRequest, v1.ListWorkspacesResponse]
+	archiveWorkspace *connect.Client[v1.ArchiveWorkspaceRequest, v1.ArchiveWorkspaceResponse]
+	getWorkspaceDiff *connect.Client[v1.GetWorkspaceDiffRequest, v1.GetWorkspaceDiffResponse]
+	openPullRequest  *connect.Client[v1.OpenPullRequestRequest, v1.OpenPullRequestResponse]
+	mergeWorkspace   *connect.Client[v1.MergeWorkspaceRequest, v1.MergeWorkspaceResponse]
 }
 
 // CreateWorkspace calls hangar.v1.WorkspaceService.CreateWorkspace.
@@ -281,16 +259,6 @@ func (c *workspaceServiceClient) CreateWorkspace(ctx context.Context, req *conne
 // ListWorkspaces calls hangar.v1.WorkspaceService.ListWorkspaces.
 func (c *workspaceServiceClient) ListWorkspaces(ctx context.Context, req *connect.Request[v1.ListWorkspacesRequest]) (*connect.Response[v1.ListWorkspacesResponse], error) {
 	return c.listWorkspaces.CallUnary(ctx, req)
-}
-
-// ActivateWorkspace calls hangar.v1.WorkspaceService.ActivateWorkspace.
-func (c *workspaceServiceClient) ActivateWorkspace(ctx context.Context, req *connect.Request[v1.ActivateWorkspaceRequest]) (*connect.Response[v1.ActivateWorkspaceResponse], error) {
-	return c.activateWorkspace.CallUnary(ctx, req)
-}
-
-// IdleWorkspace calls hangar.v1.WorkspaceService.IdleWorkspace.
-func (c *workspaceServiceClient) IdleWorkspace(ctx context.Context, req *connect.Request[v1.IdleWorkspaceRequest]) (*connect.Response[v1.IdleWorkspaceResponse], error) {
-	return c.idleWorkspace.CallUnary(ctx, req)
 }
 
 // ArchiveWorkspace calls hangar.v1.WorkspaceService.ArchiveWorkspace.
@@ -317,8 +285,6 @@ func (c *workspaceServiceClient) MergeWorkspace(ctx context.Context, req *connec
 type WorkspaceServiceHandler interface {
 	CreateWorkspace(context.Context, *connect.Request[v1.CreateWorkspaceRequest]) (*connect.Response[v1.CreateWorkspaceResponse], error)
 	ListWorkspaces(context.Context, *connect.Request[v1.ListWorkspacesRequest]) (*connect.Response[v1.ListWorkspacesResponse], error)
-	ActivateWorkspace(context.Context, *connect.Request[v1.ActivateWorkspaceRequest]) (*connect.Response[v1.ActivateWorkspaceResponse], error)
-	IdleWorkspace(context.Context, *connect.Request[v1.IdleWorkspaceRequest]) (*connect.Response[v1.IdleWorkspaceResponse], error)
 	ArchiveWorkspace(context.Context, *connect.Request[v1.ArchiveWorkspaceRequest]) (*connect.Response[v1.ArchiveWorkspaceResponse], error)
 	GetWorkspaceDiff(context.Context, *connect.Request[v1.GetWorkspaceDiffRequest]) (*connect.Response[v1.GetWorkspaceDiffResponse], error)
 	// Pushes the workspace branch and opens a pull request for it, or reuses the open one. Merge mode PR only.
@@ -344,18 +310,6 @@ func NewWorkspaceServiceHandler(svc WorkspaceServiceHandler, opts ...connect.Han
 		WorkspaceServiceListWorkspacesProcedure,
 		svc.ListWorkspaces,
 		connect.WithSchema(workspaceServiceMethods.ByName("ListWorkspaces")),
-		connect.WithHandlerOptions(opts...),
-	)
-	workspaceServiceActivateWorkspaceHandler := connect.NewUnaryHandler(
-		WorkspaceServiceActivateWorkspaceProcedure,
-		svc.ActivateWorkspace,
-		connect.WithSchema(workspaceServiceMethods.ByName("ActivateWorkspace")),
-		connect.WithHandlerOptions(opts...),
-	)
-	workspaceServiceIdleWorkspaceHandler := connect.NewUnaryHandler(
-		WorkspaceServiceIdleWorkspaceProcedure,
-		svc.IdleWorkspace,
-		connect.WithSchema(workspaceServiceMethods.ByName("IdleWorkspace")),
 		connect.WithHandlerOptions(opts...),
 	)
 	workspaceServiceArchiveWorkspaceHandler := connect.NewUnaryHandler(
@@ -388,10 +342,6 @@ func NewWorkspaceServiceHandler(svc WorkspaceServiceHandler, opts ...connect.Han
 			workspaceServiceCreateWorkspaceHandler.ServeHTTP(w, r)
 		case WorkspaceServiceListWorkspacesProcedure:
 			workspaceServiceListWorkspacesHandler.ServeHTTP(w, r)
-		case WorkspaceServiceActivateWorkspaceProcedure:
-			workspaceServiceActivateWorkspaceHandler.ServeHTTP(w, r)
-		case WorkspaceServiceIdleWorkspaceProcedure:
-			workspaceServiceIdleWorkspaceHandler.ServeHTTP(w, r)
 		case WorkspaceServiceArchiveWorkspaceProcedure:
 			workspaceServiceArchiveWorkspaceHandler.ServeHTTP(w, r)
 		case WorkspaceServiceGetWorkspaceDiffProcedure:
@@ -415,14 +365,6 @@ func (UnimplementedWorkspaceServiceHandler) CreateWorkspace(context.Context, *co
 
 func (UnimplementedWorkspaceServiceHandler) ListWorkspaces(context.Context, *connect.Request[v1.ListWorkspacesRequest]) (*connect.Response[v1.ListWorkspacesResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("hangar.v1.WorkspaceService.ListWorkspaces is not implemented"))
-}
-
-func (UnimplementedWorkspaceServiceHandler) ActivateWorkspace(context.Context, *connect.Request[v1.ActivateWorkspaceRequest]) (*connect.Response[v1.ActivateWorkspaceResponse], error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("hangar.v1.WorkspaceService.ActivateWorkspace is not implemented"))
-}
-
-func (UnimplementedWorkspaceServiceHandler) IdleWorkspace(context.Context, *connect.Request[v1.IdleWorkspaceRequest]) (*connect.Response[v1.IdleWorkspaceResponse], error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("hangar.v1.WorkspaceService.IdleWorkspace is not implemented"))
 }
 
 func (UnimplementedWorkspaceServiceHandler) ArchiveWorkspace(context.Context, *connect.Request[v1.ArchiveWorkspaceRequest]) (*connect.Response[v1.ArchiveWorkspaceResponse], error) {

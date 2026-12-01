@@ -66,7 +66,7 @@ func newEnv(t *testing.T, turn turnFunc) env {
 
 	repos := git.Repos{Root: filepath.Join(root, "repos")}
 	rt := worktree.Runtime{Root: filepath.Join(root, "worktrees")}
-	chats := &chat.Service{Store: st, Repos: repos, Runtime: rt, Providers: map[string]provider.Provider{"fake": turn}}
+	chats := chat.New(st, repos, rt, map[string]provider.Provider{"fake": turn})
 	workspaces := workspace.Service{Store: st, Repos: repos, Runtime: rt}
 	srv := &Server{
 		Projects:   project.Service{Store: st, Repos: repos},
@@ -307,10 +307,6 @@ func TestDomainErrorsMapToConnectCodes(t *testing.T) {
 			_, err := e.workspaces.CreateWorkspace(ctx, connect.NewRequest(&v1.CreateWorkspaceRequest{ProjectId: e.ws.GetProjectId(), Name: "x", Agent: &v1.Agent{Provider: "nope"}}))
 			return err
 		}, connect.CodeInvalidArgument},
-		{"archive active workspace", func() error {
-			_, err := e.workspaces.ArchiveWorkspace(ctx, connect.NewRequest(&v1.ArchiveWorkspaceRequest{WorkspaceId: e.ws.GetId()}))
-			return err
-		}, connect.CodeFailedPrecondition},
 		{"merge in a pull request project", func() error {
 			_, err := e.workspaces.MergeWorkspace(ctx, connect.NewRequest(&v1.MergeWorkspaceRequest{WorkspaceId: e.ws.GetId()}))
 			return err

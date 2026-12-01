@@ -82,10 +82,6 @@ func (s Service) provision(ctx context.Context, p domain.Project, w domain.Works
 	}
 	undo = append(undo, func(ctx context.Context) error { return s.Runtime.Destroy(ctx, spec) })
 
-	if err = s.Runtime.Start(ctx, spec); err != nil {
-		return err
-	}
-
 	return s.Store.InTx(ctx, func(tx *store.Store) error {
 		if err := tx.SetWorkspaceStatus(ctx, w.ID, domain.WorkspaceCreated, domain.WorkspaceActive, w.UpdatedAt); err != nil {
 			return err
@@ -117,43 +113,26 @@ func (s Service) Reconcile(ctx context.Context) error {
 	return nil
 }
 
-func (s Service) Activate(ctx context.Context, id string) (domain.Workspace, error) {
-	return s.transition(ctx, id, domain.WorkspaceIdle, domain.WorkspaceActive, s.Runtime.Start)
-}
-
-func (s Service) Idle(ctx context.Context, id string) (domain.Workspace, error) {
-	return s.transition(ctx, id, domain.WorkspaceActive, domain.WorkspaceIdle, s.Runtime.Stop)
-}
-
 func (s Service) Archive(ctx context.Context, id string) (domain.Workspace, error) {
-	return s.transition(ctx, id, domain.WorkspaceIdle, domain.WorkspaceArchived, s.Runtime.Destroy)
-}
-
-func (s Service) transition(
-	ctx context.Context,
-	id string,
-	from, to domain.WorkspaceStatus,
-	effect func(context.Context, sandbox.Spec) error,
-) (domain.Workspace, error) {
 	w, err := s.Store.Workspace(ctx, id)
 	if err != nil {
 		return domain.Workspace{}, err
 	}
 
-	if w.Status != from {
-		return domain.Workspace{}, fmt.Errorf("workspace %s is %s, want %s: %w", id, w.Status, from, domain.ErrInvalidTransition)
+	if w.Status != domain.WorkspaceActive {
+		return domain.Workspace{}, fmt.Errorf("workspace %s is %s, want %s: %w", id, w.Status, domain.WorkspaceActive, domain.ErrInvalidTransition)
 	}
 
-	if err := effect(ctx, s.spec(w)); err != nil {
+	if err := s.Runtime.Destroy(ctx, s.spec(w)); err != nil {
 		return domain.Workspace{}, err
 	}
 
 	now := domain.Now()
-	if err := s.Store.SetWorkspaceStatus(ctx, id, from, to, now); err != nil {
+	if err := s.Store.SetWorkspaceStatus(ctx, id, domain.WorkspaceActive, domain.WorkspaceArchived, now); err != nil {
 		return domain.Workspace{}, err
 	}
 
-	w.Status, w.UpdatedAt = to, now
+	w.Status, w.UpdatedAt = domain.WorkspaceArchived, now
 
 	return w, nil
 }

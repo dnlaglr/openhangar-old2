@@ -1,10 +1,9 @@
 import { useQuery } from "@connectrpc/connect-query";
 import { ChatService } from "@openhangar/protocol/v1/client";
-import { type Workspace, WorkspaceStatus } from "@openhangar/protocol/v1/model";
+import type { Workspace } from "@openhangar/protocol/v1/model";
 import { useEffect } from "react";
 import { ChatPane } from "../../chat/components/ChatPane";
 import { useNavigation } from "../../layout/hooks/useNavigation";
-import { IdleBanner } from "./IdleBanner";
 
 export function WorkspaceView({ workspace }: { workspace: Workspace }) {
   const { nav, openChat } = useNavigation();
@@ -18,10 +17,5 @@ export function WorkspaceView({ workspace }: { workspace: Workspace }) {
     if (!active && fallback) openChat(workspace.projectId, workspace.id, fallback.id);
   }, [active, fallback, openChat, workspace]);
 
-  return (
-    <>
-      {workspace.status === WorkspaceStatus.IDLE && <IdleBanner workspace={workspace} />}
-      {active && <ChatPane key={active.id} chat={active} />}
-    </>
-  );
+  return active && <ChatPane key={active.id} chat={active} />;
 }

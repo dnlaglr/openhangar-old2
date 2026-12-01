@@ -31,23 +31,12 @@ const (
 	MergeLocal MergeMode = "local"
 )
 
-type CodeRemote string
-
-const (
-	CodeRemoteProject CodeRemote = "project"
-	CodeRemoteTower   CodeRemote = "tower"
-)
-
 type Project struct {
 	ID            string
 	Name          string
 	RemoteURL     string
 	DefaultBranch string
-	SetupScript   string
-	RunScript     string
-	SandboxImage  string
 	MergeMode     MergeMode
-	CodeRemote    CodeRemote
 	CreatedAt     time.Time
 }
 
@@ -56,14 +45,12 @@ type WorkspaceStatus string
 const (
 	WorkspaceCreated  WorkspaceStatus = "created"
 	WorkspaceActive   WorkspaceStatus = "active"
-	WorkspaceIdle     WorkspaceStatus = "idle"
 	WorkspaceArchived WorkspaceStatus = "archived"
 )
 
 var transitions = map[WorkspaceStatus][]WorkspaceStatus{
 	WorkspaceCreated: {WorkspaceActive, WorkspaceArchived},
-	WorkspaceActive:  {WorkspaceIdle},
-	WorkspaceIdle:    {WorkspaceActive, WorkspaceArchived},
+	WorkspaceActive:  {WorkspaceArchived},
 }
 
 func (s WorkspaceStatus) CanTransition(to WorkspaceStatus) bool {

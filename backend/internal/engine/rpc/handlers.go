@@ -55,24 +55,6 @@ func (s *Server) ListWorkspaces(ctx context.Context, req *connect.Request[v1.Lis
 	return connect.NewResponse(&v1.ListWorkspacesResponse{Workspaces: toProtos(workspaces, workspaceToProto)}), nil
 }
 
-func (s *Server) ActivateWorkspace(ctx context.Context, req *connect.Request[v1.ActivateWorkspaceRequest]) (*connect.Response[v1.ActivateWorkspaceResponse], error) {
-	w, err := s.Workspaces.Activate(ctx, req.Msg.GetWorkspaceId())
-	if err != nil {
-		return nil, err
-	}
-
-	return connect.NewResponse(&v1.ActivateWorkspaceResponse{Workspace: workspaceToProto(w)}), nil
-}
-
-func (s *Server) IdleWorkspace(ctx context.Context, req *connect.Request[v1.IdleWorkspaceRequest]) (*connect.Response[v1.IdleWorkspaceResponse], error) {
-	w, err := s.Workspaces.Idle(ctx, req.Msg.GetWorkspaceId())
-	if err != nil {
-		return nil, err
-	}
-
-	return connect.NewResponse(&v1.IdleWorkspaceResponse{Workspace: workspaceToProto(w)}), nil
-}
-
 func (s *Server) ArchiveWorkspace(ctx context.Context, req *connect.Request[v1.ArchiveWorkspaceRequest]) (*connect.Response[v1.ArchiveWorkspaceResponse], error) {
 	w, err := s.Workspaces.Archive(ctx, req.Msg.GetWorkspaceId())
 	if err != nil {

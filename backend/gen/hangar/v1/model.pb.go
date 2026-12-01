@@ -72,62 +72,12 @@ func (MergeMode) EnumDescriptor() ([]byte, []int) {
 	return file_hangar_v1_model_proto_rawDescGZIP(), []int{0}
 }
 
-type CodeRemote int32
-
-const (
-	CodeRemote_CODE_REMOTE_UNSPECIFIED CodeRemote = 0
-	CodeRemote_CODE_REMOTE_PROJECT     CodeRemote = 1
-	CodeRemote_CODE_REMOTE_TOWER       CodeRemote = 2
-)
-
-// Enum value maps for CodeRemote.
-var (
-	CodeRemote_name = map[int32]string{
-		0: "CODE_REMOTE_UNSPECIFIED",
-		1: "CODE_REMOTE_PROJECT",
-		2: "CODE_REMOTE_TOWER",
-	}
-	CodeRemote_value = map[string]int32{
-		"CODE_REMOTE_UNSPECIFIED": 0,
-		"CODE_REMOTE_PROJECT":     1,
-		"CODE_REMOTE_TOWER":       2,
-	}
-)
-
-func (x CodeRemote) Enum() *CodeRemote {
-	p := new(CodeRemote)
-	*p = x
-	return p
-}
-
-func (x CodeRemote) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (CodeRemote) Descriptor() protoreflect.EnumDescriptor {
-	return file_hangar_v1_model_proto_enumTypes[1].Descriptor()
-}
-
-func (CodeRemote) Type() protoreflect.EnumType {
-	return &file_hangar_v1_model_proto_enumTypes[1]
-}
-
-func (x CodeRemote) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use CodeRemote.Descriptor instead.
-func (CodeRemote) EnumDescriptor() ([]byte, []int) {
-	return file_hangar_v1_model_proto_rawDescGZIP(), []int{1}
-}
-
 type WorkspaceStatus int32
 
 const (
 	WorkspaceStatus_WORKSPACE_STATUS_UNSPECIFIED WorkspaceStatus = 0
 	WorkspaceStatus_WORKSPACE_STATUS_CREATED     WorkspaceStatus = 1
 	WorkspaceStatus_WORKSPACE_STATUS_ACTIVE      WorkspaceStatus = 2
-	WorkspaceStatus_WORKSPACE_STATUS_IDLE        WorkspaceStatus = 3
 	WorkspaceStatus_WORKSPACE_STATUS_ARCHIVED    WorkspaceStatus = 4
 )
 
@@ -137,14 +87,12 @@ var (
 		0: "WORKSPACE_STATUS_UNSPECIFIED",
 		1: "WORKSPACE_STATUS_CREATED",
 		2: "WORKSPACE_STATUS_ACTIVE",
-		3: "WORKSPACE_STATUS_IDLE",
 		4: "WORKSPACE_STATUS_ARCHIVED",
 	}
 	WorkspaceStatus_value = map[string]int32{
 		"WORKSPACE_STATUS_UNSPECIFIED": 0,
 		"WORKSPACE_STATUS_CREATED":     1,
 		"WORKSPACE_STATUS_ACTIVE":      2,
-		"WORKSPACE_STATUS_IDLE":        3,
 		"WORKSPACE_STATUS_ARCHIVED":    4,
 	}
 )
@@ -160,11 +108,11 @@ func (x WorkspaceStatus) String() string {
 }
 
 func (WorkspaceStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_hangar_v1_model_proto_enumTypes[2].Descriptor()
+	return file_hangar_v1_model_proto_enumTypes[1].Descriptor()
 }
 
 func (WorkspaceStatus) Type() protoreflect.EnumType {
-	return &file_hangar_v1_model_proto_enumTypes[2]
+	return &file_hangar_v1_model_proto_enumTypes[1]
 }
 
 func (x WorkspaceStatus) Number() protoreflect.EnumNumber {
@@ -173,7 +121,7 @@ func (x WorkspaceStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use WorkspaceStatus.Descriptor instead.
 func (WorkspaceStatus) EnumDescriptor() ([]byte, []int) {
-	return file_hangar_v1_model_proto_rawDescGZIP(), []int{2}
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{1}
 }
 
 type FileStatus int32
@@ -215,11 +163,11 @@ func (x FileStatus) String() string {
 }
 
 func (FileStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_hangar_v1_model_proto_enumTypes[3].Descriptor()
+	return file_hangar_v1_model_proto_enumTypes[2].Descriptor()
 }
 
 func (FileStatus) Type() protoreflect.EnumType {
-	return &file_hangar_v1_model_proto_enumTypes[3]
+	return &file_hangar_v1_model_proto_enumTypes[2]
 }
 
 func (x FileStatus) Number() protoreflect.EnumNumber {
@@ -228,7 +176,7 @@ func (x FileStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use FileStatus.Descriptor instead.
 func (FileStatus) EnumDescriptor() ([]byte, []int) {
-	return file_hangar_v1_model_proto_rawDescGZIP(), []int{3}
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{2}
 }
 
 type ShipErrorReason int32
@@ -279,11 +227,11 @@ func (x ShipErrorReason) String() string {
 }
 
 func (ShipErrorReason) Descriptor() protoreflect.EnumDescriptor {
-	return file_hangar_v1_model_proto_enumTypes[4].Descriptor()
+	return file_hangar_v1_model_proto_enumTypes[3].Descriptor()
 }
 
 func (ShipErrorReason) Type() protoreflect.EnumType {
-	return &file_hangar_v1_model_proto_enumTypes[4]
+	return &file_hangar_v1_model_proto_enumTypes[3]
 }
 
 func (x ShipErrorReason) Number() protoreflect.EnumNumber {
@@ -292,7 +240,7 @@ func (x ShipErrorReason) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ShipErrorReason.Descriptor instead.
 func (ShipErrorReason) EnumDescriptor() ([]byte, []int) {
-	return file_hangar_v1_model_proto_rawDescGZIP(), []int{4}
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{3}
 }
 
 type Outcome int32
@@ -331,11 +279,11 @@ func (x Outcome) String() string {
 }
 
 func (Outcome) Descriptor() protoreflect.EnumDescriptor {
-	return file_hangar_v1_model_proto_enumTypes[5].Descriptor()
+	return file_hangar_v1_model_proto_enumTypes[4].Descriptor()
 }
 
 func (Outcome) Type() protoreflect.EnumType {
-	return &file_hangar_v1_model_proto_enumTypes[5]
+	return &file_hangar_v1_model_proto_enumTypes[4]
 }
 
 func (x Outcome) Number() protoreflect.EnumNumber {
@@ -344,7 +292,7 @@ func (x Outcome) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Outcome.Descriptor instead.
 func (Outcome) EnumDescriptor() ([]byte, []int) {
-	return file_hangar_v1_model_proto_rawDescGZIP(), []int{5}
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{4}
 }
 
 type Project struct {
@@ -353,11 +301,7 @@ type Project struct {
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	RemoteUrl     string                 `protobuf:"bytes,3,opt,name=remote_url,json=remoteUrl,proto3" json:"remote_url,omitempty"`
 	DefaultBranch string                 `protobuf:"bytes,4,opt,name=default_branch,json=defaultBranch,proto3" json:"default_branch,omitempty"`
-	SetupScript   string                 `protobuf:"bytes,5,opt,name=setup_script,json=setupScript,proto3" json:"setup_script,omitempty"`
-	RunScript     string                 `protobuf:"bytes,6,opt,name=run_script,json=runScript,proto3" json:"run_script,omitempty"`
-	SandboxImage  string                 `protobuf:"bytes,7,opt,name=sandbox_image,json=sandboxImage,proto3" json:"sandbox_image,omitempty"`
 	MergeMode     MergeMode              `protobuf:"varint,8,opt,name=merge_mode,json=mergeMode,proto3,enum=hangar.v1.MergeMode" json:"merge_mode,omitempty"`
-	CodeRemote    CodeRemote             `protobuf:"varint,9,opt,name=code_remote,json=codeRemote,proto3,enum=hangar.v1.CodeRemote" json:"code_remote,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -421,39 +365,11 @@ func (x *Project) GetDefaultBranch() string {
 	return ""
 }
 
-func (x *Project) GetSetupScript() string {
-	if x != nil {
-		return x.SetupScript
-	}
-	return ""
-}
-
-func (x *Project) GetRunScript() string {
-	if x != nil {
-		return x.RunScript
-	}
-	return ""
-}
-
-func (x *Project) GetSandboxImage() string {
-	if x != nil {
-		return x.SandboxImage
-	}
-	return ""
-}
-
 func (x *Project) GetMergeMode() MergeMode {
 	if x != nil {
 		return x.MergeMode
 	}
 	return MergeMode_MERGE_MODE_UNSPECIFIED
-}
-
-func (x *Project) GetCodeRemote() CodeRemote {
-	if x != nil {
-		return x.CodeRemote
-	}
-	return CodeRemote_CODE_REMOTE_UNSPECIFIED
 }
 
 func (x *Project) GetCreatedAt() *timestamppb.Timestamp {
@@ -1594,24 +1510,20 @@ var File_hangar_v1_model_proto protoreflect.FileDescriptor
 
 const file_hangar_v1_model_proto_rawDesc = "" +
 	"\n" +
-	"\x15hangar/v1/model.proto\x12\thangar.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x82\x03\n" +
+	"\x15hangar/v1/model.proto\x12\thangar.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb1\x02\n" +
 	"\aProject\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1d\n" +
 	"\n" +
 	"remote_url\x18\x03 \x01(\tR\tremoteUrl\x12%\n" +
-	"\x0edefault_branch\x18\x04 \x01(\tR\rdefaultBranch\x12!\n" +
-	"\fsetup_script\x18\x05 \x01(\tR\vsetupScript\x12\x1d\n" +
+	"\x0edefault_branch\x18\x04 \x01(\tR\rdefaultBranch\x123\n" +
 	"\n" +
-	"run_script\x18\x06 \x01(\tR\trunScript\x12#\n" +
-	"\rsandbox_image\x18\a \x01(\tR\fsandboxImage\x123\n" +
-	"\n" +
-	"merge_mode\x18\b \x01(\x0e2\x14.hangar.v1.MergeModeR\tmergeMode\x126\n" +
-	"\vcode_remote\x18\t \x01(\x0e2\x15.hangar.v1.CodeRemoteR\n" +
-	"codeRemote\x129\n" +
+	"merge_mode\x18\b \x01(\x0e2\x14.hangar.v1.MergeModeR\tmergeMode\x129\n" +
 	"\n" +
 	"created_at\x18\n" +
-	" \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\xf1\x02\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAtJ\x04\b\x05\x10\x06J\x04\b\x06\x10\aJ\x04\b\a\x10\bJ\x04\b\t\x10\n" +
+	"R\fsetup_scriptR\n" +
+	"run_scriptR\rsandbox_imageR\vcode_remote\"\xf1\x02\n" +
 	"\tWorkspace\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
 	"\n" +
@@ -1717,18 +1629,12 @@ const file_hangar_v1_model_proto_rawDesc = "" +
 	"\tMergeMode\x12\x1a\n" +
 	"\x16MERGE_MODE_UNSPECIFIED\x10\x00\x12\x11\n" +
 	"\rMERGE_MODE_PR\x10\x01\x12\x14\n" +
-	"\x10MERGE_MODE_LOCAL\x10\x02*Y\n" +
-	"\n" +
-	"CodeRemote\x12\x1b\n" +
-	"\x17CODE_REMOTE_UNSPECIFIED\x10\x00\x12\x17\n" +
-	"\x13CODE_REMOTE_PROJECT\x10\x01\x12\x15\n" +
-	"\x11CODE_REMOTE_TOWER\x10\x02*\xa8\x01\n" +
+	"\x10MERGE_MODE_LOCAL\x10\x02*\xaa\x01\n" +
 	"\x0fWorkspaceStatus\x12 \n" +
 	"\x1cWORKSPACE_STATUS_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18WORKSPACE_STATUS_CREATED\x10\x01\x12\x1b\n" +
-	"\x17WORKSPACE_STATUS_ACTIVE\x10\x02\x12\x19\n" +
-	"\x15WORKSPACE_STATUS_IDLE\x10\x03\x12\x1d\n" +
-	"\x19WORKSPACE_STATUS_ARCHIVED\x10\x04*\x8c\x01\n" +
+	"\x17WORKSPACE_STATUS_ACTIVE\x10\x02\x12\x1d\n" +
+	"\x19WORKSPACE_STATUS_ARCHIVED\x10\x04\"\x04\b\x03\x10\x03*\x15WORKSPACE_STATUS_IDLE*\x8c\x01\n" +
 	"\n" +
 	"FileStatus\x12\x1b\n" +
 	"\x17FILE_STATUS_UNSPECIFIED\x10\x00\x12\x15\n" +
@@ -1766,61 +1672,59 @@ func file_hangar_v1_model_proto_rawDescGZIP() []byte {
 	return file_hangar_v1_model_proto_rawDescData
 }
 
-var file_hangar_v1_model_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
+var file_hangar_v1_model_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
 var file_hangar_v1_model_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_hangar_v1_model_proto_goTypes = []any{
 	(MergeMode)(0),                // 0: hangar.v1.MergeMode
-	(CodeRemote)(0),               // 1: hangar.v1.CodeRemote
-	(WorkspaceStatus)(0),          // 2: hangar.v1.WorkspaceStatus
-	(FileStatus)(0),               // 3: hangar.v1.FileStatus
-	(ShipErrorReason)(0),          // 4: hangar.v1.ShipErrorReason
-	(Outcome)(0),                  // 5: hangar.v1.Outcome
-	(*Project)(nil),               // 6: hangar.v1.Project
-	(*Workspace)(nil),             // 7: hangar.v1.Workspace
-	(*FileDiff)(nil),              // 8: hangar.v1.FileDiff
-	(*Diff)(nil),                  // 9: hangar.v1.Diff
-	(*ShipErrorDetail)(nil),       // 10: hangar.v1.ShipErrorDetail
-	(*Agent)(nil),                 // 11: hangar.v1.Agent
-	(*Chat)(nil),                  // 12: hangar.v1.Chat
-	(*Event)(nil),                 // 13: hangar.v1.Event
-	(*UserMessage)(nil),           // 14: hangar.v1.UserMessage
-	(*TurnStarted)(nil),           // 15: hangar.v1.TurnStarted
-	(*AgentText)(nil),             // 16: hangar.v1.AgentText
-	(*ToolCall)(nil),              // 17: hangar.v1.ToolCall
-	(*ToolResult)(nil),            // 18: hangar.v1.ToolResult
-	(*Usage)(nil),                 // 19: hangar.v1.Usage
-	(*TurnEnded)(nil),             // 20: hangar.v1.TurnEnded
-	(*timestamppb.Timestamp)(nil), // 21: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),       // 22: google.protobuf.Struct
+	(WorkspaceStatus)(0),          // 1: hangar.v1.WorkspaceStatus
+	(FileStatus)(0),               // 2: hangar.v1.FileStatus
+	(ShipErrorReason)(0),          // 3: hangar.v1.ShipErrorReason
+	(Outcome)(0),                  // 4: hangar.v1.Outcome
+	(*Project)(nil),               // 5: hangar.v1.Project
+	(*Workspace)(nil),             // 6: hangar.v1.Workspace
+	(*FileDiff)(nil),              // 7: hangar.v1.FileDiff
+	(*Diff)(nil),                  // 8: hangar.v1.Diff
+	(*ShipErrorDetail)(nil),       // 9: hangar.v1.ShipErrorDetail
+	(*Agent)(nil),                 // 10: hangar.v1.Agent
+	(*Chat)(nil),                  // 11: hangar.v1.Chat
+	(*Event)(nil),                 // 12: hangar.v1.Event
+	(*UserMessage)(nil),           // 13: hangar.v1.UserMessage
+	(*TurnStarted)(nil),           // 14: hangar.v1.TurnStarted
+	(*AgentText)(nil),             // 15: hangar.v1.AgentText
+	(*ToolCall)(nil),              // 16: hangar.v1.ToolCall
+	(*ToolResult)(nil),            // 17: hangar.v1.ToolResult
+	(*Usage)(nil),                 // 18: hangar.v1.Usage
+	(*TurnEnded)(nil),             // 19: hangar.v1.TurnEnded
+	(*timestamppb.Timestamp)(nil), // 20: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),       // 21: google.protobuf.Struct
 }
 var file_hangar_v1_model_proto_depIdxs = []int32{
 	0,  // 0: hangar.v1.Project.merge_mode:type_name -> hangar.v1.MergeMode
-	1,  // 1: hangar.v1.Project.code_remote:type_name -> hangar.v1.CodeRemote
-	21, // 2: hangar.v1.Project.created_at:type_name -> google.protobuf.Timestamp
-	2,  // 3: hangar.v1.Workspace.status:type_name -> hangar.v1.WorkspaceStatus
-	21, // 4: hangar.v1.Workspace.created_at:type_name -> google.protobuf.Timestamp
-	21, // 5: hangar.v1.Workspace.updated_at:type_name -> google.protobuf.Timestamp
-	3,  // 6: hangar.v1.FileDiff.status:type_name -> hangar.v1.FileStatus
-	8,  // 7: hangar.v1.Diff.files:type_name -> hangar.v1.FileDiff
-	4,  // 8: hangar.v1.ShipErrorDetail.reason:type_name -> hangar.v1.ShipErrorReason
-	11, // 9: hangar.v1.Chat.agent:type_name -> hangar.v1.Agent
-	21, // 10: hangar.v1.Chat.created_at:type_name -> google.protobuf.Timestamp
-	21, // 11: hangar.v1.Event.created_at:type_name -> google.protobuf.Timestamp
-	14, // 12: hangar.v1.Event.user_message:type_name -> hangar.v1.UserMessage
-	15, // 13: hangar.v1.Event.turn_started:type_name -> hangar.v1.TurnStarted
-	16, // 14: hangar.v1.Event.agent_text:type_name -> hangar.v1.AgentText
-	17, // 15: hangar.v1.Event.tool_call:type_name -> hangar.v1.ToolCall
-	18, // 16: hangar.v1.Event.tool_result:type_name -> hangar.v1.ToolResult
-	20, // 17: hangar.v1.Event.turn_ended:type_name -> hangar.v1.TurnEnded
-	11, // 18: hangar.v1.TurnStarted.agent:type_name -> hangar.v1.Agent
-	22, // 19: hangar.v1.ToolCall.input:type_name -> google.protobuf.Struct
-	5,  // 20: hangar.v1.TurnEnded.outcome:type_name -> hangar.v1.Outcome
-	19, // 21: hangar.v1.TurnEnded.usage:type_name -> hangar.v1.Usage
-	22, // [22:22] is the sub-list for method output_type
-	22, // [22:22] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	20, // 1: hangar.v1.Project.created_at:type_name -> google.protobuf.Timestamp
+	1,  // 2: hangar.v1.Workspace.status:type_name -> hangar.v1.WorkspaceStatus
+	20, // 3: hangar.v1.Workspace.created_at:type_name -> google.protobuf.Timestamp
+	20, // 4: hangar.v1.Workspace.updated_at:type_name -> google.protobuf.Timestamp
+	2,  // 5: hangar.v1.FileDiff.status:type_name -> hangar.v1.FileStatus
+	7,  // 6: hangar.v1.Diff.files:type_name -> hangar.v1.FileDiff
+	3,  // 7: hangar.v1.ShipErrorDetail.reason:type_name -> hangar.v1.ShipErrorReason
+	10, // 8: hangar.v1.Chat.agent:type_name -> hangar.v1.Agent
+	20, // 9: hangar.v1.Chat.created_at:type_name -> google.protobuf.Timestamp
+	20, // 10: hangar.v1.Event.created_at:type_name -> google.protobuf.Timestamp
+	13, // 11: hangar.v1.Event.user_message:type_name -> hangar.v1.UserMessage
+	14, // 12: hangar.v1.Event.turn_started:type_name -> hangar.v1.TurnStarted
+	15, // 13: hangar.v1.Event.agent_text:type_name -> hangar.v1.AgentText
+	16, // 14: hangar.v1.Event.tool_call:type_name -> hangar.v1.ToolCall
+	17, // 15: hangar.v1.Event.tool_result:type_name -> hangar.v1.ToolResult
+	19, // 16: hangar.v1.Event.turn_ended:type_name -> hangar.v1.TurnEnded
+	10, // 17: hangar.v1.TurnStarted.agent:type_name -> hangar.v1.Agent
+	21, // 18: hangar.v1.ToolCall.input:type_name -> google.protobuf.Struct
+	4,  // 19: hangar.v1.TurnEnded.outcome:type_name -> hangar.v1.Outcome
+	18, // 20: hangar.v1.TurnEnded.usage:type_name -> hangar.v1.Usage
+	21, // [21:21] is the sub-list for method output_type
+	21, // [21:21] is the sub-list for method input_type
+	21, // [21:21] is the sub-list for extension type_name
+	21, // [21:21] is the sub-list for extension extendee
+	0,  // [0:21] is the sub-list for field type_name
 }
 
 func init() { file_hangar_v1_model_proto_init() }
@@ -1841,7 +1745,7 @@ func file_hangar_v1_model_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_hangar_v1_model_proto_rawDesc), len(file_hangar_v1_model_proto_rawDesc)),
-			NumEnums:      6,
+			NumEnums:      5,
 			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   0,

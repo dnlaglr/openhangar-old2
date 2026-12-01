@@ -9,7 +9,7 @@ export function UserMessage({ message, queued, showAuthor }: Props) {
     >
       {(showAuthor || queued) && (
         <div className="mb-0.5 flex gap-3 text-xs text-muted">
-          {/* TODO: show member names once Tower accounts exist; the author is a member id for now. */}
+          {/* TODO: show member names once accounts exist; the author is a member id for now. */}
           {showAuthor && (
             <span className="max-w-40 truncate" title={message.author}>
               {message.author}

@@ -12,7 +12,7 @@ import (
 )
 
 const getProject = `-- name: GetProject :one
-SELECT id, name, remote_url, default_branch, setup_script, run_script, sandbox_image, merge_mode, code_remote, created_at FROM projects WHERE id = ?
+SELECT id, name, remote_url, default_branch, merge_mode, created_at FROM projects WHERE id = ?
 `
 
 func (q *Queries) GetProject(ctx context.Context, id string) (Project, error) {
@@ -23,11 +23,7 @@ func (q *Queries) GetProject(ctx context.Context, id string) (Project, error) {
 		&i.Name,
 		&i.RemoteUrl,
 		&i.DefaultBranch,
-		&i.SetupScript,
-		&i.RunScript,
-		&i.SandboxImage,
 		&i.MergeMode,
-		&i.CodeRemote,
 		&i.CreatedAt,
 	)
 	return i, err
@@ -35,8 +31,8 @@ func (q *Queries) GetProject(ctx context.Context, id string) (Project, error) {
 
 const insertProject = `-- name: InsertProject :exec
 INSERT INTO projects (
-  id, name, remote_url, default_branch, setup_script, run_script, sandbox_image, merge_mode, code_remote, created_at
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  id, name, remote_url, default_branch, merge_mode, created_at
+) VALUES (?, ?, ?, ?, ?, ?)
 `
 
 type InsertProjectParams struct {
@@ -44,11 +40,7 @@ type InsertProjectParams struct {
 	Name          string
 	RemoteUrl     string
 	DefaultBranch string
-	SetupScript   string
-	RunScript     string
-	SandboxImage  string
 	MergeMode     domain.MergeMode
-	CodeRemote    domain.CodeRemote
 	CreatedAt     int64
 }
 
@@ -58,18 +50,14 @@ func (q *Queries) InsertProject(ctx context.Context, arg InsertProjectParams) er
 		arg.Name,
 		arg.RemoteUrl,
 		arg.DefaultBranch,
-		arg.SetupScript,
-		arg.RunScript,
-		arg.SandboxImage,
 		arg.MergeMode,
-		arg.CodeRemote,
 		arg.CreatedAt,
 	)
 	return err
 }
 
 const listProjects = `-- name: ListProjects :many
-SELECT id, name, remote_url, default_branch, setup_script, run_script, sandbox_image, merge_mode, code_remote, created_at FROM projects ORDER BY created_at, id
+SELECT id, name, remote_url, default_branch, merge_mode, created_at FROM projects ORDER BY created_at, id
 `
 
 func (q *Queries) ListProjects(ctx context.Context) ([]Project, error) {
@@ -86,11 +74,7 @@ func (q *Queries) ListProjects(ctx context.Context) ([]Project, error) {
 			&i.Name,
 			&i.RemoteUrl,
 			&i.DefaultBranch,
-			&i.SetupScript,
-			&i.RunScript,
-			&i.SandboxImage,
 			&i.MergeMode,
-			&i.CodeRemote,
 			&i.CreatedAt,
 		); err != nil {
 			return nil, err

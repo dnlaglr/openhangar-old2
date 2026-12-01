@@ -11,7 +11,5 @@ sql:
         overrides:
           - column: projects.merge_mode
             go_type: github.com/dnlaglr/openhangar/backend/internal/engine/domain.MergeMode
-          - column: projects.code_remote
-            go_type: github.com/dnlaglr/openhangar/backend/internal/engine/domain.CodeRemote
           - column: workspaces.status
             go_type: github.com/dnlaglr/openhangar/backend/internal/engine/domain.WorkspaceStatus

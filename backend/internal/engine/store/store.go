@@ -29,7 +29,7 @@ type Store struct {
 }
 
 func Open(ctx context.Context, path string) (*Store, error) {
-	dsn := path + "?_txlock=immediate&_pragma=foreign_keys(1)&_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)"
+	dsn := path + "?_txlock=immediate&_pragma=foreign_keys(1)&_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)&_pragma=synchronous(NORMAL)"
 	conn, err := sql.Open("sqlite", dsn)
 	if err != nil {
 		return nil, err
@@ -74,7 +74,7 @@ func (s *Store) MachineID() string {
 	return s.machineID
 }
 
-// MemberID identifies the local member until Tower accounts exist; it authors this machine's user messages.
+// MemberID identifies the local member; it authors this machine's user messages.
 func (s *Store) MemberID() string {
 	return s.memberID
 }

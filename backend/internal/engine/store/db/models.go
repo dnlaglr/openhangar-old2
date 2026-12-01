@@ -40,11 +40,7 @@ type Project struct {
 	Name          string
 	RemoteUrl     string
 	DefaultBranch string
-	SetupScript   string
-	RunScript     string
-	SandboxImage  string
 	MergeMode     domain.MergeMode
-	CodeRemote    domain.CodeRemote
 	CreatedAt     int64
 }
 

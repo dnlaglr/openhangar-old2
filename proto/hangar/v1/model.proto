@@ -11,30 +11,25 @@ enum MergeMode {
   MERGE_MODE_LOCAL = 2;
 }
 
-enum CodeRemote {
-  CODE_REMOTE_UNSPECIFIED = 0;
-  CODE_REMOTE_PROJECT = 1;
-  CODE_REMOTE_TOWER = 2;
-}
-
 message Project {
+  reserved 5, 6, 7, 9;
+  reserved "setup_script", "run_script", "sandbox_image", "code_remote";
+
   string id = 1;
   string name = 2;
   string remote_url = 3;
   string default_branch = 4;
-  string setup_script = 5;
-  string run_script = 6;
-  string sandbox_image = 7;
   MergeMode merge_mode = 8;
-  CodeRemote code_remote = 9;
   google.protobuf.Timestamp created_at = 10;
 }
 
 enum WorkspaceStatus {
+  reserved 3;
+  reserved "WORKSPACE_STATUS_IDLE";
+
   WORKSPACE_STATUS_UNSPECIFIED = 0;
   WORKSPACE_STATUS_CREATED = 1;
   WORKSPACE_STATUS_ACTIVE = 2;
-  WORKSPACE_STATUS_IDLE = 3;
   WORKSPACE_STATUS_ARCHIVED = 4;
 }
 
