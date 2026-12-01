@@ -4,6 +4,7 @@ import type { Workspace } from "@openhangar/protocol/v1/model";
 import { useEffect } from "react";
 import { ChatPane } from "../../chat/components/ChatPane";
 import { useNavigation } from "../../layout/hooks/useNavigation";
+import { TerminalBanners, TerminalPanel } from "../../terminal/components/TerminalPanel";
 
 export function WorkspaceView({ workspace }: { workspace: Workspace }) {
   const { nav, openChat } = useNavigation();
@@ -17,5 +18,11 @@ export function WorkspaceView({ workspace }: { workspace: Workspace }) {
     if (!active && fallback) openChat(workspace.projectId, workspace.id, fallback.id);
   }, [active, fallback, openChat, workspace]);
 
-  return active && <ChatPane key={active.id} chat={active} />;
+  return (
+    <>
+      <TerminalBanners workspace={workspace} />
+      {active ? <ChatPane key={active.id} chat={active} /> : <div className="flex-1" />}
+      <TerminalPanel workspace={workspace} />
+    </>
+  );
 }
