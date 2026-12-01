@@ -73,6 +73,23 @@ describe("watchChat", () => {
     expect(requests).toEqual(["", "e2"]);
   });
 
+  it("delivers transient events without resuming after them", async () => {
+    const { client, requests } = engine(
+      async function* () {
+        yield event("e1");
+        yield event("");
+        throw unavailable();
+      },
+      async function* () {
+        yield event("e2");
+      },
+    );
+
+    await watch(client, { stopAfter: 3 }).done;
+
+    expect(requests).toEqual(["", "e1"]);
+  });
+
   it("starts from the given event so a remounted view can resume", async () => {
     const { client, requests } = engine(async function* () {
       yield event("e9");

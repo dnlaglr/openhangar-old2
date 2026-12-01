@@ -41,7 +41,7 @@ export async function watchChat(client: ChatSubscriber, chatId: string, options:
         if (signal.aborted) return;
         live();
         if (!event) continue;
-        after = event.id;
+        if (event.id) after = event.id;
         onEvent(event);
       }
     } catch (err) {

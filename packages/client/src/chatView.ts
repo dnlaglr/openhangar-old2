@@ -1,6 +1,6 @@
 import type { JsonObject } from "@bufbuild/protobuf";
 import { timestampDate } from "@bufbuild/protobuf/wkt";
-import type { Event, Outcome, Usage } from "@openhangar/protocol/v1/model";
+import type { Event, Outcome, PermissionOption, Usage } from "@openhangar/protocol/v1/model";
 
 export type UserMessage = { id: string; author: string; text: string; at?: Date };
 
@@ -12,11 +12,31 @@ export type ToolCall = {
   result?: { output: string; isError: boolean };
 };
 
-export type TurnItem = { kind: "text"; id: string; text: string } | { kind: "tools"; id: string; calls: ToolCall[] };
+export type Permission = {
+  requestId: string;
+  title: string;
+  options: PermissionOption[];
+  // Unset while the agent waits; optionId is empty when the request was cancelled.
+  resolved?: { optionId: string; auto: boolean };
+};
+
+export type TurnItem =
+  | { kind: "text"; id: string; text: string }
+  | { kind: "tools"; id: string; calls: ToolCall[] }
+  | { kind: "permission"; id: string; permission: Permission }
+  | { kind: "notice"; id: string; text: string };
 
 export type TurnEnd = { outcome: Outcome; error: string; durationMs: number; usage?: Usage; costUsd: number };
 
-export type Turn = { id: string; messages: UserMessage[]; items: TurnItem[]; startedAt?: Date; end?: TurnEnd };
+// streaming is the text of the agent message in progress, until its agentText event replaces it.
+export type Turn = {
+  id: string;
+  messages: UserMessage[];
+  items: TurnItem[];
+  streaming?: string;
+  startedAt?: Date;
+  end?: TurnEnd;
+};
 
 export type ChatView = {
   turns: Turn[];
@@ -35,7 +55,8 @@ export function foldChat(events: Iterable<Event>, view: ChatView = emptyChat): C
 }
 
 export function applyEvent(view: ChatView, e: Event): ChatView {
-  const next = { ...view, lastEventId: e.id };
+  // Transient events have no id and must not move the resume point.
+  const next = e.id ? { ...view, lastEventId: e.id } : view;
   const at = e.createdAt && timestampDate(e.createdAt);
   const { payload } = e;
 
@@ -59,7 +80,28 @@ export function applyEvent(view: ChatView, e: Event): ChatView {
     }
     case "agentText": {
       const { turnId, text } = payload.value;
-      return updateTurn(next, turnId, (t) => ({ ...t, items: [...t.items, { kind: "text", id: e.id, text }] }));
+      return updateTurn(next, turnId, (t) => ({
+        ...t,
+        streaming: undefined,
+        items: [...t.items, { kind: "text", id: e.id, text }],
+      }));
+    }
+    case "agentTextDelta": {
+      const { turnId, text } = payload.value;
+      return updateTurn(next, turnId, (t) => ({ ...t, streaming: (t.streaming ?? "") + text }));
+    }
+    case "notice": {
+      const { turnId, text } = payload.value;
+      return updateTurn(next, turnId, (t) => ({ ...t, items: [...t.items, { kind: "notice", id: e.id, text }] }));
+    }
+    case "permissionRequested": {
+      const { turnId, requestId, title, options } = payload.value;
+      const item: TurnItem = { kind: "permission", id: e.id, permission: { requestId, title, options } };
+      return updateTurn(next, turnId, (t) => ({ ...t, items: [...t.items, item] }));
+    }
+    case "permissionResolved": {
+      const { turnId, requestId, optionId, auto } = payload.value;
+      return updateTurn(next, turnId, (t) => resolvePermission(t, requestId, { optionId, auto }));
     }
     case "toolCall": {
       const { turnId, callId, parentCallId, name, input } = payload.value;
@@ -72,7 +114,7 @@ export function applyEvent(view: ChatView, e: Event): ChatView {
     case "turnEnded": {
       const { turnId, outcome, error, durationMs, usage, costUsd } = payload.value;
       const end = { outcome, error, durationMs: Number(durationMs), usage, costUsd };
-      return updateTurn(next, turnId, (t) => ({ ...t, end }));
+      return updateTurn(next, turnId, (t) => ({ ...t, streaming: undefined, end }));
     }
     default:
       return next;
@@ -113,4 +155,12 @@ function setResult(turn: Turn, callId: string, result: ToolCall["result"]): Turn
   const calls = group.calls.map((c) => (c.id === callId ? { ...c, result } : c));
 
   return { ...turn, items: turn.items.with(i, { ...group, calls }) };
+}
+
+function resolvePermission(turn: Turn, requestId: string, resolved: Permission["resolved"]): Turn {
+  const i = turn.items.findLastIndex((item) => item.kind === "permission" && item.permission.requestId === requestId);
+  const item = turn.items[i];
+  if (item?.kind !== "permission") return turn;
+
+  return { ...turn, items: turn.items.with(i, { ...item, permission: { ...item.permission, resolved } }) };
 }

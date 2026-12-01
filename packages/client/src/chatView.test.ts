@@ -158,4 +158,48 @@ describe("foldChat", () => {
     expect(before).toEqual(snapshot);
     expect(applyEvent(emptyChat, log[0])).not.toBe(emptyChat);
   });
+
+  it("streams deltas into the running message without moving the resume point, then stores the message", () => {
+    const delta = (value: string) => ev("", { case: "agentTextDelta", value: { turnId: "t1", text: value } });
+    const streaming = foldChat([user("u1", "hi"), started("s1", "t1", ["u1"]), delta("Hel"), delta("lo")]);
+
+    expect(streaming.turns[0].streaming).toBe("Hello");
+    expect(streaming.lastEventId).toBe("s1");
+
+    const stored = applyEvent(streaming, text("a1", "t1", "Hello"));
+    expect(stored.turns[0].streaming).toBeUndefined();
+    expect(stored.turns[0].items).toEqual([{ kind: "text", id: "a1", text: "Hello" }]);
+  });
+
+  it("shows a permission request with the agent's options until it is resolved", () => {
+    const options = [
+      { id: "allow", name: "Allow", kind: "allow_once" },
+      { id: "reject", name: "Reject", kind: "reject_once" },
+    ];
+    const asked = foldChat([
+      user("u1", "go"),
+      started("s1", "t1", ["u1"]),
+      ev("p1", { case: "permissionRequested", value: { turnId: "t1", requestId: "r1", title: "Run ls", options } }),
+    ]);
+    const item = asked.turns[0].items[0];
+    expect(item.kind === "permission" && item.permission).toMatchObject({ requestId: "r1", title: "Run ls" });
+    expect(item.kind === "permission" && item.permission.resolved).toBeUndefined();
+
+    const resolved = applyEvent(
+      asked,
+      ev("p2", { case: "permissionResolved", value: { turnId: "t1", requestId: "r1", optionId: "allow" } }),
+    );
+    const done = resolved.turns[0].items[0];
+    expect(done.kind === "permission" && done.permission.resolved).toEqual({ optionId: "allow", auto: false });
+  });
+
+  it("adds notices to the turn", () => {
+    const view = foldChat([
+      user("u1", "go"),
+      started("s1", "t1", ["u1"]),
+      ev("n1", { case: "notice", value: { turnId: "t1", text: "New session" } }),
+    ]);
+
+    expect(view.turns[0].items).toEqual([{ kind: "notice", id: "n1", text: "New session" }]);
+  });
 });
