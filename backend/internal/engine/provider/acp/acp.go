@@ -114,6 +114,11 @@ func (p Provider) turn(ctx context.Context, conn *acp.ClientSideConnection, t *t
 	}
 
 	res.Usage, res.CostUSD = t.usage(resp.Usage)
+	if string(id) == req.SessionID {
+		// TODO: ACP reports the session's cumulative cost, and a loaded session does not replay the earlier total, so a
+		// resumed turn's own cost is unknown until the chat keeps the previous total.
+		res.CostUSD = 0
+	}
 	switch resp.StopReason {
 	case acp.StopReasonEndTurn, acp.StopReasonCancelled:
 		return res, nil
