@@ -91,3 +91,19 @@ func TestKillStopsBackgroundChildren(t *testing.T) {
 		t.Fatal("killed process exited cleanly")
 	}
 }
+
+func TestExecSetsWorkspaceEnv(t *testing.T) {
+	rt := Runtime{Root: t.TempDir()}
+	spec := sandbox.Spec{WorkspaceID: "w1", RepoDir: "/repos/p1.git", Name: "Fix login", PortBase: 40010}
+	if err := os.MkdirAll(rt.Dir(spec.WorkspaceID), 0o755); err != nil {
+		t.Fatal(err)
+	}
+
+	out, err := sandbox.Output(t.Context(), rt, spec, sandbox.Cmd{Name: "sh", Args: []string{"-c", `echo "$HANGAR_PORT|$HANGAR_WORKSPACE_PATH|$HANGAR_WORKSPACE_NAME|$HANGAR_ROOT_PATH"`}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := "40010|" + rt.Dir("w1") + "|Fix login|/repos/p1.git"; out != want {
+		t.Fatalf("env = %q, want %q", out, want)
+	}
+}

@@ -9,8 +9,9 @@ import (
 	"github.com/dnlaglr/openhangar/backend/internal/engine/store/db"
 )
 
-func (s *Store) CreateWorkspace(ctx context.Context, w domain.Workspace) error {
-	return s.q.InsertWorkspace(ctx, db.InsertWorkspaceParams{
+// CreateWorkspace inserts w with the lowest free block of ports and returns it with PortBase set.
+func (s *Store) CreateWorkspace(ctx context.Context, w domain.Workspace) (domain.Workspace, error) {
+	port, err := s.q.InsertWorkspace(ctx, db.InsertWorkspaceParams{
 		ID:        w.ID,
 		ProjectID: w.ProjectID,
 		Name:      w.Name,
@@ -19,6 +20,9 @@ func (s *Store) CreateWorkspace(ctx context.Context, w domain.Workspace) error {
 		CreatedAt: w.CreatedAt.UnixMilli(),
 		UpdatedAt: w.UpdatedAt.UnixMilli(),
 	})
+	w.PortBase = int(port)
+
+	return w, err
 }
 
 func (s *Store) Workspace(ctx context.Context, id string) (domain.Workspace, error) {
@@ -51,6 +55,7 @@ func workspaceFromRow(row db.Workspace) domain.Workspace {
 		Status:         row.Status,
 		PullRequestURL: row.PullRequestUrl,
 		MergeCommit:    row.MergeCommit,
+		PortBase:       int(row.PortBase),
 		CreatedAt:      fromMillis(row.CreatedAt),
 		UpdatedAt:      fromMillis(row.UpdatedAt),
 	}

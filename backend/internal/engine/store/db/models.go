@@ -54,4 +54,5 @@ type Workspace struct {
 	UpdatedAt      int64
 	PullRequestUrl string
 	MergeCommit    string
+	PortBase       int64
 }

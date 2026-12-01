@@ -45,7 +45,7 @@ func (s Service) Create(ctx context.Context, projectID, name string, agent domai
 	}
 
 	chat := domain.Chat{ID: domain.NewID(), WorkspaceID: w.ID, Title: name, Agent: agent, CreatedAt: now}
-	if err := s.provision(ctx, p, w, chat); err != nil {
+	if w, err = s.provision(ctx, p, w, chat); err != nil {
 		return domain.Workspace{}, domain.Chat{}, err
 	}
 
@@ -54,7 +54,7 @@ func (s Service) Create(ctx context.Context, projectID, name string, agent domai
 	return w, chat, nil
 }
 
-func (s Service) provision(ctx context.Context, p domain.Project, w domain.Workspace, chat domain.Chat) (err error) {
+func (s Service) provision(ctx context.Context, p domain.Project, w domain.Workspace, chat domain.Chat) (_ domain.Workspace, err error) {
 	var undo []func(context.Context) error
 	defer func() {
 		if err == nil {
@@ -65,24 +65,23 @@ func (s Service) provision(ctx context.Context, p domain.Project, w domain.Works
 			err = errors.Join(err, fn(cleanupCtx))
 		}
 	}()
-	spec := s.spec(w)
-
-	if err = s.Store.CreateWorkspace(ctx, w); err != nil {
-		return err
+	if w, err = s.Store.CreateWorkspace(ctx, w); err != nil {
+		return w, err
 	}
+	spec := s.spec(w)
 	undo = append(undo, func(ctx context.Context) error { return s.Store.DeleteWorkspace(ctx, w.ID) })
 
 	if err = s.Repos.CreateBranch(ctx, p.ID, w.Branch(), p.DefaultBranch); err != nil {
-		return err
+		return w, err
 	}
 	undo = append(undo, func(ctx context.Context) error { return s.Repos.DeleteBranch(ctx, p.ID, w.Branch()) })
 
 	if err = s.Runtime.Create(ctx, spec); err != nil {
-		return err
+		return w, err
 	}
 	undo = append(undo, func(ctx context.Context) error { return s.Runtime.Destroy(ctx, spec) })
 
-	return s.Store.InTx(ctx, func(tx *store.Store) error {
+	return w, s.Store.InTx(ctx, func(tx *store.Store) error {
 		if err := tx.SetWorkspaceStatus(ctx, w.ID, domain.WorkspaceCreated, domain.WorkspaceActive, w.UpdatedAt); err != nil {
 			return err
 		}

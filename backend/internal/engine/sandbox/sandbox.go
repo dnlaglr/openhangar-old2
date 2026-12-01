@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"io"
+	"strconv"
 	"strings"
 
 	"github.com/dnlaglr/openhangar/backend/internal/engine/domain"
@@ -13,10 +14,22 @@ type Spec struct {
 	WorkspaceID string
 	RepoDir     string
 	Branch      string
+	Name        string
+	PortBase    int
 }
 
 func NewSpec(w domain.Workspace, repoDir string) Spec {
-	return Spec{WorkspaceID: w.ID, RepoDir: repoDir, Branch: w.Branch()}
+	return Spec{WorkspaceID: w.ID, RepoDir: repoDir, Branch: w.Branch(), Name: w.Name, PortBase: w.PortBase}
+}
+
+// Env is what every process in the workspace gets: agents, terminals and lifecycle scripts. dir is the worktree.
+func (s Spec) Env(dir string) []string {
+	return []string{
+		"HANGAR_PORT=" + strconv.Itoa(s.PortBase),
+		"HANGAR_WORKSPACE_PATH=" + dir,
+		"HANGAR_WORKSPACE_NAME=" + s.Name,
+		"HANGAR_ROOT_PATH=" + s.RepoDir,
+	}
 }
 
 type Cmd struct {

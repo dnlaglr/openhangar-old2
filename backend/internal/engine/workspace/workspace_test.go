@@ -131,7 +131,7 @@ func TestReconcileRemovesHalfCreatedWorkspace(t *testing.T) {
 
 	now := domain.Now()
 	w := domain.Workspace{ID: domain.NewID(), ProjectID: e.project.ID, Name: "Crashed", Slug: "crashed", Status: domain.WorkspaceCreated, CreatedAt: now, UpdatedAt: now}
-	if err := e.svc.Store.CreateWorkspace(ctx, w); err != nil {
+	if _, err := e.svc.Store.CreateWorkspace(ctx, w); err != nil {
 		t.Fatal(err)
 	}
 	if err := e.svc.Repos.CreateBranch(ctx, e.project.ID, w.Branch(), e.project.DefaultBranch); err != nil {
