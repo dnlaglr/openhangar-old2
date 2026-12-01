@@ -715,10 +715,13 @@ func (x *ShipErrorDetail) GetPaths() []string {
 }
 
 type Agent struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Provider      string                 `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
-	Model         string                 `protobuf:"bytes,2,opt,name=model,proto3" json:"model,omitempty"`
-	Effort        string                 `protobuf:"bytes,3,opt,name=effort,proto3" json:"effort,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Provider string                 `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
+	Model    string                 `protobuf:"bytes,2,opt,name=model,proto3" json:"model,omitempty"`
+	Effort   string                 `protobuf:"bytes,3,opt,name=effort,proto3" json:"effort,omitempty"`
+	Mode     string                 `protobuf:"bytes,4,opt,name=mode,proto3" json:"mode,omitempty"`
+	// Answers permission requests without asking, but only when the engine runs agents in an isolated runtime.
+	AutoApprove   bool `protobuf:"varint,5,opt,name=auto_approve,json=autoApprove,proto3" json:"auto_approve,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -772,6 +775,20 @@ func (x *Agent) GetEffort() string {
 		return x.Effort
 	}
 	return ""
+}
+
+func (x *Agent) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *Agent) GetAutoApprove() bool {
+	if x != nil {
+		return x.AutoApprove
+	}
+	return false
 }
 
 type Chat struct {
@@ -868,6 +885,10 @@ type Event struct {
 	//	*Event_ToolCall
 	//	*Event_ToolResult
 	//	*Event_TurnEnded
+	//	*Event_PermissionRequested
+	//	*Event_PermissionResolved
+	//	*Event_Notice
+	//	*Event_AgentTextDelta
 	Payload       isEvent_Payload `protobuf_oneof:"payload"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1006,6 +1027,42 @@ func (x *Event) GetTurnEnded() *TurnEnded {
 	return nil
 }
 
+func (x *Event) GetPermissionRequested() *PermissionRequested {
+	if x != nil {
+		if x, ok := x.Payload.(*Event_PermissionRequested); ok {
+			return x.PermissionRequested
+		}
+	}
+	return nil
+}
+
+func (x *Event) GetPermissionResolved() *PermissionResolved {
+	if x != nil {
+		if x, ok := x.Payload.(*Event_PermissionResolved); ok {
+			return x.PermissionResolved
+		}
+	}
+	return nil
+}
+
+func (x *Event) GetNotice() *Notice {
+	if x != nil {
+		if x, ok := x.Payload.(*Event_Notice); ok {
+			return x.Notice
+		}
+	}
+	return nil
+}
+
+func (x *Event) GetAgentTextDelta() *AgentTextDelta {
+	if x != nil {
+		if x, ok := x.Payload.(*Event_AgentTextDelta); ok {
+			return x.AgentTextDelta
+		}
+	}
+	return nil
+}
+
 type isEvent_Payload interface {
 	isEvent_Payload()
 }
@@ -1034,6 +1091,23 @@ type Event_TurnEnded struct {
 	TurnEnded *TurnEnded `protobuf:"bytes,15,opt,name=turn_ended,json=turnEnded,proto3,oneof"`
 }
 
+type Event_PermissionRequested struct {
+	PermissionRequested *PermissionRequested `protobuf:"bytes,16,opt,name=permission_requested,json=permissionRequested,proto3,oneof"`
+}
+
+type Event_PermissionResolved struct {
+	PermissionResolved *PermissionResolved `protobuf:"bytes,17,opt,name=permission_resolved,json=permissionResolved,proto3,oneof"`
+}
+
+type Event_Notice struct {
+	Notice *Notice `protobuf:"bytes,18,opt,name=notice,proto3,oneof"`
+}
+
+type Event_AgentTextDelta struct {
+	// Transient: sent live only, never replayed, and its event has no id.
+	AgentTextDelta *AgentTextDelta `protobuf:"bytes,19,opt,name=agent_text_delta,json=agentTextDelta,proto3,oneof"`
+}
+
 func (*Event_UserMessage) isEvent_Payload() {}
 
 func (*Event_TurnStarted) isEvent_Payload() {}
@@ -1045,6 +1119,14 @@ func (*Event_ToolCall) isEvent_Payload() {}
 func (*Event_ToolResult) isEvent_Payload() {}
 
 func (*Event_TurnEnded) isEvent_Payload() {}
+
+func (*Event_PermissionRequested) isEvent_Payload() {}
+
+func (*Event_PermissionResolved) isEvent_Payload() {}
+
+func (*Event_Notice) isEvent_Payload() {}
+
+func (*Event_AgentTextDelta) isEvent_Payload() {}
 
 type UserMessage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1506,6 +1588,316 @@ func (x *TurnEnded) GetCommit() string {
 	return ""
 }
 
+type AgentTextDelta struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TurnId        string                 `protobuf:"bytes,1,opt,name=turn_id,json=turnId,proto3" json:"turn_id,omitempty"`
+	Text          string                 `protobuf:"bytes,2,opt,name=text,proto3" json:"text,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentTextDelta) Reset() {
+	*x = AgentTextDelta{}
+	mi := &file_hangar_v1_model_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentTextDelta) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentTextDelta) ProtoMessage() {}
+
+func (x *AgentTextDelta) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_model_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentTextDelta.ProtoReflect.Descriptor instead.
+func (*AgentTextDelta) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *AgentTextDelta) GetTurnId() string {
+	if x != nil {
+		return x.TurnId
+	}
+	return ""
+}
+
+func (x *AgentTextDelta) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+type PermissionOption struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name  string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// The agent's kind for the option: allow_once, allow_always, reject_once or reject_always.
+	Kind          string `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PermissionOption) Reset() {
+	*x = PermissionOption{}
+	mi := &file_hangar_v1_model_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PermissionOption) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PermissionOption) ProtoMessage() {}
+
+func (x *PermissionOption) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_model_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PermissionOption.ProtoReflect.Descriptor instead.
+func (*PermissionOption) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *PermissionOption) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *PermissionOption) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *PermissionOption) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+type PermissionRequested struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TurnId        string                 `protobuf:"bytes,1,opt,name=turn_id,json=turnId,proto3" json:"turn_id,omitempty"`
+	RequestId     string                 `protobuf:"bytes,2,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	CallId        string                 `protobuf:"bytes,3,opt,name=call_id,json=callId,proto3" json:"call_id,omitempty"`
+	Title         string                 `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
+	Options       []*PermissionOption    `protobuf:"bytes,5,rep,name=options,proto3" json:"options,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PermissionRequested) Reset() {
+	*x = PermissionRequested{}
+	mi := &file_hangar_v1_model_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PermissionRequested) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PermissionRequested) ProtoMessage() {}
+
+func (x *PermissionRequested) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_model_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PermissionRequested.ProtoReflect.Descriptor instead.
+func (*PermissionRequested) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *PermissionRequested) GetTurnId() string {
+	if x != nil {
+		return x.TurnId
+	}
+	return ""
+}
+
+func (x *PermissionRequested) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *PermissionRequested) GetCallId() string {
+	if x != nil {
+		return x.CallId
+	}
+	return ""
+}
+
+func (x *PermissionRequested) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *PermissionRequested) GetOptions() []*PermissionOption {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
+type PermissionResolved struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	TurnId    string                 `protobuf:"bytes,1,opt,name=turn_id,json=turnId,proto3" json:"turn_id,omitempty"`
+	RequestId string                 `protobuf:"bytes,2,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	// Empty when the request was cancelled.
+	OptionId      string `protobuf:"bytes,3,opt,name=option_id,json=optionId,proto3" json:"option_id,omitempty"`
+	Auto          bool   `protobuf:"varint,4,opt,name=auto,proto3" json:"auto,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PermissionResolved) Reset() {
+	*x = PermissionResolved{}
+	mi := &file_hangar_v1_model_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PermissionResolved) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PermissionResolved) ProtoMessage() {}
+
+func (x *PermissionResolved) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_model_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PermissionResolved.ProtoReflect.Descriptor instead.
+func (*PermissionResolved) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *PermissionResolved) GetTurnId() string {
+	if x != nil {
+		return x.TurnId
+	}
+	return ""
+}
+
+func (x *PermissionResolved) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *PermissionResolved) GetOptionId() string {
+	if x != nil {
+		return x.OptionId
+	}
+	return ""
+}
+
+func (x *PermissionResolved) GetAuto() bool {
+	if x != nil {
+		return x.Auto
+	}
+	return false
+}
+
+type Notice struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TurnId        string                 `protobuf:"bytes,1,opt,name=turn_id,json=turnId,proto3" json:"turn_id,omitempty"`
+	Text          string                 `protobuf:"bytes,2,opt,name=text,proto3" json:"text,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Notice) Reset() {
+	*x = Notice{}
+	mi := &file_hangar_v1_model_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Notice) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Notice) ProtoMessage() {}
+
+func (x *Notice) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_model_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Notice.ProtoReflect.Descriptor instead.
+func (*Notice) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_model_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *Notice) GetTurnId() string {
+	if x != nil {
+		return x.TurnId
+	}
+	return ""
+}
+
+func (x *Notice) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
 var File_hangar_v1_model_proto protoreflect.FileDescriptor
 
 const file_hangar_v1_model_proto_rawDesc = "" +
@@ -1557,18 +1949,20 @@ const file_hangar_v1_model_proto_rawDesc = "" +
 	"\x05files\x18\x04 \x03(\v2\x13.hangar.v1.FileDiffR\x05files\"[\n" +
 	"\x0fShipErrorDetail\x122\n" +
 	"\x06reason\x18\x01 \x01(\x0e2\x1a.hangar.v1.ShipErrorReasonR\x06reason\x12\x14\n" +
-	"\x05paths\x18\x02 \x03(\tR\x05paths\"Q\n" +
+	"\x05paths\x18\x02 \x03(\tR\x05paths\"\x88\x01\n" +
 	"\x05Agent\x12\x1a\n" +
 	"\bprovider\x18\x01 \x01(\tR\bprovider\x12\x14\n" +
 	"\x05model\x18\x02 \x01(\tR\x05model\x12\x16\n" +
-	"\x06effort\x18\x03 \x01(\tR\x06effort\"\xb2\x01\n" +
+	"\x06effort\x18\x03 \x01(\tR\x06effort\x12\x12\n" +
+	"\x04mode\x18\x04 \x01(\tR\x04mode\x12!\n" +
+	"\fauto_approve\x18\x05 \x01(\bR\vautoApprove\"\xb2\x01\n" +
 	"\x04Chat\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\fworkspace_id\x18\x02 \x01(\tR\vworkspaceId\x12\x14\n" +
 	"\x05title\x18\x03 \x01(\tR\x05title\x12&\n" +
 	"\x05agent\x18\x04 \x01(\v2\x10.hangar.v1.AgentR\x05agent\x129\n" +
 	"\n" +
-	"created_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\xa2\x04\n" +
+	"created_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\xbd\x06\n" +
 	"\x05Event\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x15\n" +
@@ -1587,7 +1981,11 @@ const file_hangar_v1_model_proto_rawDesc = "" +
 	"\vtool_result\x18\x0e \x01(\v2\x15.hangar.v1.ToolResultH\x00R\n" +
 	"toolResult\x125\n" +
 	"\n" +
-	"turn_ended\x18\x0f \x01(\v2\x14.hangar.v1.TurnEndedH\x00R\tturnEndedB\t\n" +
+	"turn_ended\x18\x0f \x01(\v2\x14.hangar.v1.TurnEndedH\x00R\tturnEnded\x12S\n" +
+	"\x14permission_requested\x18\x10 \x01(\v2\x1e.hangar.v1.PermissionRequestedH\x00R\x13permissionRequested\x12P\n" +
+	"\x13permission_resolved\x18\x11 \x01(\v2\x1d.hangar.v1.PermissionResolvedH\x00R\x12permissionResolved\x12+\n" +
+	"\x06notice\x18\x12 \x01(\v2\x11.hangar.v1.NoticeH\x00R\x06notice\x12E\n" +
+	"\x10agent_text_delta\x18\x13 \x01(\v2\x19.hangar.v1.AgentTextDeltaH\x00R\x0eagentTextDeltaB\t\n" +
 	"\apayloadB\x06\n" +
 	"\x04_seq\"!\n" +
 	"\vUserMessage\x12\x12\n" +
@@ -1625,7 +2023,30 @@ const file_hangar_v1_model_proto_rawDesc = "" +
 	"durationMs\x12&\n" +
 	"\x05usage\x18\x05 \x01(\v2\x10.hangar.v1.UsageR\x05usage\x12\x19\n" +
 	"\bcost_usd\x18\x06 \x01(\x01R\acostUsd\x12\x16\n" +
-	"\x06commit\x18\a \x01(\tR\x06commit*P\n" +
+	"\x06commit\x18\a \x01(\tR\x06commit\"=\n" +
+	"\x0eAgentTextDelta\x12\x17\n" +
+	"\aturn_id\x18\x01 \x01(\tR\x06turnId\x12\x12\n" +
+	"\x04text\x18\x02 \x01(\tR\x04text\"J\n" +
+	"\x10PermissionOption\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
+	"\x04kind\x18\x03 \x01(\tR\x04kind\"\xb3\x01\n" +
+	"\x13PermissionRequested\x12\x17\n" +
+	"\aturn_id\x18\x01 \x01(\tR\x06turnId\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x02 \x01(\tR\trequestId\x12\x17\n" +
+	"\acall_id\x18\x03 \x01(\tR\x06callId\x12\x14\n" +
+	"\x05title\x18\x04 \x01(\tR\x05title\x125\n" +
+	"\aoptions\x18\x05 \x03(\v2\x1b.hangar.v1.PermissionOptionR\aoptions\"}\n" +
+	"\x12PermissionResolved\x12\x17\n" +
+	"\aturn_id\x18\x01 \x01(\tR\x06turnId\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x02 \x01(\tR\trequestId\x12\x1b\n" +
+	"\toption_id\x18\x03 \x01(\tR\boptionId\x12\x12\n" +
+	"\x04auto\x18\x04 \x01(\bR\x04auto\"5\n" +
+	"\x06Notice\x12\x17\n" +
+	"\aturn_id\x18\x01 \x01(\tR\x06turnId\x12\x12\n" +
+	"\x04text\x18\x02 \x01(\tR\x04text*P\n" +
 	"\tMergeMode\x12\x1a\n" +
 	"\x16MERGE_MODE_UNSPECIFIED\x10\x00\x12\x11\n" +
 	"\rMERGE_MODE_PR\x10\x01\x12\x14\n" +
@@ -1673,7 +2094,7 @@ func file_hangar_v1_model_proto_rawDescGZIP() []byte {
 }
 
 var file_hangar_v1_model_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
-var file_hangar_v1_model_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_hangar_v1_model_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_hangar_v1_model_proto_goTypes = []any{
 	(MergeMode)(0),                // 0: hangar.v1.MergeMode
 	(WorkspaceStatus)(0),          // 1: hangar.v1.WorkspaceStatus
@@ -1695,36 +2116,46 @@ var file_hangar_v1_model_proto_goTypes = []any{
 	(*ToolResult)(nil),            // 17: hangar.v1.ToolResult
 	(*Usage)(nil),                 // 18: hangar.v1.Usage
 	(*TurnEnded)(nil),             // 19: hangar.v1.TurnEnded
-	(*timestamppb.Timestamp)(nil), // 20: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),       // 21: google.protobuf.Struct
+	(*AgentTextDelta)(nil),        // 20: hangar.v1.AgentTextDelta
+	(*PermissionOption)(nil),      // 21: hangar.v1.PermissionOption
+	(*PermissionRequested)(nil),   // 22: hangar.v1.PermissionRequested
+	(*PermissionResolved)(nil),    // 23: hangar.v1.PermissionResolved
+	(*Notice)(nil),                // 24: hangar.v1.Notice
+	(*timestamppb.Timestamp)(nil), // 25: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),       // 26: google.protobuf.Struct
 }
 var file_hangar_v1_model_proto_depIdxs = []int32{
 	0,  // 0: hangar.v1.Project.merge_mode:type_name -> hangar.v1.MergeMode
-	20, // 1: hangar.v1.Project.created_at:type_name -> google.protobuf.Timestamp
+	25, // 1: hangar.v1.Project.created_at:type_name -> google.protobuf.Timestamp
 	1,  // 2: hangar.v1.Workspace.status:type_name -> hangar.v1.WorkspaceStatus
-	20, // 3: hangar.v1.Workspace.created_at:type_name -> google.protobuf.Timestamp
-	20, // 4: hangar.v1.Workspace.updated_at:type_name -> google.protobuf.Timestamp
+	25, // 3: hangar.v1.Workspace.created_at:type_name -> google.protobuf.Timestamp
+	25, // 4: hangar.v1.Workspace.updated_at:type_name -> google.protobuf.Timestamp
 	2,  // 5: hangar.v1.FileDiff.status:type_name -> hangar.v1.FileStatus
 	7,  // 6: hangar.v1.Diff.files:type_name -> hangar.v1.FileDiff
 	3,  // 7: hangar.v1.ShipErrorDetail.reason:type_name -> hangar.v1.ShipErrorReason
 	10, // 8: hangar.v1.Chat.agent:type_name -> hangar.v1.Agent
-	20, // 9: hangar.v1.Chat.created_at:type_name -> google.protobuf.Timestamp
-	20, // 10: hangar.v1.Event.created_at:type_name -> google.protobuf.Timestamp
+	25, // 9: hangar.v1.Chat.created_at:type_name -> google.protobuf.Timestamp
+	25, // 10: hangar.v1.Event.created_at:type_name -> google.protobuf.Timestamp
 	13, // 11: hangar.v1.Event.user_message:type_name -> hangar.v1.UserMessage
 	14, // 12: hangar.v1.Event.turn_started:type_name -> hangar.v1.TurnStarted
 	15, // 13: hangar.v1.Event.agent_text:type_name -> hangar.v1.AgentText
 	16, // 14: hangar.v1.Event.tool_call:type_name -> hangar.v1.ToolCall
 	17, // 15: hangar.v1.Event.tool_result:type_name -> hangar.v1.ToolResult
 	19, // 16: hangar.v1.Event.turn_ended:type_name -> hangar.v1.TurnEnded
-	10, // 17: hangar.v1.TurnStarted.agent:type_name -> hangar.v1.Agent
-	21, // 18: hangar.v1.ToolCall.input:type_name -> google.protobuf.Struct
-	4,  // 19: hangar.v1.TurnEnded.outcome:type_name -> hangar.v1.Outcome
-	18, // 20: hangar.v1.TurnEnded.usage:type_name -> hangar.v1.Usage
-	21, // [21:21] is the sub-list for method output_type
-	21, // [21:21] is the sub-list for method input_type
-	21, // [21:21] is the sub-list for extension type_name
-	21, // [21:21] is the sub-list for extension extendee
-	0,  // [0:21] is the sub-list for field type_name
+	22, // 17: hangar.v1.Event.permission_requested:type_name -> hangar.v1.PermissionRequested
+	23, // 18: hangar.v1.Event.permission_resolved:type_name -> hangar.v1.PermissionResolved
+	24, // 19: hangar.v1.Event.notice:type_name -> hangar.v1.Notice
+	20, // 20: hangar.v1.Event.agent_text_delta:type_name -> hangar.v1.AgentTextDelta
+	10, // 21: hangar.v1.TurnStarted.agent:type_name -> hangar.v1.Agent
+	26, // 22: hangar.v1.ToolCall.input:type_name -> google.protobuf.Struct
+	4,  // 23: hangar.v1.TurnEnded.outcome:type_name -> hangar.v1.Outcome
+	18, // 24: hangar.v1.TurnEnded.usage:type_name -> hangar.v1.Usage
+	21, // 25: hangar.v1.PermissionRequested.options:type_name -> hangar.v1.PermissionOption
+	26, // [26:26] is the sub-list for method output_type
+	26, // [26:26] is the sub-list for method input_type
+	26, // [26:26] is the sub-list for extension type_name
+	26, // [26:26] is the sub-list for extension extendee
+	0,  // [0:26] is the sub-list for field type_name
 }
 
 func init() { file_hangar_v1_model_proto_init() }
@@ -1739,6 +2170,10 @@ func file_hangar_v1_model_proto_init() {
 		(*Event_ToolCall)(nil),
 		(*Event_ToolResult)(nil),
 		(*Event_TurnEnded)(nil),
+		(*Event_PermissionRequested)(nil),
+		(*Event_PermissionResolved)(nil),
+		(*Event_Notice)(nil),
+		(*Event_AgentTextDelta)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -1746,7 +2181,7 @@ func file_hangar_v1_model_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_hangar_v1_model_proto_rawDesc), len(file_hangar_v1_model_proto_rawDesc)),
 			NumEnums:      5,
-			NumMessages:   15,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

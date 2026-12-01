@@ -5,7 +5,9 @@ import type { Project } from "@openhangar/protocol/v1/model";
 import { FolderGit2, GitBranch } from "lucide-react";
 import { useState } from "react";
 import { Composer, seedDraft } from "../../../shared/components/Composer";
-import { chatClient, defaultAgent, errorMessage, invalidate } from "../../../shared/lib/rpc";
+import { chatClient, errorMessage, invalidate } from "../../../shared/lib/rpc";
+import { type AgentPick, AgentPicker } from "../../agents/components/AgentPicker";
+import { useDefaultAgent } from "../../agents/hooks/useAgents";
 import { useEngineReady } from "../../engine/hooks/useEngineStatus";
 import { useNavigation } from "../../layout/hooks/useNavigation";
 
@@ -17,6 +19,9 @@ export function NewWorkspace({ projects, onAddProject }: Props) {
   const [projectId, setProjectId] = useState(nav.composing?.projectId ?? nav.projectId ?? projects[0]?.id);
   const [name, setName] = useState("");
   const [error, setError] = useState<string>();
+  const defaultAgent = useDefaultAgent();
+  const [picked, setPicked] = useState<AgentPick>();
+  const agent = picked ?? defaultAgent;
   const create = useMutation(WorkspaceService.method.createWorkspace);
   const project = projects.find((p) => p.id === projectId) ?? projects[0];
 
@@ -38,7 +43,7 @@ export function NewWorkspace({ projects, onAddProject }: Props) {
       const created = await create.mutateAsync({
         projectId: project.id,
         name: name.trim() || workspaceNameFromPrompt(prompt),
-        agent: defaultAgent,
+        agent,
       });
       const { workspace, chat } = created;
       if (!workspace || !chat) throw new Error("the engine returned no workspace");
@@ -57,11 +62,12 @@ export function NewWorkspace({ projects, onAddProject }: Props) {
         draftKey="new-workspace"
         placeholder="What should the agent work on?"
         autoFocus
-        disabledReason={ready ? undefined : "Waiting for the engine"}
+        disabledReason={!ready ? "Waiting for the engine" : agent ? undefined : "Install an agent to start"}
         error={error}
         onSend={start}
       />
       <div className="mt-2 flex flex-wrap gap-2 text-xs text-muted">
+        <AgentPicker value={agent} onChange={setPicked} />
         <label className="flex items-center gap-1.5 rounded-md border border-line px-2 py-1 focus-within:border-accent">
           <FolderGit2 aria-hidden className="size-3.5" />
           <span className="sr-only">Project</span>

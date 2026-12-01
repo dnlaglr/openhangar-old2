@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package hangar.v1;
+
+service AgentService {
+  // Lists every known agent, whether it is installed where the engine runs agents, and what its sessions offer.
+  rpc ListAgents(ListAgentsRequest) returns (ListAgentsResponse);
+}
+
+message ListAgentsRequest {}
+
+message ListAgentsResponse {
+  repeated AgentInfo agents = 1;
+}
+
+message AgentChoice {
+  string id = 1;
+  string name = 2;
+}
+
+message AgentInfo {
+  // The Agent.provider value that selects this agent.
+  string provider = 1;
+  string display_name = 2;
+  bool installed = 3;
+  string install_hint = 4;
+  repeated AgentChoice models = 5;
+  repeated AgentChoice modes = 6;
+  repeated AgentChoice efforts = 7;
+  // Why an installed agent's choices could not be read, for example because it needs a sign-in.
+  string error = 8;
+}

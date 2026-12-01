@@ -12,7 +12,7 @@ import type { JsonObject, Message } from "@bufbuild/protobuf";
  * Describes the file hangar/v1/model.proto.
  */
 export const file_hangar_v1_model: GenFile = /*@__PURE__*/
-  fileDesc("ChVoYW5nYXIvdjEvbW9kZWwucHJvdG8SCWhhbmdhci52MSL3AQoHUHJvamVjdBIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEhIKCnJlbW90ZV91cmwYAyABKAkSFgoOZGVmYXVsdF9icmFuY2gYBCABKAkSKAoKbWVyZ2VfbW9kZRgIIAEoDjIULmhhbmdhci52MS5NZXJnZU1vZGUSLgoKY3JlYXRlZF9hdBgKIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBKBAgFEAZKBAgGEAdKBAgHEAhKBAgJEApSDHNldHVwX3NjcmlwdFIKcnVuX3NjcmlwdFINc2FuZGJveF9pbWFnZVILY29kZV9yZW1vdGUikwIKCVdvcmtzcGFjZRIKCgJpZBgBIAEoCRISCgpwcm9qZWN0X2lkGAIgASgJEgwKBG5hbWUYAyABKAkSDAoEc2x1ZxgEIAEoCRIOCgZicmFuY2gYBSABKAkSKgoGc3RhdHVzGAYgASgOMhouaGFuZ2FyLnYxLldvcmtzcGFjZVN0YXR1cxIuCgpjcmVhdGVkX2F0GAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgp1cGRhdGVkX2F0GAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIYChBwdWxsX3JlcXVlc3RfdXJsGAkgASgJEhQKDG1lcmdlX2NvbW1pdBgKIAEoCSKWAQoIRmlsZURpZmYSDAoEcGF0aBgBIAEoCRIQCghvbGRfcGF0aBgCIAEoCRIlCgZzdGF0dXMYAyABKA4yFS5oYW5nYXIudjEuRmlsZVN0YXR1cxIOCgZiaW5hcnkYBCABKAgSEQoJYWRkaXRpb25zGAUgASgFEhEKCWRlbGV0aW9ucxgGIAEoBRINCgVwYXRjaBgHIAEoCSJpCgREaWZmEhMKC2Jhc2VfYnJhbmNoGAEgASgJEhMKC2Jhc2VfY29tbWl0GAIgASgJEhMKC2hlYWRfY29tbWl0GAMgASgJEiIKBWZpbGVzGAQgAygLMhMuaGFuZ2FyLnYxLkZpbGVEaWZmIkwKD1NoaXBFcnJvckRldGFpbBIqCgZyZWFzb24YASABKA4yGi5oYW5nYXIudjEuU2hpcEVycm9yUmVhc29uEg0KBXBhdGhzGAIgAygJIjgKBUFnZW50EhAKCHByb3ZpZGVyGAEgASgJEg0KBW1vZGVsGAIgASgJEg4KBmVmZm9ydBgDIAEoCSKIAQoEQ2hhdBIKCgJpZBgBIAEoCRIUCgx3b3Jrc3BhY2VfaWQYAiABKAkSDQoFdGl0bGUYAyABKAkSHwoFYWdlbnQYBCABKAsyEC5oYW5nYXIudjEuQWdlbnQSLgoKY3JlYXRlZF9hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAirQMKBUV2ZW50EgoKAmlkGAEgASgJEg8KB2NoYXRfaWQYAiABKAkSEAoDc2VxGAMgASgDSAGIAQESDgoGYXV0aG9yGAQgASgJEhIKCm1hY2hpbmVfaWQYBSABKAkSLgoKY3JlYXRlZF9hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoMdXNlcl9tZXNzYWdlGAogASgLMhYuaGFuZ2FyLnYxLlVzZXJNZXNzYWdlSAASLgoMdHVybl9zdGFydGVkGAsgASgLMhYuaGFuZ2FyLnYxLlR1cm5TdGFydGVkSAASKgoKYWdlbnRfdGV4dBgMIAEoCzIULmhhbmdhci52MS5BZ2VudFRleHRIABIoCgl0b29sX2NhbGwYDSABKAsyEy5oYW5nYXIudjEuVG9vbENhbGxIABIsCgt0b29sX3Jlc3VsdBgOIAEoCzIVLmhhbmdhci52MS5Ub29sUmVzdWx0SAASKgoKdHVybl9lbmRlZBgPIAEoCzIULmhhbmdhci52MS5UdXJuRW5kZWRIAEIJCgdwYXlsb2FkQgYKBF9zZXEiGwoLVXNlck1lc3NhZ2USDAoEdGV4dBgBIAEoCSJUCgtUdXJuU3RhcnRlZBIPCgd0dXJuX2lkGAEgASgJEhMKC21lc3NhZ2VfaWRzGAIgAygJEh8KBWFnZW50GAMgASgLMhAuaGFuZ2FyLnYxLkFnZW50IioKCUFnZW50VGV4dBIPCgd0dXJuX2lkGAEgASgJEgwKBHRleHQYAiABKAkiegoIVG9vbENhbGwSDwoHdHVybl9pZBgBIAEoCRIPCgdjYWxsX2lkGAIgASgJEhYKDnBhcmVudF9jYWxsX2lkGAMgASgJEgwKBG5hbWUYBCABKAkSJgoFaW5wdXQYBSABKAsyFy5nb29nbGUucHJvdG9idWYuU3RydWN0IlAKClRvb2xSZXN1bHQSDwoHdHVybl9pZBgBIAEoCRIPCgdjYWxsX2lkGAIgASgJEg4KBm91dHB1dBgDIAEoCRIQCghpc19lcnJvchgEIAEoCCJrCgVVc2FnZRIUCgxpbnB1dF90b2tlbnMYASABKAMSFQoNb3V0cHV0X3Rva2VucxgCIAEoAxIZChFjYWNoZV9yZWFkX3Rva2VucxgDIAEoAxIaChJjYWNoZV93cml0ZV90b2tlbnMYBCABKAMiqAEKCVR1cm5FbmRlZBIPCgd0dXJuX2lkGAEgASgJEiMKB291dGNvbWUYAiABKA4yEi5oYW5nYXIudjEuT3V0Y29tZRINCgVlcnJvchgDIAEoCRITCgtkdXJhdGlvbl9tcxgEIAEoAxIfCgV1c2FnZRgFIAEoCzIQLmhhbmdhci52MS5Vc2FnZRIQCghjb3N0X3VzZBgGIAEoARIOCgZjb21taXQYByABKAkqUAoJTWVyZ2VNb2RlEhoKFk1FUkdFX01PREVfVU5TUEVDSUZJRUQQABIRCg1NRVJHRV9NT0RFX1BSEAESFAoQTUVSR0VfTU9ERV9MT0NBTBACKqoBCg9Xb3Jrc3BhY2VTdGF0dXMSIAocV09SS1NQQUNFX1NUQVRVU19VTlNQRUNJRklFRBAAEhwKGFdPUktTUEFDRV9TVEFUVVNfQ1JFQVRFRBABEhsKF1dPUktTUEFDRV9TVEFUVVNfQUNUSVZFEAISHQoZV09SS1NQQUNFX1NUQVRVU19BUkNISVZFRBAEIgQIAxADKhVXT1JLU1BBQ0VfU1RBVFVTX0lETEUqjAEKCkZpbGVTdGF0dXMSGwoXRklMRV9TVEFUVVNfVU5TUEVDSUZJRUQQABIVChFGSUxFX1NUQVRVU19BRERFRBABEhgKFEZJTEVfU1RBVFVTX01PRElGSUVEEAISFwoTRklMRV9TVEFUVVNfREVMRVRFRBADEhcKE0ZJTEVfU1RBVFVTX1JFTkFNRUQQBCqoAgoPU2hpcEVycm9yUmVhc29uEiEKHVNISVBfRVJST1JfUkVBU09OX1VOU1BFQ0lGSUVEEAASGgoWU0hJUF9FUlJPUl9SRUFTT05fQlVTWRABEiAKHFNISVBfRVJST1JfUkVBU09OX05PX0NIQU5HRVMQAhIeChpTSElQX0VSUk9SX1JFQVNPTl9DT05GTElDVBADEiUKIVNISVBfRVJST1JfUkVBU09OX1JFTU9URV9SRUpFQ1RFRBAEEiEKHVNISVBfRVJST1JfUkVBU09OX1JFTU9URV9BVVRIEAUSIAocU0hJUF9FUlJPUl9SRUFTT05fR0hfTUlTU0lORxAGEigKJFNISVBfRVJST1JfUkVBU09OX0dIX1VOQVVUSEVOVElDQVRFRBAHKmYKB091dGNvbWUSFwoTT1VUQ09NRV9VTlNQRUNJRklFRBAAEhUKEU9VVENPTUVfQ09NUExFVEVEEAESFwoTT1VUQ09NRV9JTlRFUlJVUFRFRBACEhIKDk9VVENPTUVfRkFJTEVEEANCngEKDWNvbS5oYW5nYXIudjFCCk1vZGVsUHJvdG9QAVo8Z2l0aHViLmNvbS9kbmxhZ2xyL29wZW5oYW5nYXIvYmFja2VuZC9nZW4vaGFuZ2FyL3YxO2hhbmdhcnYxogIDSFhYqgIJSGFuZ2FyLlYxygIJSGFuZ2FyXFYx4gIVSGFuZ2FyXFYxXEdQQk1ldGFkYXRh6gIKSGFuZ2FyOjpWMWIGcHJvdG8z", [file_google_protobuf_struct, file_google_protobuf_timestamp]);
+  fileDesc("ChVoYW5nYXIvdjEvbW9kZWwucHJvdG8SCWhhbmdhci52MSL3AQoHUHJvamVjdBIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEhIKCnJlbW90ZV91cmwYAyABKAkSFgoOZGVmYXVsdF9icmFuY2gYBCABKAkSKAoKbWVyZ2VfbW9kZRgIIAEoDjIULmhhbmdhci52MS5NZXJnZU1vZGUSLgoKY3JlYXRlZF9hdBgKIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBKBAgFEAZKBAgGEAdKBAgHEAhKBAgJEApSDHNldHVwX3NjcmlwdFIKcnVuX3NjcmlwdFINc2FuZGJveF9pbWFnZVILY29kZV9yZW1vdGUikwIKCVdvcmtzcGFjZRIKCgJpZBgBIAEoCRISCgpwcm9qZWN0X2lkGAIgASgJEgwKBG5hbWUYAyABKAkSDAoEc2x1ZxgEIAEoCRIOCgZicmFuY2gYBSABKAkSKgoGc3RhdHVzGAYgASgOMhouaGFuZ2FyLnYxLldvcmtzcGFjZVN0YXR1cxIuCgpjcmVhdGVkX2F0GAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgp1cGRhdGVkX2F0GAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIYChBwdWxsX3JlcXVlc3RfdXJsGAkgASgJEhQKDG1lcmdlX2NvbW1pdBgKIAEoCSKWAQoIRmlsZURpZmYSDAoEcGF0aBgBIAEoCRIQCghvbGRfcGF0aBgCIAEoCRIlCgZzdGF0dXMYAyABKA4yFS5oYW5nYXIudjEuRmlsZVN0YXR1cxIOCgZiaW5hcnkYBCABKAgSEQoJYWRkaXRpb25zGAUgASgFEhEKCWRlbGV0aW9ucxgGIAEoBRINCgVwYXRjaBgHIAEoCSJpCgREaWZmEhMKC2Jhc2VfYnJhbmNoGAEgASgJEhMKC2Jhc2VfY29tbWl0GAIgASgJEhMKC2hlYWRfY29tbWl0GAMgASgJEiIKBWZpbGVzGAQgAygLMhMuaGFuZ2FyLnYxLkZpbGVEaWZmIkwKD1NoaXBFcnJvckRldGFpbBIqCgZyZWFzb24YASABKA4yGi5oYW5nYXIudjEuU2hpcEVycm9yUmVhc29uEg0KBXBhdGhzGAIgAygJIlwKBUFnZW50EhAKCHByb3ZpZGVyGAEgASgJEg0KBW1vZGVsGAIgASgJEg4KBmVmZm9ydBgDIAEoCRIMCgRtb2RlGAQgASgJEhQKDGF1dG9fYXBwcm92ZRgFIAEoCCKIAQoEQ2hhdBIKCgJpZBgBIAEoCRIUCgx3b3Jrc3BhY2VfaWQYAiABKAkSDQoFdGl0bGUYAyABKAkSHwoFYWdlbnQYBCABKAsyEC5oYW5nYXIudjEuQWdlbnQSLgoKY3JlYXRlZF9hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAihwUKBUV2ZW50EgoKAmlkGAEgASgJEg8KB2NoYXRfaWQYAiABKAkSEAoDc2VxGAMgASgDSAGIAQESDgoGYXV0aG9yGAQgASgJEhIKCm1hY2hpbmVfaWQYBSABKAkSLgoKY3JlYXRlZF9hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoMdXNlcl9tZXNzYWdlGAogASgLMhYuaGFuZ2FyLnYxLlVzZXJNZXNzYWdlSAASLgoMdHVybl9zdGFydGVkGAsgASgLMhYuaGFuZ2FyLnYxLlR1cm5TdGFydGVkSAASKgoKYWdlbnRfdGV4dBgMIAEoCzIULmhhbmdhci52MS5BZ2VudFRleHRIABIoCgl0b29sX2NhbGwYDSABKAsyEy5oYW5nYXIudjEuVG9vbENhbGxIABIsCgt0b29sX3Jlc3VsdBgOIAEoCzIVLmhhbmdhci52MS5Ub29sUmVzdWx0SAASKgoKdHVybl9lbmRlZBgPIAEoCzIULmhhbmdhci52MS5UdXJuRW5kZWRIABI+ChRwZXJtaXNzaW9uX3JlcXVlc3RlZBgQIAEoCzIeLmhhbmdhci52MS5QZXJtaXNzaW9uUmVxdWVzdGVkSAASPAoTcGVybWlzc2lvbl9yZXNvbHZlZBgRIAEoCzIdLmhhbmdhci52MS5QZXJtaXNzaW9uUmVzb2x2ZWRIABIjCgZub3RpY2UYEiABKAsyES5oYW5nYXIudjEuTm90aWNlSAASNQoQYWdlbnRfdGV4dF9kZWx0YRgTIAEoCzIZLmhhbmdhci52MS5BZ2VudFRleHREZWx0YUgAQgkKB3BheWxvYWRCBgoEX3NlcSIbCgtVc2VyTWVzc2FnZRIMCgR0ZXh0GAEgASgJIlQKC1R1cm5TdGFydGVkEg8KB3R1cm5faWQYASABKAkSEwoLbWVzc2FnZV9pZHMYAiADKAkSHwoFYWdlbnQYAyABKAsyEC5oYW5nYXIudjEuQWdlbnQiKgoJQWdlbnRUZXh0Eg8KB3R1cm5faWQYASABKAkSDAoEdGV4dBgCIAEoCSJ6CghUb29sQ2FsbBIPCgd0dXJuX2lkGAEgASgJEg8KB2NhbGxfaWQYAiABKAkSFgoOcGFyZW50X2NhbGxfaWQYAyABKAkSDAoEbmFtZRgEIAEoCRImCgVpbnB1dBgFIAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3QiUAoKVG9vbFJlc3VsdBIPCgd0dXJuX2lkGAEgASgJEg8KB2NhbGxfaWQYAiABKAkSDgoGb3V0cHV0GAMgASgJEhAKCGlzX2Vycm9yGAQgASgIImsKBVVzYWdlEhQKDGlucHV0X3Rva2VucxgBIAEoAxIVCg1vdXRwdXRfdG9rZW5zGAIgASgDEhkKEWNhY2hlX3JlYWRfdG9rZW5zGAMgASgDEhoKEmNhY2hlX3dyaXRlX3Rva2VucxgEIAEoAyKoAQoJVHVybkVuZGVkEg8KB3R1cm5faWQYASABKAkSIwoHb3V0Y29tZRgCIAEoDjISLmhhbmdhci52MS5PdXRjb21lEg0KBWVycm9yGAMgASgJEhMKC2R1cmF0aW9uX21zGAQgASgDEh8KBXVzYWdlGAUgASgLMhAuaGFuZ2FyLnYxLlVzYWdlEhAKCGNvc3RfdXNkGAYgASgBEg4KBmNvbW1pdBgHIAEoCSIvCg5BZ2VudFRleHREZWx0YRIPCgd0dXJuX2lkGAEgASgJEgwKBHRleHQYAiABKAkiOgoQUGVybWlzc2lvbk9wdGlvbhIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEgwKBGtpbmQYAyABKAkiiAEKE1Blcm1pc3Npb25SZXF1ZXN0ZWQSDwoHdHVybl9pZBgBIAEoCRISCgpyZXF1ZXN0X2lkGAIgASgJEg8KB2NhbGxfaWQYAyABKAkSDQoFdGl0bGUYBCABKAkSLAoHb3B0aW9ucxgFIAMoCzIbLmhhbmdhci52MS5QZXJtaXNzaW9uT3B0aW9uIloKElBlcm1pc3Npb25SZXNvbHZlZBIPCgd0dXJuX2lkGAEgASgJEhIKCnJlcXVlc3RfaWQYAiABKAkSEQoJb3B0aW9uX2lkGAMgASgJEgwKBGF1dG8YBCABKAgiJwoGTm90aWNlEg8KB3R1cm5faWQYASABKAkSDAoEdGV4dBgCIAEoCSpQCglNZXJnZU1vZGUSGgoWTUVSR0VfTU9ERV9VTlNQRUNJRklFRBAAEhEKDU1FUkdFX01PREVfUFIQARIUChBNRVJHRV9NT0RFX0xPQ0FMEAIqqgEKD1dvcmtzcGFjZVN0YXR1cxIgChxXT1JLU1BBQ0VfU1RBVFVTX1VOU1BFQ0lGSUVEEAASHAoYV09SS1NQQUNFX1NUQVRVU19DUkVBVEVEEAESGwoXV09SS1NQQUNFX1NUQVRVU19BQ1RJVkUQAhIdChlXT1JLU1BBQ0VfU1RBVFVTX0FSQ0hJVkVEEAQiBAgDEAMqFVdPUktTUEFDRV9TVEFUVVNfSURMRSqMAQoKRmlsZVN0YXR1cxIbChdGSUxFX1NUQVRVU19VTlNQRUNJRklFRBAAEhUKEUZJTEVfU1RBVFVTX0FEREVEEAESGAoURklMRV9TVEFUVVNfTU9ESUZJRUQQAhIXChNGSUxFX1NUQVRVU19ERUxFVEVEEAMSFwoTRklMRV9TVEFUVVNfUkVOQU1FRBAEKqgCCg9TaGlwRXJyb3JSZWFzb24SIQodU0hJUF9FUlJPUl9SRUFTT05fVU5TUEVDSUZJRUQQABIaChZTSElQX0VSUk9SX1JFQVNPTl9CVVNZEAESIAocU0hJUF9FUlJPUl9SRUFTT05fTk9fQ0hBTkdFUxACEh4KGlNISVBfRVJST1JfUkVBU09OX0NPTkZMSUNUEAMSJQohU0hJUF9FUlJPUl9SRUFTT05fUkVNT1RFX1JFSkVDVEVEEAQSIQodU0hJUF9FUlJPUl9SRUFTT05fUkVNT1RFX0FVVEgQBRIgChxTSElQX0VSUk9SX1JFQVNPTl9HSF9NSVNTSU5HEAYSKAokU0hJUF9FUlJPUl9SRUFTT05fR0hfVU5BVVRIRU5USUNBVEVEEAcqZgoHT3V0Y29tZRIXChNPVVRDT01FX1VOU1BFQ0lGSUVEEAASFQoRT1VUQ09NRV9DT01QTEVURUQQARIXChNPVVRDT01FX0lOVEVSUlVQVEVEEAISEgoOT1VUQ09NRV9GQUlMRUQQA0KeAQoNY29tLmhhbmdhci52MUIKTW9kZWxQcm90b1ABWjxnaXRodWIuY29tL2RubGFnbHIvb3Blbmhhbmdhci9iYWNrZW5kL2dlbi9oYW5nYXIvdjE7aGFuZ2FydjGiAgNIWFiqAglIYW5nYXIuVjHKAglIYW5nYXJcVjHiAhVIYW5nYXJcVjFcR1BCTWV0YWRhdGHqAgpIYW5nYXI6OlYxYgZwcm90bzM", [file_google_protobuf_struct, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message hangar.v1.Project
@@ -251,6 +251,18 @@ export type Agent = Message<"hangar.v1.Agent"> & {
    * @generated from field: string effort = 3;
    */
   effort: string;
+
+  /**
+   * @generated from field: string mode = 4;
+   */
+  mode: string;
+
+  /**
+   * Answers permission requests without asking, but only when the engine runs agents in an isolated runtime.
+   *
+   * @generated from field: bool auto_approve = 5;
+   */
+  autoApprove: boolean;
 };
 
 /**
@@ -372,6 +384,32 @@ export type Event = Message<"hangar.v1.Event"> & {
      */
     value: TurnEnded;
     case: "turnEnded";
+  } | {
+    /**
+     * @generated from field: hangar.v1.PermissionRequested permission_requested = 16;
+     */
+    value: PermissionRequested;
+    case: "permissionRequested";
+  } | {
+    /**
+     * @generated from field: hangar.v1.PermissionResolved permission_resolved = 17;
+     */
+    value: PermissionResolved;
+    case: "permissionResolved";
+  } | {
+    /**
+     * @generated from field: hangar.v1.Notice notice = 18;
+     */
+    value: Notice;
+    case: "notice";
+  } | {
+    /**
+     * Transient: sent live only, never replayed, and its event has no id.
+     *
+     * @generated from field: hangar.v1.AgentTextDelta agent_text_delta = 19;
+     */
+    value: AgentTextDelta;
+    case: "agentTextDelta";
   } | { case: undefined; value?: undefined };
 };
 
@@ -595,6 +633,150 @@ export type TurnEnded = Message<"hangar.v1.TurnEnded"> & {
  */
 export const TurnEndedSchema: GenMessage<TurnEnded> = /*@__PURE__*/
   messageDesc(file_hangar_v1_model, 14);
+
+/**
+ * @generated from message hangar.v1.AgentTextDelta
+ */
+export type AgentTextDelta = Message<"hangar.v1.AgentTextDelta"> & {
+  /**
+   * @generated from field: string turn_id = 1;
+   */
+  turnId: string;
+
+  /**
+   * @generated from field: string text = 2;
+   */
+  text: string;
+};
+
+/**
+ * Describes the message hangar.v1.AgentTextDelta.
+ * Use `create(AgentTextDeltaSchema)` to create a new message.
+ */
+export const AgentTextDeltaSchema: GenMessage<AgentTextDelta> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_model, 15);
+
+/**
+ * @generated from message hangar.v1.PermissionOption
+ */
+export type PermissionOption = Message<"hangar.v1.PermissionOption"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * The agent's kind for the option: allow_once, allow_always, reject_once or reject_always.
+   *
+   * @generated from field: string kind = 3;
+   */
+  kind: string;
+};
+
+/**
+ * Describes the message hangar.v1.PermissionOption.
+ * Use `create(PermissionOptionSchema)` to create a new message.
+ */
+export const PermissionOptionSchema: GenMessage<PermissionOption> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_model, 16);
+
+/**
+ * @generated from message hangar.v1.PermissionRequested
+ */
+export type PermissionRequested = Message<"hangar.v1.PermissionRequested"> & {
+  /**
+   * @generated from field: string turn_id = 1;
+   */
+  turnId: string;
+
+  /**
+   * @generated from field: string request_id = 2;
+   */
+  requestId: string;
+
+  /**
+   * @generated from field: string call_id = 3;
+   */
+  callId: string;
+
+  /**
+   * @generated from field: string title = 4;
+   */
+  title: string;
+
+  /**
+   * @generated from field: repeated hangar.v1.PermissionOption options = 5;
+   */
+  options: PermissionOption[];
+};
+
+/**
+ * Describes the message hangar.v1.PermissionRequested.
+ * Use `create(PermissionRequestedSchema)` to create a new message.
+ */
+export const PermissionRequestedSchema: GenMessage<PermissionRequested> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_model, 17);
+
+/**
+ * @generated from message hangar.v1.PermissionResolved
+ */
+export type PermissionResolved = Message<"hangar.v1.PermissionResolved"> & {
+  /**
+   * @generated from field: string turn_id = 1;
+   */
+  turnId: string;
+
+  /**
+   * @generated from field: string request_id = 2;
+   */
+  requestId: string;
+
+  /**
+   * Empty when the request was cancelled.
+   *
+   * @generated from field: string option_id = 3;
+   */
+  optionId: string;
+
+  /**
+   * @generated from field: bool auto = 4;
+   */
+  auto: boolean;
+};
+
+/**
+ * Describes the message hangar.v1.PermissionResolved.
+ * Use `create(PermissionResolvedSchema)` to create a new message.
+ */
+export const PermissionResolvedSchema: GenMessage<PermissionResolved> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_model, 18);
+
+/**
+ * @generated from message hangar.v1.Notice
+ */
+export type Notice = Message<"hangar.v1.Notice"> & {
+  /**
+   * @generated from field: string turn_id = 1;
+   */
+  turnId: string;
+
+  /**
+   * @generated from field: string text = 2;
+   */
+  text: string;
+};
+
+/**
+ * Describes the message hangar.v1.Notice.
+ * Use `create(NoticeSchema)` to create a new message.
+ */
+export const NoticeSchema: GenMessage<Notice> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_model, 19);
 
 /**
  * @generated from enum hangar.v1.MergeMode

@@ -113,6 +113,8 @@ service ChatService {
   rpc ListChats(ListChatsRequest) returns (ListChatsResponse);
   rpc PostMessage(PostMessageRequest) returns (PostMessageResponse);
   rpc InterruptTurn(InterruptTurnRequest) returns (InterruptTurnResponse);
+  // Answers a pending permission request with one of the options the agent offered.
+  rpc RespondToPermission(RespondToPermissionRequest) returns (RespondToPermissionResponse);
   // Replays the chat's events after after_event_id (all when empty), then streams new ones live.
   rpc SubscribeChat(SubscribeChatRequest) returns (stream SubscribeChatResponse);
 }
@@ -151,6 +153,14 @@ message InterruptTurnRequest {
 message InterruptTurnResponse {
   bool interrupted = 1;
 }
+
+message RespondToPermissionRequest {
+  string chat_id = 1;
+  string request_id = 2;
+  string option_id = 3;
+}
+
+message RespondToPermissionResponse {}
 
 message SubscribeChatRequest {
   string chat_id = 1;

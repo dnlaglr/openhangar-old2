@@ -34,6 +34,7 @@ type Service struct {
 	stop    context.CancelFunc
 	workers map[string]bool
 	turns   map[string]context.CancelFunc
+	perms   map[string]*permission
 	wg      sync.WaitGroup
 
 	// events serializes appends with their fan-out, so subscribers see store order and replay never races live events.
@@ -53,6 +54,7 @@ func New(st *store.Store, repos git.Repos, rt sandbox.Runtime, providers map[str
 		stop:      stop,
 		workers:   map[string]bool{},
 		turns:     map[string]context.CancelFunc{},
+		perms:     map[string]*permission{},
 		subs:      map[string]map[chan domain.Event]struct{}{},
 	}
 }
@@ -331,6 +333,8 @@ func (s *Service) runTurn(ctx context.Context, w domain.Workspace, c domain.Chat
 		Prompts:   prompts,
 		Model:     c.Agent.Model,
 		Effort:    c.Agent.Effort,
+		Mode:      c.Agent.Mode,
+		Permit:    s.permit(c),
 	}
 	res, runErr := s.run(turnCtx, c, req)
 
@@ -374,7 +378,11 @@ func (s *Service) run(ctx context.Context, c domain.Chat, req provider.Request) 
 	persist := context.WithoutCancel(ctx)
 
 	return p.Run(ctx, req, func(payload domain.Payload) error {
+		if delta, ok := payload.(domain.AgentTextDelta); ok {
+			return s.publishTransient(c.ID, delta)
+		}
 		_, err := s.append(persist, c.ID, domain.AuthorAgent, payload)
+
 		return err
 	})
 }

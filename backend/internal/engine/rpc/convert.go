@@ -10,6 +10,7 @@ import (
 	v1 "github.com/dnlaglr/openhangar/backend/gen/hangar/v1"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/domain"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/git"
+	"github.com/dnlaglr/openhangar/backend/internal/engine/provider/acp"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/ship"
 )
 
@@ -115,11 +116,11 @@ func diffToProto(base string, d git.Diff) *v1.Diff {
 }
 
 func agentToProto(a domain.Agent) *v1.Agent {
-	return &v1.Agent{Provider: a.Provider, Model: a.Model, Effort: a.Effort}
+	return &v1.Agent{Provider: a.Provider, Model: a.Model, Effort: a.Effort, Mode: a.Mode, AutoApprove: a.AutoApprove}
 }
 
 func agentFromProto(a *v1.Agent) domain.Agent {
-	return domain.Agent{Provider: a.GetProvider(), Model: a.GetModel(), Effort: a.GetEffort()}
+	return domain.Agent{Provider: a.GetProvider(), Model: a.GetModel(), Effort: a.GetEffort(), Mode: a.GetMode(), AutoApprove: a.GetAutoApprove()}
 }
 
 func chatToProto(c domain.Chat) *v1.Chat {
@@ -197,6 +198,30 @@ func eventToProto(e domain.Event) (*v1.Event, error) {
 			CostUsd: p.CostUSD,
 			Commit:  p.Commit,
 		}}
+	case domain.EventPermissionRequested:
+		var p domain.PermissionRequested
+		err = json.Unmarshal(e.Payload, &p)
+		pe.Payload = &v1.Event_PermissionRequested{PermissionRequested: &v1.PermissionRequested{
+			TurnId:    p.TurnID,
+			RequestId: p.RequestID,
+			CallId:    p.CallID,
+			Title:     p.Title,
+			Options: toProtos(p.Options, func(o domain.PermissionOption) *v1.PermissionOption {
+				return &v1.PermissionOption{Id: o.ID, Name: o.Name, Kind: o.Kind}
+			}),
+		}}
+	case domain.EventPermissionResolved:
+		var p domain.PermissionResolved
+		err = json.Unmarshal(e.Payload, &p)
+		pe.Payload = &v1.Event_PermissionResolved{PermissionResolved: &v1.PermissionResolved{TurnId: p.TurnID, RequestId: p.RequestID, OptionId: p.OptionID, Auto: p.Auto}}
+	case domain.EventNotice:
+		var p domain.Notice
+		err = json.Unmarshal(e.Payload, &p)
+		pe.Payload = &v1.Event_Notice{Notice: &v1.Notice{TurnId: p.TurnID, Text: p.Text}}
+	case domain.EventAgentTextDelta:
+		var p domain.AgentTextDelta
+		err = json.Unmarshal(e.Payload, &p)
+		pe.Payload = &v1.Event_AgentTextDelta{AgentTextDelta: &v1.AgentTextDelta{TurnId: p.TurnID, Text: p.Text}}
 	}
 
 	return pe, err
@@ -210,4 +235,21 @@ func toolInput(raw json.RawMessage) *structpb.Struct {
 	}
 
 	return s
+}
+
+func agentInfoToProto(i acp.Info) *v1.AgentInfo {
+	choices := func(cs []acp.Choice) []*v1.AgentChoice {
+		return toProtos(cs, func(c acp.Choice) *v1.AgentChoice { return &v1.AgentChoice{Id: c.ID, Name: c.Name} })
+	}
+
+	return &v1.AgentInfo{
+		Provider:    i.Agent.Name,
+		DisplayName: i.Agent.DisplayName,
+		Installed:   i.Installed,
+		InstallHint: i.Agent.InstallHint,
+		Models:      choices(i.Options.Models),
+		Modes:       choices(i.Options.Modes),
+		Efforts:     choices(i.Options.Efforts),
+		Error:       i.Error,
+	}
 }

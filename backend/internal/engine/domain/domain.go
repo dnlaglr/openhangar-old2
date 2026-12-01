@@ -88,6 +88,9 @@ type Agent struct {
 	Provider string `json:"provider"`
 	Model    string `json:"model,omitempty"`
 	Effort   string `json:"effort,omitempty"`
+	Mode     string `json:"mode,omitempty"`
+	// AutoApprove takes effect only in an isolated runtime.
+	AutoApprove bool `json:"auto_approve,omitempty"`
 }
 
 type Event struct {

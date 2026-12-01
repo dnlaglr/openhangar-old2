@@ -22,6 +22,7 @@ import (
 	"github.com/dnlaglr/openhangar/backend/internal/engine/github"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/project"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/provider"
+	"github.com/dnlaglr/openhangar/backend/internal/engine/provider/acp"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/provider/claudecode"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/rpc"
 	"github.com/dnlaglr/openhangar/backend/internal/engine/sandbox/worktree"
@@ -93,9 +94,22 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 
 	repos := git.Repos{Root: filepath.Join(*dataDir, "repos")}
 	rt := worktree.Runtime{Root: filepath.Join(*dataDir, "worktrees")}
-	chats := chat.New(st, repos, rt, map[string]provider.Provider{
+	acpRawFile := logging.File(filepath.Join(logDir, logging.RawDir, "acp.jsonl"))
+	defer acpRawFile.Close()
+	if err := os.MkdirAll(rt.Root, 0o755); err != nil {
+		return err
+	}
+
+	providers := map[string]provider.Provider{
 		claudecode.Name: claudecode.Provider{Runtime: rt, Bin: *claudeBin, Raw: logging.Raw(rawFile, level, redactor)},
-	})
+	}
+	for _, a := range acp.Agents {
+		providers[a.Name] = acp.Provider{Runtime: rt, Agent: a, Raw: logging.Raw(acpRawFile, level, redactor)}
+	}
+	agents := &acp.Catalog{Runtime: rt, Native: []acp.Agent{
+		{Name: claudecode.Name, DisplayName: "Claude Code", Command: *claudeBin, InstallHint: "curl -fsSL https://claude.ai/install.sh | bash"},
+	}}
+	chats := chat.New(st, repos, rt, providers)
 	defer chats.Close()
 	terminals := terminal.New(st, repos, rt)
 	defer terminals.Shutdown()
@@ -113,6 +127,7 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 		Projects:    project.Service{Store: st, Repos: repos},
 		Workspaces:  workspaces,
 		Chats:       chats,
+		Agents:      agents,
 		Ship:        ship.Service{Workspaces: workspaces, Chats: chats, GitHub: github.CLI{Bin: *ghBin}},
 		Terminals:   terminals,
 		LogLevel:    level,

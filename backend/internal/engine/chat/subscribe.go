@@ -2,6 +2,7 @@ package chat
 
 import (
 	"context"
+	"encoding/json"
 
 	"github.com/dnlaglr/openhangar/backend/internal/engine/domain"
 )
@@ -52,6 +53,27 @@ func (s *Service) publish(e domain.Event) {
 			s.drop(e.ChatID, ch)
 		}
 	}
+}
+
+// publishTransient sends p to live subscribers without storing it. A full subscriber misses it instead of being
+// dropped, since the stored event that follows supersedes it.
+func (s *Service) publishTransient(chatID string, p domain.Payload) error {
+	payload, err := json.Marshal(p)
+	if err != nil {
+		return err
+	}
+	e := domain.Event{ChatID: chatID, Author: domain.AuthorAgent, MachineID: s.Store.MachineID(), Type: p.EventType(), Payload: payload, CreatedAt: domain.Now()}
+
+	s.events.Lock()
+	defer s.events.Unlock()
+	for ch := range s.subs[chatID] {
+		select {
+		case ch <- e:
+		default:
+		}
+	}
+
+	return nil
 }
 
 func (s *Service) drop(chatID string, ch chan domain.Event) {
